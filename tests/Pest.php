@@ -71,6 +71,3 @@ uses()->beforeEach(function () {
         \Indieinabox\Core\Container::getInstance()->flush();
     }
 })->in('Unit', 'Integration', 'Functional');
-
-
-

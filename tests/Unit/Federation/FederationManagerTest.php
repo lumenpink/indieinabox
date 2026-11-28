@@ -16,13 +16,34 @@ test('FederationManager registers default ActivityPub adapter and allows custom 
     expect($manager->get('activitypub'))->toBeInstanceOf(ActivityPubAdapter::class);
 
     $mockLemmyAdapter = new class implements FederationAdapter {
-        public function getProtocol(): string { return 'lemmy'; }
-        public function supports(string $protocol): bool { return strtolower($protocol) === 'lemmy'; }
-        public function buildLikeActivity(string $targetUrl): array { return ['type' => 'Like']; }
-        public function buildReplyActivity(string $targetUrl, string $content, ?string $inReplyTo = null): array { return []; }
-        public function buildFollowActivity(string $targetActorUri): array { return []; }
-        public function deliverActivity(array|string $activity, string $destinationUrl): bool { return true; }
-        public function parseActivity(string $payload): ?array { return []; }
+        public function getProtocol(): string
+        {
+            return 'lemmy';
+        }
+        public function supports(string $protocol): bool
+        {
+            return strtolower($protocol) === 'lemmy';
+        }
+        public function buildLikeActivity(string $targetUrl): array
+        {
+            return ['type' => 'Like'];
+        }
+        public function buildReplyActivity(string $targetUrl, string $content, ?string $inReplyTo = null): array
+        {
+            return [];
+        }
+        public function buildFollowActivity(string $targetActorUri): array
+        {
+            return [];
+        }
+        public function deliverActivity(array|string $activity, string $destinationUrl): bool
+        {
+            return true;
+        }
+        public function parseActivity(string $payload): ?array
+        {
+            return [];
+        }
     };
 
     $manager->register($mockLemmyAdapter);

@@ -185,28 +185,28 @@ class DiscoveryController
 
         foreach ($result['items'] ?? [] as $item) {
             $xml->startElement('item');
-            $title = !empty($item['title']) ? (string)$item['title'] : mb_substr((string)($item['content']['text'] ?? 'Post'), 0, 50, 'UTF-8');
+            $title = !empty($item['title']) ? (string) $item['title'] : mb_substr((string) ($item['content']['text'] ?? 'Post'), 0, 50, 'UTF-8');
             $xml->writeElement('title', $title);
-            $xml->writeElement('link', (string)($item['url'] ?? $siteFqdn));
+            $xml->writeElement('link', (string) ($item['url'] ?? $siteFqdn));
 
-            $guid = !empty($item['url']) ? (string)$item['url'] : (string)($item['id'] ?? '');
+            $guid = !empty($item['url']) ? (string) $item['url'] : (string) ($item['id'] ?? '');
             $xml->startElement('guid');
             $xml->writeAttribute('isPermaLink', !empty($item['url']) ? 'true' : 'false');
             $xml->text($guid);
             $xml->endElement();
 
-            $pubTs = (int)($item['published_ts'] ?? 0);
+            $pubTs = (int) ($item['published_ts'] ?? 0);
             if ($pubTs > 0) {
                 $xml->writeElement('pubDate', gmdate('r', $pubTs));
             }
 
             if (!empty($item['author']['name'])) {
-                $xml->writeElement('author', (string)$item['author']['name']);
+                $xml->writeElement('author', (string) $item['author']['name']);
             }
 
             if (!empty($item['content']['html'])) {
                 $xml->startElement('content:encoded');
-                $xml->writeCdata((string)$item['content']['html']);
+                $xml->writeCdata((string) $item['content']['html']);
                 $xml->endElement();
             }
 

@@ -89,5 +89,5 @@ it('queues url for force archive with resolved alias', function () {
     expect($result)->toBeTrue();
     $queued = $this->db->query("SELECT * FROM archive_queue WHERE url = 'https://destination.url/x'")->fetch(PDO::FETCH_ASSOC);
     expect($queued)->not->toBeFalse();
-    expect((int)$queued['force_archive'])->toBe(1);
+    expect((int) $queued['force_archive'])->toBe(1);
 });

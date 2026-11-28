@@ -46,13 +46,13 @@ it('successfully translates text via GeminiProvider using mock transport', funct
                     [
                         'content' => [
                             'parts' => [
-                                ['text' => 'Olá mundo! Bem-vindo ao ciberespaço.']
-                            ]
-                        ]
-                    ]
-                ]
+                                ['text' => 'Olá mundo! Bem-vindo ao ciberespaço.'],
+                            ],
+                        ],
+                    ],
+                ],
             ]),
-            'error' => ''
+            'error' => '',
         ];
     };
 
@@ -77,10 +77,10 @@ it('successfully translates text via ClaudeProvider using mock transport', funct
             'code' => 200,
             'body' => json_encode([
                 'content' => [
-                    ['text' => 'Texto traduzido pelo Claude com precisão literária.']
-                ]
+                    ['text' => 'Texto traduzido pelo Claude com precisão literária.'],
+                ],
             ]),
-            'error' => ''
+            'error' => '',
         ];
     };
 
@@ -104,12 +104,12 @@ it('successfully translates text via OpenAiCompatibleProvider using mock transpo
                 'choices' => [
                     [
                         'message' => [
-                            'content' => 'Conteúdo traduzido com sucesso.'
-                        ]
-                    ]
-                ]
+                            'content' => 'Conteúdo traduzido com sucesso.',
+                        ],
+                    ],
+                ],
             ]),
-            'error' => ''
+            'error' => '',
         ];
     };
 
@@ -119,7 +119,7 @@ it('successfully translates text via OpenAiCompatibleProvider using mock transpo
         'https://api.openai.com/v1/chat/completions',
         'sk-fake-key',
         'gpt-4o-mini',
-        $mockTransport
+        $mockTransport,
     );
 
     $result = $provider->translate('Successfully translated content.', 'pt', 'en');
@@ -132,7 +132,7 @@ it('handles rate limits (HTTP 429) and auth errors gracefully by falling back to
         return [
             'code' => 429,
             'body' => json_encode(['error' => ['message' => 'Rate limit exceeded']]),
-            'error' => 'Too Many Requests'
+            'error' => 'Too Many Requests',
         ];
     };
 
@@ -159,13 +159,13 @@ it('uses TranslationCacheService to prevent redundant AI API calls', function ()
                     [
                         'content' => [
                             'parts' => [
-                                ['text' => 'Tradução memorizada em cache.']
-                            ]
-                        ]
-                    ]
-                ]
+                                ['text' => 'Tradução memorizada em cache.'],
+                            ],
+                        ],
+                    ],
+                ],
             ]),
-            'error' => ''
+            'error' => '',
         ];
     };
 

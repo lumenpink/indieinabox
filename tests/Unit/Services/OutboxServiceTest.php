@@ -64,19 +64,41 @@ test('OutboxService enqueues delivery and broadcasts to distinct inboxes', funct
 
 test('OutboxService dispatches pending items using federation adapter', function () {
     $deliveredItems = [];
-    $mockAdapter = new class($deliveredItems) implements FederationAdapter {
+    $mockAdapter = new class ($deliveredItems) implements FederationAdapter {
         private array $items;
-        public function __construct(array &$items) { $this->items = &$items; }
-        public function getProtocol(): string { return 'test-proto'; }
-        public function supports(string $protocol): bool { return $protocol === 'test-proto'; }
-        public function buildLikeActivity(string $targetUrl): array { return []; }
-        public function buildReplyActivity(string $targetUrl, string $content, ?string $inReplyTo = null): array { return []; }
-        public function buildFollowActivity(string $targetActorUri): array { return []; }
-        public function deliverActivity(array|string $activity, string $destinationUrl): bool {
+        public function __construct(array &$items)
+        {
+            $this->items = &$items;
+        }
+        public function getProtocol(): string
+        {
+            return 'test-proto';
+        }
+        public function supports(string $protocol): bool
+        {
+            return $protocol === 'test-proto';
+        }
+        public function buildLikeActivity(string $targetUrl): array
+        {
+            return [];
+        }
+        public function buildReplyActivity(string $targetUrl, string $content, ?string $inReplyTo = null): array
+        {
+            return [];
+        }
+        public function buildFollowActivity(string $targetActorUri): array
+        {
+            return [];
+        }
+        public function deliverActivity(array|string $activity, string $destinationUrl): bool
+        {
             $this->items[] = ['activity' => $activity, 'inbox' => $destinationUrl];
             return true;
         }
-        public function parseActivity(string $payload): ?array { return null; }
+        public function parseActivity(string $payload): ?array
+        {
+            return null;
+        }
     };
 
     $this->federationManager->register($mockAdapter);

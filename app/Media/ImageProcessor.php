@@ -27,7 +27,7 @@ class ImageProcessor
         string $caminhoDestino,
         int $tamanhoFocal,
         array $corBG,
-        array $corFG
+        array $corFG,
     ): bool {
         if (!is_dir(dirname($caminhoDestino))) {
             mkdir(dirname($caminhoDestino), 0777, true);
@@ -82,10 +82,10 @@ class ImageProcessor
         $srcY = 0;
 
         if ($larguraOrig > $alturaOrig) {
-            $srcX = (int)((float)($larguraOrig - $alturaOrig) / 2.0);
+            $srcX = (int) ((float) ($larguraOrig - $alturaOrig) / 2.0);
             $larguraOrig = $alturaOrig;
         } else {
-            $srcY = (int)((float)($alturaOrig - $larguraOrig) / 2.0);
+            $srcY = (int) ((float) ($alturaOrig - $larguraOrig) / 2.0);
             $alturaOrig = $larguraOrig;
         }
 
@@ -100,7 +100,7 @@ class ImageProcessor
             $tamanhoFocal,
             $tamanhoFocal,
             $larguraOrig,
-            $alturaOrig
+            $alturaOrig,
         );
 
         $imgFinal = imagecreate($tamanhoFocal, $tamanhoFocal);
@@ -113,7 +113,7 @@ class ImageProcessor
                 $r = ($rgb >> 16) & 0xFF;
                 $g = ($rgb >> 8) & 0xFF;
                 $b = $rgb & 0xFF;
-                $luminosidade = ((float)$r * 0.299 + (float)$g * 0.587 + (float)$b * 0.114);
+                $luminosidade = ((float) $r * 0.299 + (float) $g * 0.587 + (float) $b * 0.114);
 
                 $cor = ($luminosidade > 128) ? $allocatedBG : $allocatedFG;
                 imagesetpixel($imgFinal, $x, $y, $cor);
@@ -142,7 +142,7 @@ class ImageProcessor
         int $larguraFocal,
         array $corBG,
         array $corFG,
-        bool $aplicarAutomacao = true
+        bool $aplicarAutomacao = true,
     ): bool {
         if (!is_dir(dirname($caminhoDestino))) {
             mkdir(dirname($caminhoDestino), 0777, true);
@@ -192,7 +192,7 @@ class ImageProcessor
 
         $larguraOrig = imagesx($imgOriginal);
         $alturaOrig = imagesy($imgOriginal);
-        $alturaFocal = (int)(((float)$alturaOrig / (float)$larguraOrig) * (float)$larguraFocal);
+        $alturaFocal = (int) (((float) $alturaOrig / (float) $larguraOrig) * (float) $larguraFocal);
 
         $imgRedimensionada = imagecreatetruecolor($larguraFocal, $alturaFocal);
         imagecopyresampled(
@@ -205,7 +205,7 @@ class ImageProcessor
             $larguraFocal,
             $alturaFocal,
             $larguraOrig,
-            $alturaOrig
+            $alturaOrig,
         );
 
         $brilhoTotal = 0.0;
@@ -213,13 +213,13 @@ class ImageProcessor
         for ($y = 0; $y < $alturaFocal; $y += 10) {
             for ($x = 0; $x < $larguraFocal; $x += 10) {
                 $rgb = imagecolorat($imgRedimensionada, $x, $y);
-                $brilhoTotal += ((float)(($rgb >> 16) & 0xFF) * 0.299
-                    + (float)(($rgb >> 8) & 0xFF) * 0.587
-                    + (float)($rgb & 0xFF) * 0.114);
+                $brilhoTotal += ((float) (($rgb >> 16) & 0xFF) * 0.299
+                    + (float) (($rgb >> 8) & 0xFF) * 0.587
+                    + (float) ($rgb & 0xFF) * 0.114);
                 $amostras++;
             }
         }
-        $luminanciaMedia = ($brilhoTotal / (float)$amostras) / 255.0;
+        $luminanciaMedia = ($brilhoTotal / (float) $amostras) / 255.0;
 
         $fatorGamma = 1.0;
         $fatorContraste = 1.0;
@@ -235,7 +235,7 @@ class ImageProcessor
         for ($y = 0; $y < $alturaFocal; $y++) {
             for ($x = 0; $x < $larguraFocal; $x++) {
                 $rgb = imagecolorat($imgRedimensionada, $x, $y);
-                $v = ((float)(($rgb >> 16) & 0xFF) * 0.299 + (float)(($rgb >> 8) & 0xFF) * 0.587 + (float)($rgb & 0xFF) * 0.114) / 255.0;
+                $v = ((float) (($rgb >> 16) & 0xFF) * 0.299 + (float) (($rgb >> 8) & 0xFF) * 0.587 + (float) ($rgb & 0xFF) * 0.114) / 255.0;
 
                 if ($aplicarAutomacao) {
                     $v = pow($v, $fatorGamma);
@@ -250,9 +250,9 @@ class ImageProcessor
             for ($x = 0; $x < $larguraFocal; $x++) {
                 $oldPixel = $matrix[$y][$x];
                 $newPixel = ($oldPixel > 128) ? 255 : 0;
-                $matrix[$y][$x] = (float)$newPixel;
+                $matrix[$y][$x] = (float) $newPixel;
 
-                $errorVal = ($oldPixel - (float)$newPixel) / 8.0;
+                $errorVal = ($oldPixel - (float) $newPixel) / 8.0;
 
                 if ($x + 1 < $larguraFocal) {
                     $matrix[$y][$x + 1] += $errorVal;
@@ -311,7 +311,7 @@ class ImageProcessor
         int $targetHeight,
         array $corBG,
         array $corFG,
-        bool $aplicarAutomacao = true
+        bool $aplicarAutomacao = true,
     ): bool {
         if (!is_dir(dirname($caminhoDestino))) {
             mkdir(dirname($caminhoDestino), 0777, true);
@@ -351,19 +351,19 @@ class ImageProcessor
         $origWidth = imagesx($imgOriginal);
         $origHeight = imagesy($imgOriginal);
 
-        $targetRatio = (float)$targetWidth / (float)$targetHeight;
-        $origRatio = (float)$origWidth / (float)$origHeight;
+        $targetRatio = (float) $targetWidth / (float) $targetHeight;
+        $origRatio = (float) $origWidth / (float) $origHeight;
 
         if ($origRatio > $targetRatio) {
             $cropHeight = $origHeight;
-            $cropWidth = (int)((float)$origHeight * $targetRatio);
-            $cropX = (int)(((float)$origWidth - (float)$cropWidth) / 2.0);
+            $cropWidth = (int) ((float) $origHeight * $targetRatio);
+            $cropX = (int) (((float) $origWidth - (float) $cropWidth) / 2.0);
             $cropY = 0;
         } else {
             $cropWidth = $origWidth;
-            $cropHeight = (int)((float)$origWidth / $targetRatio);
+            $cropHeight = (int) ((float) $origWidth / $targetRatio);
             $cropX = 0;
-            $cropY = (int)(((float)$origHeight - (float)$cropHeight) / 2.0);
+            $cropY = (int) (((float) $origHeight - (float) $cropHeight) / 2.0);
         }
 
         $imgRedimensionada = imagecreatetruecolor($targetWidth, $targetHeight);
@@ -377,7 +377,7 @@ class ImageProcessor
             $targetWidth,
             $targetHeight,
             $cropWidth,
-            $cropHeight
+            $cropHeight,
         );
 
         $brilhoTotal = 0.0;
@@ -385,13 +385,13 @@ class ImageProcessor
         for ($y = 0; $y < $targetHeight; $y += 10) {
             for ($x = 0; $x < $targetWidth; $x += 10) {
                 $rgb = imagecolorat($imgRedimensionada, $x, $y);
-                $brilhoTotal += ((float)(($rgb >> 16) & 0xFF) * 0.299
-                    + (float)(($rgb >> 8) & 0xFF) * 0.587
-                    + (float)($rgb & 0xFF) * 0.114);
+                $brilhoTotal += ((float) (($rgb >> 16) & 0xFF) * 0.299
+                    + (float) (($rgb >> 8) & 0xFF) * 0.587
+                    + (float) ($rgb & 0xFF) * 0.114);
                 $amostras++;
             }
         }
-        $luminanciaMedia = ($brilhoTotal / (float)$amostras) / 255.0;
+        $luminanciaMedia = ($brilhoTotal / (float) $amostras) / 255.0;
 
         $fatorGamma = 1.0;
         $fatorContraste = 1.0;
@@ -407,7 +407,7 @@ class ImageProcessor
         for ($y = 0; $y < $targetHeight; $y++) {
             for ($x = 0; $x < $targetWidth; $x++) {
                 $rgb = imagecolorat($imgRedimensionada, $x, $y);
-                $v = ((float)(($rgb >> 16) & 0xFF) * 0.299 + (float)(($rgb >> 8) & 0xFF) * 0.587 + (float)($rgb & 0xFF) * 0.114) / 255.0;
+                $v = ((float) (($rgb >> 16) & 0xFF) * 0.299 + (float) (($rgb >> 8) & 0xFF) * 0.587 + (float) ($rgb & 0xFF) * 0.114) / 255.0;
 
                 if ($aplicarAutomacao) {
                     $v = pow($v, $fatorGamma);
@@ -422,9 +422,9 @@ class ImageProcessor
             for ($x = 0; $x < $targetWidth; $x++) {
                 $oldPixel = $matrix[$y][$x];
                 $newPixel = ($oldPixel > 128) ? 255 : 0;
-                $matrix[$y][$x] = (float)$newPixel;
+                $matrix[$y][$x] = (float) $newPixel;
 
-                $errorVal = ($oldPixel - (float)$newPixel) / 8.0;
+                $errorVal = ($oldPixel - (float) $newPixel) / 8.0;
 
                 if ($x + 1 < $targetWidth) {
                     $matrix[$y][$x + 1] += $errorVal;
@@ -478,7 +478,7 @@ class ImageProcessor
         string $caminhoOriginal,
         string $caminhoDestinoBase,
         array $corBG,
-        array $corFG
+        array $corFG,
     ): array {
         $sizes = [
             '1200x630' => [1200, 630],
@@ -513,7 +513,7 @@ class ImageProcessor
     public static function convertToBaselineJpeg(
         string $caminhoOriginal,
         string $caminhoDestino,
-        int $qualidade = 85
+        int $qualidade = 85,
     ): bool {
         if (!is_dir(dirname($caminhoDestino))) {
             mkdir(dirname($caminhoDestino), 0777, true);

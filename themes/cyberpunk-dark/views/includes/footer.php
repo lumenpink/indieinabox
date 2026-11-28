@@ -2,6 +2,7 @@
 /** @var \Indieinabox\Page\Page $page */
 /** @var \Indieinabox\Site\Site $site */
 use Indieinabox\Theme\ThemeData;
+
 $activeFooterLinks = $footerLinks ?? ($GLOBALS['footerLinks'] ?? []);
 ?>
 <footer role="contentinfo">

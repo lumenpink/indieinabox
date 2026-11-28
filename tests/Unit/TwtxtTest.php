@@ -28,7 +28,7 @@ it('cleans messages correctly by removing markdown and formatting to single line
     $cleaned = TwtxtManager::cleanMessage($raw);
 
     expect($cleaned)->toBe(
-        "This is a bold and italic note. Check out link (https://lumen.pink). Obsidian link Custom Label and Simple Link."
+        "This is a bold and italic note. Check out link (https://lumen.pink). Obsidian link Custom Label and Simple Link.",
     );
 });
 
@@ -285,18 +285,37 @@ it('filters entries via local mute lists for nick, url, and keywords', function 
 
 it('filters timeline ingestion when entries match MicrosubFilterService rules', function () {
     $filterMock = new class implements \Indieinabox\Services\Contracts\MicrosubFilterServiceInterface {
-        public function evaluate(array $entry, string $channelUid = '*'): ?string {
+        public function evaluate(array $entry, string $channelUid = '*'): ?string
+        {
             if (str_contains($entry['content'] ?? '', 'blocked-token')) {
                 return 'drop';
             }
             return null;
         }
-        public function shouldMute(array $entry, string $channelUid = '*'): bool { return false; }
-        public function shouldAutoArchive(array $entry, string $channelUid = '*'): bool { return false; }
-        public function shouldDrop(array $entry, string $channelUid = '*'): bool { return false; }
-        public function getFilters(?string $channelUid = null): array { return []; }
-        public function addFilter(string $filterType, string $content, string $action = 'mute', string $channelUid = '*'): int { return 1; }
-        public function deleteFilter(int $id): bool { return true; }
+        public function shouldMute(array $entry, string $channelUid = '*'): bool
+        {
+            return false;
+        }
+        public function shouldAutoArchive(array $entry, string $channelUid = '*'): bool
+        {
+            return false;
+        }
+        public function shouldDrop(array $entry, string $channelUid = '*'): bool
+        {
+            return false;
+        }
+        public function getFilters(?string $channelUid = null): array
+        {
+            return [];
+        }
+        public function addFilter(string $filterType, string $content, string $action = 'mute', string $channelUid = '*'): int
+        {
+            return 1;
+        }
+        public function deleteFilter(int $id): bool
+        {
+            return true;
+        }
     };
 
     $manager = new TwtxtManager($filterMock);
@@ -324,6 +343,3 @@ it('filters timeline ingestion when entries match MicrosubFilterService rules', 
     unlink($cacheFile);
     rmdir($cacheDir);
 });
-
-
-

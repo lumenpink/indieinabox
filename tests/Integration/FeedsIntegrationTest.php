@@ -39,7 +39,7 @@ afterEach(function () use ($integTempDir) {
     if (is_dir($integTempDir)) {
         $files = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($integTempDir, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($files as $fileinfo) {
             $todo = ($fileinfo->isDir() && !$fileinfo->isLink()) ? 'rmdir' : 'unlink';

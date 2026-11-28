@@ -11,8 +11,8 @@ use Indieinabox\Repositories\SqliteSettingsRepository;
 
 /**
  * Class Database
- * 
- * Provides a singleton PDO connection to the SQLite database and offers helper 
+ *
+ * Provides a singleton PDO connection to the SQLite database and offers helper
  * methods for fetching settings, translations, and content configurations.
  */
 class Database
@@ -40,13 +40,13 @@ class Database
 
         try {
             self::$db = new PDO('sqlite:' . $path, '', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-            
+
             // Wait up to 5 seconds if the database is busy (locked) instead of throwing an immediate error
             self::$db->setAttribute(PDO::ATTR_TIMEOUT, 5);
-            
+
             // Enable Write-Ahead Logging (WAL) for better concurrent read/write performance
             self::$db->exec('PRAGMA journal_mode = WAL;');
-            
+
             // Synchronous NORMAL is perfectly safe in WAL mode and faster than FULL
             self::$db->exec('PRAGMA synchronous = NORMAL;');
 

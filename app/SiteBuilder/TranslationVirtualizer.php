@@ -49,7 +49,7 @@ class TranslationVirtualizer
         ?SettingsRepositoryInterface $settingsRepo = null,
         ?TaxonomyServiceInterface $taxonomyService = null,
         ?\Indieinabox\Localization\Contracts\TranslationEngineInterface $translationEngine = null,
-        ?PersistentTaxonomyTranslationRepository $taxonomyRepo = null
+        ?PersistentTaxonomyTranslationRepository $taxonomyRepo = null,
     ) {
         $this->site = $site;
         $container = class_exists(Container::class) ? Container::getInstance() : null;
@@ -68,22 +68,22 @@ class TranslationVirtualizer
         }
 
         $config = Database::getAllSettings();
-        $this->aiProviderName = strtolower(trim((string)($config['ai_translation_provider'] ?? '')));
-        $this->aiModelName = trim((string)($config['ai_translation_model'] ?? ''));
+        $this->aiProviderName = strtolower(trim((string) ($config['ai_translation_provider'] ?? '')));
+        $this->aiModelName = trim((string) ($config['ai_translation_model'] ?? ''));
 
         if ($translationEngine !== null) {
             $this->translationEngine = $translationEngine;
         } elseif ($container && $container->has(\Indieinabox\Localization\Contracts\TranslationEngineInterface::class)) {
             $this->translationEngine = $container->get(\Indieinabox\Localization\Contracts\TranslationEngineInterface::class);
         } else {
-            $aiApiKey = trim((string)($config['ai_translation_api_key'] ?? ''));
-            $aiEndpoint = trim((string)($config['ai_translation_endpoint'] ?? ''));
+            $aiApiKey = trim((string) ($config['ai_translation_api_key'] ?? ''));
+            $aiEndpoint = trim((string) ($config['ai_translation_endpoint'] ?? ''));
 
             $aiProvider = null;
             if ($this->aiProviderName === 'gemini') {
                 $aiProvider = new GeminiProvider(
                     $aiApiKey,
-                    $this->aiModelName ?: AiModels::getDefaultModel('gemini')
+                    $this->aiModelName ?: AiModels::getDefaultModel('gemini'),
                 );
             } elseif ($this->aiProviderName === 'openai') {
                 $aiProvider = new OpenAiCompatibleProvider(
@@ -91,7 +91,7 @@ class TranslationVirtualizer
                     'OpenAI GPT',
                     $aiEndpoint ?: 'https://api.openai.com/v1/chat/completions',
                     $aiApiKey,
-                    $this->aiModelName ?: AiModels::getDefaultModel('openai')
+                    $this->aiModelName ?: AiModels::getDefaultModel('openai'),
                 );
             } elseif ($this->aiProviderName === 'grok') {
                 $aiProvider = new OpenAiCompatibleProvider(
@@ -99,12 +99,12 @@ class TranslationVirtualizer
                     'xAI Grok',
                     $aiEndpoint ?: 'https://api.x.ai/v1/chat/completions',
                     $aiApiKey,
-                    $this->aiModelName ?: AiModels::getDefaultModel('grok')
+                    $this->aiModelName ?: AiModels::getDefaultModel('grok'),
                 );
             } elseif ($this->aiProviderName === 'claude') {
                 $aiProvider = new ClaudeProvider(
                     $aiApiKey,
-                    $this->aiModelName ?: AiModels::getDefaultModel('claude')
+                    $this->aiModelName ?: AiModels::getDefaultModel('claude'),
                 );
             } elseif ($this->aiProviderName === 'ollama') {
                 $aiProvider = new OpenAiCompatibleProvider(
@@ -112,7 +112,7 @@ class TranslationVirtualizer
                     'Ollama (Local)',
                     $aiEndpoint ?: 'http://localhost:11434/v1/chat/completions',
                     '',
-                    $this->aiModelName ?: AiModels::getDefaultModel('ollama')
+                    $this->aiModelName ?: AiModels::getDefaultModel('ollama'),
                 );
             }
 
@@ -196,7 +196,7 @@ class TranslationVirtualizer
             $parity,
             $existing,
             $urlTranslationsArr,
-            $reverseTranslations
+            $reverseTranslations,
         );
 
         // =========================================================================
@@ -248,8 +248,8 @@ class TranslationVirtualizer
                 if (!isset($existing[$key])) {
                     if ($autoVirtualize === 'disabled') {
                         throw new RuntimeException(
-                            "Translation Parity rule '{$parity}' violated. " .
-                            "Missing translation for '{$page->slug}' in '{$targetLang}'."
+                            "Translation Parity rule '{$parity}' violated. "
+                            . "Missing translation for '{$page->slug}' in '{$targetLang}'.",
                         );
                     }
 
@@ -292,7 +292,7 @@ class TranslationVirtualizer
                             $cloned->metadata->summary = $this->translationEngine->translateText(
                                 $page->metadata->summary,
                                 $targetLang,
-                                $sourceLang
+                                $sourceLang,
                             );
                             $cloned->metadata->summary_origin = 'ai';
                         }
@@ -436,7 +436,7 @@ class TranslationVirtualizer
         string $parity,
         array $existing,
         array &$urlTranslationsArr,
-        array &$reverseTranslations
+        array &$reverseTranslations,
     ): void {
         if (!($this->translationEngine instanceof AiTranslationEngine)) {
             return;
@@ -456,9 +456,15 @@ class TranslationVirtualizer
                 }
 
                 $targetIsMain = ($targetLang === $defaultLang);
-                if ($parity === 'from-main-only' && !$sourceIsMain) continue;
-                if ($parity === 'from-sublang-only' && $sourceIsMain) continue;
-                if ($parity === 'inter-sublang-only' && ($sourceIsMain || $targetIsMain)) continue;
+                if ($parity === 'from-main-only' && !$sourceIsMain) {
+                    continue;
+                }
+                if ($parity === 'from-sublang-only' && $sourceIsMain) {
+                    continue;
+                }
+                if ($parity === 'inter-sublang-only' && ($sourceIsMain || $targetIsMain)) {
+                    continue;
+                }
 
                 // 1. Translate Title & Slug if missing
                 if (!isset($urlTranslationsArr[$baseNick][$targetLang])) {
@@ -585,7 +591,7 @@ class TranslationVirtualizer
         Page $page,
         string $targetLang,
         string $sourceLang = 'en',
-        array $urlTranslationsArr = []
+        array $urlTranslationsArr = [],
     ): void {
         $hasTitle = !empty($page->title)
             && $page->title !== 'Untitled'
@@ -633,8 +639,12 @@ class TranslationVirtualizer
                 }
 
                 $finalUrl = $path;
-                if ($query) $finalUrl .= '?' . $query;
-                if ($fragment) $finalUrl .= '#' . $fragment;
+                if ($query) {
+                    $finalUrl .= '?' . $query;
+                }
+                if ($fragment) {
+                    $finalUrl .= '#' . $fragment;
+                }
                 return $finalUrl;
             };
 

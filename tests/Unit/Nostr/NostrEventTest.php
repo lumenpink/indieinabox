@@ -20,7 +20,7 @@ it('builds, serializes, and signs a NIP-01 Kind 1 event correctly', function () 
         createdAt: $createdAt,
         kind: 1,
         tags: $tags,
-        content: $content
+        content: $content,
     );
 
     $serialized = $event->serialize();

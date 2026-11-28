@@ -83,8 +83,8 @@ class LanguageProcessor
         }
 
         foreach ($page->localization->otherlang as $key => $value) {
-            $page->localization->otherlangpath[$key] =
-                $value === $this->site->localization->defaultLang ? "" : $value . "/";
+            $page->localization->otherlangpath[$key]
+                = $value === $this->site->localization->defaultLang ? "" : $value . "/";
         }
         return $page;
     }
@@ -97,8 +97,8 @@ class LanguageProcessor
      */
     private function processLanguagePaths(Page $page): Page
     {
-        $page->localization->langpath =
-            $page->localization->lang === $this->site->localization->defaultLang
+        $page->localization->langpath
+            = $page->localization->lang === $this->site->localization->defaultLang
             ? ""
             : $page->localization->lang . "/";
 

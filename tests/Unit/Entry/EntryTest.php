@@ -241,4 +241,3 @@ it('creates Entry from twtxt data with hashtags, mentions, and dynamic propertie
     expect(isset($entry->timestamp))->toBeTrue();
     expect(isset($entry->non_existent))->toBeFalse();
 });
-

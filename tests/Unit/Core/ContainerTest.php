@@ -35,7 +35,7 @@ test('it resolves factory closures and caches singletons', function () {
     $callCount = 0;
     $this->container->singleton('counter_service', function () use (&$callCount) {
         $callCount++;
-        return (object)['count' => $callCount];
+        return (object) ['count' => $callCount];
     });
 
     $s1 = $this->container->get('counter_service');

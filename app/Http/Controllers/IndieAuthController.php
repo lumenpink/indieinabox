@@ -110,7 +110,7 @@ class IndieAuthController extends AbstractController
             /** @psalm-suppress InvalidArgument */             ConsentView::renderLoginForm(
                 $this->site,
                 $_POST,
-                'IndieAuth is not configured on this server (password is empty).'
+                'IndieAuth is not configured on this server (password is empty).',
             );
             return;
         }
@@ -129,7 +129,7 @@ class IndieAuthController extends AbstractController
             $scope,
             $codeChallenge,
             $codeChallengeMethod,
-            $state
+            $state,
         );
 
         $joinChar = (strpos($redirectUri, '?') === false) ? '?' : '&';

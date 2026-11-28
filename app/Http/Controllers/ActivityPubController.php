@@ -32,7 +32,7 @@ class ActivityPubController extends AbstractController
         ?KeyManager $keyManager = null,
         ?InteractionHandler $interactionHandler = null,
         ?ActivityPubC2SInterface $c2s = null,
-        ?FlowerbedGroupInterface $flowerbedGroup = null
+        ?FlowerbedGroupInterface $flowerbedGroup = null,
     ) {
         parent::__construct($site);
         $this->db = $db ?? Database::getDb();

@@ -16,12 +16,24 @@ if (php_sapi_name() === 'cli') {
     $options = [];
     if (isset($argv)) {
         foreach ($argv as $arg) {
-            if ($arg === '-s') $options['s'] = false;
-            if ($arg === '-d') $options['d'] = false;
-            if ($arg === '-f') $options['f'] = false;
-            if ($arg === '-a') $options['a'] = false;
-            if ($arg === '-M') $options['M'] = false;
-            if ($arg === '-m') $options['m'] = false;
+            if ($arg === '-s') {
+                $options['s'] = false;
+            }
+            if ($arg === '-d') {
+                $options['d'] = false;
+            }
+            if ($arg === '-f') {
+                $options['f'] = false;
+            }
+            if ($arg === '-a') {
+                $options['a'] = false;
+            }
+            if ($arg === '-M') {
+                $options['M'] = false;
+            }
+            if ($arg === '-m') {
+                $options['m'] = false;
+            }
         }
     }
 }
@@ -58,7 +70,7 @@ if (empty($config['sitename'])) {
         'themedir' => 'resources',
         'lang' => 'en',
         'defaultlang' => 'en',
-        'support' => ['md', 'txt', 'html', 'htm']
+        'support' => ['md', 'txt', 'html', 'htm'],
     ], $config);
 }
 if (isset($options["s"])) {
@@ -118,13 +130,13 @@ if (isset($config['fqdn'])) {
     $site->metadata->fqdn = $config['fqdn'];
 }
 if (isset($config['indieauth_password'])) {
-    $site->metadata->indieauthPassword = (string)$config['indieauth_password'];
+    $site->metadata->indieauthPassword = (string) $config['indieauth_password'];
 }
 if (isset($config['support'])) {
     $site->support->support = $config['support'];
 }
 if (isset($config['buildall'])) {
-    $site->options->buildAll = (bool)$config['buildall'];
+    $site->options->buildAll = (bool) $config['buildall'];
 }
 if (isset($config['outputdir'])) {
     $baseOut = $config['outputdir'];
@@ -158,19 +170,19 @@ if (isset($config['prettylinks'])) {
 }
 
 if (isset($config['skipstatic'])) {
-    $site->options->skipStatic = (bool)$config['skipstatic'];
+    $site->options->skipStatic = (bool) $config['skipstatic'];
 }
 if (isset($config['forcestaticoverride'])) {
-    $site->options->forceStaticOverride = (bool)$config['forcestaticoverride'];
+    $site->options->forceStaticOverride = (bool) $config['forcestaticoverride'];
 }
 if (isset($config['forcerebuild'])) {
-    $site->options->forceRebuild = (bool)$config['forcerebuild'];
+    $site->options->forceRebuild = (bool) $config['forcerebuild'];
 }
 if (isset($config['skipmedia'])) {
-    $site->options->skipMedia = (bool)$config['skipmedia'];
+    $site->options->skipMedia = (bool) $config['skipmedia'];
 }
 if (isset($config['skippages'])) {
-    $site->options->skipPages = (bool)$config['skippages'];
+    $site->options->skipPages = (bool) $config['skippages'];
 }
 
 if (isset($config['twtxt'])) {

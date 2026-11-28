@@ -52,7 +52,7 @@ class InboxProcessor
         ?callable $fetcher = null,
         ?callable $jsonFetcher = null,
         ?callable $signatureVerifier = null,
-        ?IngestInteractionServiceInterface $ingestService = null
+        ?IngestInteractionServiceInterface $ingestService = null,
     ) {
         $this->site = $site;
         $this->db = $db;
@@ -416,7 +416,7 @@ class InboxProcessor
             'id' => $acceptId,
             'type' => 'Accept',
             'actor' => $fqdn . '/actor',
-            'object' => $followActivity
+            'object' => $followActivity,
         ];
 
         $sql = "INSERT INTO activitypub_outbox (payload_json, target_inbox, status, created_at) VALUES (?, ?, 'pending', ?)";
@@ -525,7 +525,7 @@ class InboxProcessor
         if (empty($fqdn)) {
             $fqdn = $this->site->metadata->fqdn ?? '';
         }
-        $fqdn = rtrim((string)$fqdn, '/');
+        $fqdn = rtrim((string) $fqdn, '/');
 
         $endpoint = 'https://' . $akismetKey . '.rest.akismet.com/1.1/comment-check';
 
@@ -536,7 +536,7 @@ class InboxProcessor
             'comment_type' => 'comment',
             'comment_author' => $commentData['author_name'] ?? '',
             'comment_author_url' => $commentData['author_url'] ?? '',
-            'comment_content' => $commentData['content'] ?? ''
+            'comment_content' => $commentData['content'] ?? '',
         ];
 
         $ch = curl_init($endpoint);
@@ -547,7 +547,7 @@ class InboxProcessor
         $res = curl_exec($ch);
         curl_close($ch);
 
-        return trim((string)$res) === 'true';
+        return trim((string) $res) === 'true';
     }
 
     /**

@@ -27,7 +27,7 @@ class OpenAiCompatibleProvider implements AiTranslationProviderInterface
         string $endpoint = 'https://api.openai.com/v1/chat/completions',
         string $apiKey = '',
         string $model = 'gpt-4o-mini',
-        ?callable $transport = null
+        ?callable $transport = null,
     ) {
         $this->name = $name;
         $this->label = $label;
@@ -72,14 +72,14 @@ class OpenAiCompatibleProvider implements AiTranslationProviderInterface
             'model' => $this->model,
             'messages' => [
                 ['role' => 'system', 'content' => $systemPrompt],
-                ['role' => 'user', 'content' => $text]
+                ['role' => 'user', 'content' => $text],
             ],
-            'temperature' => 0.2
+            'temperature' => 0.2,
         ];
 
-        $jsonPayload = (string)json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $jsonPayload = (string) json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         $headers = [
-            'Content-Type: application/json'
+            'Content-Type: application/json',
         ];
         if ($this->apiKey !== '') {
             $headers[] = 'Authorization: Bearer ' . $this->apiKey;

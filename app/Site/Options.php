@@ -86,7 +86,7 @@ class Options
         bool $prettylinks = true,
         int $feed_limit = 20,
         string $translation_parity = 'full',
-        string $translation_auto = 'pseudo'
+        string $translation_auto = 'pseudo',
     ) {
         $this->buildAll = $buildAll;
         $this->skipStatic = $skipStatic;

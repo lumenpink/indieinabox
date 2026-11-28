@@ -52,7 +52,7 @@ class ArchiveService
             $ts = $timestamp ?? time();
 
             $stmt = $this->db->prepare(
-                "SELECT * FROM archived_links WHERE url = ? ORDER BY ABS(timestamp - ?) ASC LIMIT 1"
+                "SELECT * FROM archived_links WHERE url = ? ORDER BY ABS(timestamp - ?) ASC LIMIT 1",
             );
             $stmt->execute([$normUrl, $ts]);
             $result = $stmt->fetch(PDO::FETCH_ASSOC);

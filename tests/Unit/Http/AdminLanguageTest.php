@@ -200,4 +200,3 @@ test('AdminController saves lang_display_mode to repository and site localizatio
 
     expect($repo->get('lang_display_mode'))->toBe('short');
 });
-

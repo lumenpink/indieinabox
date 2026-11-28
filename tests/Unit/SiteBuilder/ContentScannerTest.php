@@ -132,4 +132,3 @@ it('scans intro.md into page collection for virtualization and multilingual home
     expect($intro)->not->toBeNull();
     expect($intro->nick)->toBe('intro');
 });
-

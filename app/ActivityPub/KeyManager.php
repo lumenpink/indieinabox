@@ -55,8 +55,8 @@ class KeyManager
             $details = openssl_pkey_get_details($res);
             $pubKey = $details["key"] ?? '';
 
-            $sql = "INSERT INTO activitypub_keys (key_id, private_key, public_key, created_at) " .
-                   "VALUES (?, ?, ?, ?)";
+            $sql = "INSERT INTO activitypub_keys (key_id, private_key, public_key, created_at) "
+                   . "VALUES (?, ?, ?, ?)";
             $insert = $this->db->prepare($sql);
             $insert->execute([$keyId, $privKey, $pubKey, time()]);
         }
@@ -73,7 +73,7 @@ class KeyManager
         $stmt = $this->db->prepare("SELECT public_key FROM activitypub_keys WHERE key_id = ?");
         $stmt->execute([$keyId]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $row ? (string)$row['public_key'] : null;
+        return $row ? (string) $row['public_key'] : null;
     }
 
     /**
@@ -87,6 +87,6 @@ class KeyManager
         $stmt = $this->db->prepare("SELECT private_key FROM activitypub_keys WHERE key_id = ?");
         $stmt->execute([$keyId]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $row ? (string)$row['private_key'] : null;
+        return $row ? (string) $row['private_key'] : null;
     }
 }

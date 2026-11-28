@@ -51,7 +51,7 @@ test('MediaHandler uploads valid image and returns Location URL', function () {
         'error' => UPLOAD_ERR_OK,
     ];
 
-    $res = MediaHandler::handleUpload($this->site, $file, fn ($src, $dst) => copy($src, $dst));
+    $res = MediaHandler::handleUpload($this->site, $file, fn($src, $dst) => copy($src, $dst));
     expect($res['status'])->toBe(201);
     expect($res['headers'])->toHaveKey('Location');
     expect($res['headers']['Location'])->toStartWith('https://example.com/media/');

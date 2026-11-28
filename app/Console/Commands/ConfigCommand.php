@@ -26,9 +26,9 @@ class ConfigCommand extends AbstractCommand
     #[\Override]
     public function getUsage(): string
     {
-        return "Usage:\n" .
-               "  php indieinabox.php config set --key <key> --value <value>\n" .
-               "  php indieinabox.php config get --key <key>";
+        return "Usage:\n"
+               . "  php indieinabox.php config set --key <key> --value <value>\n"
+               . "  php indieinabox.php config get --key <key>";
     }
 
     #[\Override]

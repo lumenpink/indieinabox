@@ -33,7 +33,7 @@ afterEach(function () use ($funcTempDir) {
     if (is_dir($funcTempDir)) {
         $files = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($funcTempDir, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($files as $fileinfo) {
             $todo = ($fileinfo->isDir() && !$fileinfo->isLink()) ? 'rmdir' : 'unlink';
@@ -46,7 +46,7 @@ afterEach(function () use ($funcTempDir) {
 describe('Feeds Ingestion Workflow', function () {
     it('executes full feed ingestion across multiple formats, timeline reading, and pruning', function () {
         $fetcher = new FetchFeedsService();
-        $microsub = new class(null, $fetcher) extends MicrosubService {
+        $microsub = new class (null, $fetcher) extends MicrosubService {
             protected function fetchUrl(string $url, $context = null)
             {
                 if (str_contains($url, 'rss.xml')) {

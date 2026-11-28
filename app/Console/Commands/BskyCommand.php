@@ -33,10 +33,10 @@ class BskyCommand extends AbstractCommand
     #[\Override]
     public function getUsage(): string
     {
-        return "php indieinabox.php bsky test\n" .
-               "php indieinabox.php bsky syndicate <filepath|slug> [--force]\n" .
-               "php indieinabox.php bsky post \"<text>\" [--image=<path>]\n" .
-               "php indieinabox.php bsky did";
+        return "php indieinabox.php bsky test\n"
+               . "php indieinabox.php bsky syndicate <filepath|slug> [--force]\n"
+               . "php indieinabox.php bsky post \"<text>\" [--image=<path>]\n"
+               . "php indieinabox.php bsky did";
     }
 
     #[\Override]

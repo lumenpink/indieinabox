@@ -83,7 +83,7 @@ class Yaml
     /**
      * @var array
      */
-    private array $SavedGroups = array();
+    private array $SavedGroups = [];
     /**
      * @var int
      */
@@ -94,7 +94,7 @@ class Yaml
      *
      * @var array
      */
-    private array $delayedPath = array();
+    private array $delayedPath = [];
 
     /**
      * #@+
@@ -208,7 +208,7 @@ class Yaml
 
         // Start at the base of the array and move through it.
         if ($array) {
-            $array = (array)$array;
+            $array = (array) $array;
             $previous_key = -1;
 
             foreach ($array as $key => $value) {
@@ -236,7 +236,7 @@ class Yaml
         $string = '';
         if (is_array($value)) {
             if (empty($value)) {
-                return $this->dumpNode($key, array(), $indent, $previous_key, $first_key, $source_array);
+                return $this->dumpNode($key, [], $indent, $previous_key, $first_key, $source_array);
             }
             // It has children.  What to do?
             // Make it the right kind of item
@@ -307,10 +307,10 @@ class Yaml
             $value  = $this->doFolding($value, $indent);
         }
 
-        if ($value === array()) {
+        if ($value === []) {
             $value = '[ ]';
         }
-        if (in_array($value, array('true', 'TRUE', 'false', 'FALSE', 'y', 'Y', 'n', 'N', 'null', 'NULL'), true)) {
+        if (in_array($value, ['true', 'TRUE', 'false', 'FALSE', 'y', 'Y', 'n', 'N', 'null', 'NULL'], true)) {
             $value = $this->doLiteralBlock($value, $indent);
         }
         if (is_string($value) && trim($value) != $value) {
@@ -409,17 +409,17 @@ class Yaml
     /**
      * Method loadWithSource
      * @param array $Source
-     * 
+     *
      * @return array
      */
     private function loadWithSource(array $Source): array
     {
         if (empty($Source)) {
-            return array();
+            return [];
         }
 
-        $this->path = array();
-        $this->result = array();
+        $this->path = [];
+        $this->result = [];
         $cnt = count($Source);
 
         for ($i = 0; $i < $cnt; $i++) {
@@ -451,7 +451,7 @@ class Yaml
                         $literalBlock,
                         $Source[$i],
                         $literalBlockStyle,
-                        $literal_block_indent
+                        $literal_block_indent,
                     );
                 }
 
@@ -482,7 +482,7 @@ class Yaml
                 $this->path[$indent] = $delayedPath;
             }
 
-            $this->delayedPath = array();
+            $this->delayedPath = [];
         }
 
         return $this->result;
@@ -530,16 +530,16 @@ class Yaml
     private function parseLine(string $line): array
     {
         if (!$line) {
-            return array();
+            return [];
         }
 
         $line = trim($line);
 
         if (!$line) {
-            return array();
+            return [];
         }
 
-        $array = array();
+        $array = [];
         $group = $this->nodeContainsGroup($line);
 
         if ($group) {
@@ -593,7 +593,7 @@ class Yaml
         } while (0);
 
         if ($is_quoted) {
-            return strtr(substr($value, 1, -1), array('\\"' => '"', '\'\'' => '\'', '\\\'' => '\''));
+            return strtr(substr($value, 1, -1), ['\\"' => '"', '\'\'' => '\'', '\\\'' => '\'']);
         }
 
         if (strpos($value, ' #') !== false && !$is_quoted) {
@@ -609,12 +609,12 @@ class Yaml
             $innerValue = trim(substr($value, 1, -1));
 
             if ($innerValue === '') {
-                return array();
+                return [];
             }
 
             $explode = $this->inlineEscape($innerValue);
             // Propagate value array
-            $value  = array();
+            $value  = [];
 
             foreach ($explode as $v) {
                 $value[] = $this->toType($v);
@@ -630,21 +630,21 @@ class Yaml
             $value = trim(implode(': ', $array));
             $value = $this->toType($value);
 
-            return array($key => $value);
+            return [$key => $value];
         }
 
         if ($first_character == '{' && $last_character == '}') {
             $innerValue = trim(substr($value, 1, -1));
 
             if ($innerValue === '') {
-                return array();
+                return [];
             }
 
             // Inline Mapping
             // Take out strings sequences and mappings
             $explode = $this->inlineEscape($innerValue);
             // Propagate value array
-            $array = array();
+            $array = [];
 
             foreach ($explode as $v) {
                 $SubArr = $this->toType($v);
@@ -667,7 +667,7 @@ class Yaml
         }
 
         if (is_numeric($value) && preg_match('/^(-|)[1-9]+[0-9]*$/', $value)) {
-            $intvalue = (int)$value;
+            $intvalue = (int) $value;
             if ($intvalue != PHP_INT_MAX) {
                 $value = $intvalue;
             }
@@ -675,11 +675,11 @@ class Yaml
             return $value;
         }
 
-        if (in_array($value, array('true', 'on', '+', 'yes', 'y', 'True', 'TRUE', 'On', 'ON', 'YES', 'Yes', 'Y'))) {
+        if (in_array($value, ['true', 'on', '+', 'yes', 'y', 'True', 'TRUE', 'On', 'ON', 'YES', 'Yes', 'Y'])) {
             return true;
         }
 
-        if (in_array(strtolower($value), array('false', 'off', '-', 'no', 'n'))) {
+        if (in_array(strtolower($value), ['false', 'off', '-', 'no', 'n'])) {
             return false;
         }
 
@@ -688,7 +688,7 @@ class Yaml
                 return 0;
             }
             if (rtrim($value, '0') === $value) {
-                $value = (float)$value;
+                $value = (float) $value;
             }
 
             return $value;
@@ -710,9 +710,9 @@ class Yaml
         // pure mappings and mappings with sequences inside can't go very
         // deep.  This needs to be fixed.
 
-        $seqs = array();
-        $maps = array();
-        $saved_strings = array();
+        $seqs = [];
+        $maps = [];
+        $saved_strings = [];
 
         // Check for strings
         $regex = '/(?:(")|(?:\'))((?(1)[^"]+|[^\']+))(?(1)"|\')/';
@@ -875,7 +875,7 @@ class Yaml
         }
 
         foreach ($array as $k => $_) {
-            $this->addArray(array($k => $_), $indent);
+            $this->addArray([$k => $_], $indent);
             $this->path = $CommonGroupPath;
         }
 
@@ -917,7 +917,7 @@ class Yaml
             return;
         }
 
-        $history = array();
+        $history = [];
         // Unfolding inner array tree.
         $history[] = $_arr = $this->result;
         foreach ($this->path as $k) {
@@ -933,19 +933,19 @@ class Yaml
         // Adding string or numeric key to the innermost level or $this->arr.
         if (is_string($key) && $key == '<<') {
             if (!is_array($_arr)) {
-                $_arr = array();
+                $_arr = [];
             }
 
             $_arr = array_merge($_arr, $value);
         } elseif ($key || $key === '' || $key === '0') {
             if (!is_array($_arr)) {
-                $_arr = array($key => $value);
+                $_arr = [$key => $value];
             } else {
                 $_arr[$key] = $value;
             }
         } else {
             if (!is_array($_arr)) {
-                $_arr = array($value);
+                $_arr = [$value];
                 $key = 0;
             } else {
                 $_arr[] = $value;
@@ -1036,7 +1036,7 @@ class Yaml
      * @param string $line The line content to append.
      * @param string $literalBlockStyle The style of the literal block (`|` or `>`).
      * @param int $indent The indentation level of the literal block.
-     * 
+     *
      * @return string
      */
     private function addLiteralLine(string $literalBlock, string $line, string $literalBlockStyle, int $indent = -1): string
@@ -1069,7 +1069,7 @@ class Yaml
      * Method revertLiteralPlaceHolder
      * @param array $lineArray
      * @param string $literalBlock
-     * 
+     *
      * @return array
      */
     public function revertLiteralPlaceHolder(array $lineArray, string $literalBlock): array
@@ -1089,7 +1089,7 @@ class Yaml
      * Method stripIndent
      * @param string $line
      * @param int $indent
-     * 
+     *
      * @return string
      */
     private static function stripIndent(string $line, int $indent = -1): string
@@ -1104,13 +1104,13 @@ class Yaml
     /**
      * Method getParentPathByIndent
      * @param int $indent
-     * 
+     *
      * @return array
      */
     private function getParentPathByIndent(int $indent): array
     {
         if ($indent == 0) {
-            return array();
+            return [];
         }
         $linePath = $this->path;
 
@@ -1130,13 +1130,13 @@ class Yaml
     /**
      * Method clearBiggerPathValues
      * @param int $indent
-     * 
+     *
      * @return bool
      */
     private function clearBiggerPathValues(int $indent): bool
     {
         if ($indent == 0) {
-            $this->path = array();
+            $this->path = [];
         }
         if (empty($this->path)) {
             return true;
@@ -1155,7 +1155,7 @@ class Yaml
     /**
      * Method isComment
      * @param string $line
-     * 
+     *
      * @return bool
      */
     private static function isComment(string $line): bool
@@ -1176,7 +1176,7 @@ class Yaml
     /**
      * Method isEmpty
      * @param string $line
-     * 
+     *
      * @return bool
      */
     private static function isEmpty(string $line): bool
@@ -1188,7 +1188,7 @@ class Yaml
     /**
      * Method isArrayElement
      * @param string $line
-     * 
+     *
      * @return bool
      */
     private function isArrayElement(string $line): bool
@@ -1220,7 +1220,7 @@ class Yaml
     /**
      * Method isLiteral
      * @param string $line
-     * 
+     *
      * @return bool
      */
     private function isLiteral(string $line): bool
@@ -1261,7 +1261,7 @@ class Yaml
     /**
      * Method startsMappedSequence
      * @param string $line
-     * 
+     *
      * @return bool
      */
     private function startsMappedSequence(string $line): bool
@@ -1272,28 +1272,28 @@ class Yaml
     /**
      * Method returnMappedSequence
      * @param string $line
-     * 
+     *
      * @return array
      */
     private function returnMappedSequence(string $line): array
     {
-        $array = array();
+        $array = [];
         $key         = self::unquote(trim(substr($line, 1, -1)));
-        $array[$key] = array();
-        $this->delayedPath = array(strpos($line, $key) + $this->indent => $key);
+        $array[$key] = [];
+        $this->delayedPath = [strpos($line, $key) + $this->indent => $key];
 
-        return array($array);
+        return [$array];
     }
 
     /**
      * Method returnMappedValue
      * @param string $line
-     * 
+     *
      * @return array
      */
     private function returnMappedValue(string $line): array
     {
-        $array = array();
+        $array = [];
         $key         = self::unquote(trim(substr($line, 0, -1)));
         $array[$key] = '';
         return $array;
@@ -1302,7 +1302,7 @@ class Yaml
     /**
      * Method startsMappedValue
      * @param string $line
-     * 
+     *
      * @return bool
      */
     private function startsMappedValue(string $line): bool
@@ -1313,7 +1313,7 @@ class Yaml
     /**
      * Method isPlainArray
      * @param string $line
-     * 
+     *
      * @return bool
      */
     private function isPlainArray(string $line): bool
@@ -1333,12 +1333,12 @@ class Yaml
     /**
      * Method returnKeyValuePair
      * @param string $line
-     * 
+     *
      * @return array
      */
     private function returnKeyValuePair(string $line): array
     {
-        $array = array();
+        $array = [];
         $key = '';
 
         if (strpos($line, ':')) {
@@ -1361,7 +1361,7 @@ class Yaml
             }
             $array[$key] = $value;
         } else {
-            $array = array($line);
+            $array = [$line];
         }
 
         return $array;
@@ -1371,16 +1371,16 @@ class Yaml
     /**
      * Method returnArrayElement
      * @param string $line
-     * 
+     *
      * @return array
      */
     private function returnArrayElement(string $line): array
     {
         if (strlen($line) <= 1) {
-            return array(array()); // Weird %)
+            return [[]]; // Weird %)
         }
 
-        $array = array();
+        $array = [];
         $value   = trim(substr($line, 1));
         $value   = $this->toType($value);
         $array[] = $value;
@@ -1423,7 +1423,7 @@ class Yaml
      * Method addGroup
      * @param string $line
      * @param string $group
-     * 
+     *
      * @return void
      */
     private function addGroup(string $line, string $group): void
@@ -1440,7 +1440,7 @@ class Yaml
      * Method stripGroup
      * @param string $line
      * @param string $group
-     * 
+     *
      * @return string
      */
     private function stripGroup(string $line, string $group): string

@@ -124,7 +124,7 @@ it('renders complete footer view with canonical footer and h-card', function () 
     ThemeManager::includeView('includes/footer.php', [
         'page' => $page,
         'site' => $site,
-        'footerLinks' => []
+        'footerLinks' => [],
     ]);
     $output = ob_get_clean();
 

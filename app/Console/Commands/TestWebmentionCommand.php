@@ -27,9 +27,9 @@ class TestWebmentionCommand extends AbstractCommand
     #[\Override]
     public function getUsage(): string
     {
-        return "Usage:\n" .
-               "  php indieinabox.php test-webmention <target-url> [--source <source-url>]\n" .
-               "  php indieinabox.php test-webmention --validate-hcard [url-or-file]";
+        return "Usage:\n"
+               . "  php indieinabox.php test-webmention <target-url> [--source <source-url>]\n"
+               . "  php indieinabox.php test-webmention --validate-hcard [url-or-file]";
     }
 
     #[\Override]

@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Indieinabox\Page;
 
-use DateTime;
-
 /**
  * Class Metadata
  *
@@ -149,7 +147,7 @@ class Metadata
         $translated_by_ia = null,
         ?string $description = null,
         ?string $image = null,
-        ?string $image_alt = null
+        ?string $image_alt = null,
     ) {
         $this->category = $category;
         $this->tags = $tags;

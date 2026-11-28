@@ -13,16 +13,41 @@ beforeEach(function () {
         public array $filters = [];
         public int $nextId = 1;
 
-        public function getChannels(): array { return []; }
-        public function createChannel(string $uid, string $name): bool { return true; }
-        public function deleteChannel(string $uid): bool { return true; }
-        public function getSubscriptions(string $channelUid): array { return []; }
-        public function addSubscription(string $channelUid, string $url, string $type = 'feed', string $name = '', string $photo = ''): bool { return true; }
-        public function getSubscriptionType(string $channelUid, string $url): ?string { return null; }
-        public function removeSubscription(string $channelUid, string $url): bool { return true; }
-        public function countSubscriptionsByUrl(string $url): int { return 0; }
+        public function getChannels(): array
+        {
+            return [];
+        }
+        public function createChannel(string $uid, string $name): bool
+        {
+            return true;
+        }
+        public function deleteChannel(string $uid): bool
+        {
+            return true;
+        }
+        public function getSubscriptions(string $channelUid): array
+        {
+            return [];
+        }
+        public function addSubscription(string $channelUid, string $url, string $type = 'feed', string $name = '', string $photo = ''): bool
+        {
+            return true;
+        }
+        public function getSubscriptionType(string $channelUid, string $url): ?string
+        {
+            return null;
+        }
+        public function removeSubscription(string $channelUid, string $url): bool
+        {
+            return true;
+        }
+        public function countSubscriptionsByUrl(string $url): int
+        {
+            return 0;
+        }
 
-        public function getFilters(?string $channelUid = null): array {
+        public function getFilters(?string $channelUid = null): array
+        {
             if ($channelUid === null) {
                 return $this->filters;
             }
@@ -31,7 +56,8 @@ beforeEach(function () {
             }));
         }
 
-        public function addFilter(string $filterType, string $content, string $action = 'mute', string $channelUid = '*'): int {
+        public function addFilter(string $filterType, string $content, string $action = 'mute', string $channelUid = '*'): int
+        {
             $id = $this->nextId++;
             $this->filters[] = [
                 'id' => $id,
@@ -44,7 +70,8 @@ beforeEach(function () {
             return $id;
         }
 
-        public function deleteFilter(int $id): bool {
+        public function deleteFilter(int $id): bool
+        {
             foreach ($this->filters as $k => $f) {
                 if ($f['id'] === $id) {
                     unset($this->filters[$k]);

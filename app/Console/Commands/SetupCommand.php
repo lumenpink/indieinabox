@@ -35,18 +35,18 @@ class SetupCommand extends AbstractCommand
     #[\Override]
     public function getUsage(): string
     {
-        return "php indieinabox.php setup [options]\n\n" .
-               "Options:\n" .
-               "  --name <sitename>        Site name (alias: --sitename, default: 'Indie In A Box')\n" .
-               "  --fqdn <fqdn>            Site URL / FQDN (alias: --url, default: 'http://localhost:8080')\n" .
-               "  --password <password>    Admin / IndieAuth password (auto-generated if omitted)\n" .
-               "  --author <author>        Author display name\n" .
-               "  --db <path>              SQLite database file path (alias: --database, default: 'data/indieinabox.sqlite')\n" .
-               "  --data-dir <dir>         Data directory path for database and feeds\n" .
-               "  --lang <lang>            Default language or comma-separated list (alias: --defaultlang, default: 'en')\n" .
-               "  --content <dir>          Content directory path (alias: --contentdir, default: 'content')\n" .
-               "  --no-build               Skip building static site after setup\n" .
-               "  --non-interactive, -y    Run without prompting (flags or defaults used)";
+        return "php indieinabox.php setup [options]\n\n"
+               . "Options:\n"
+               . "  --name <sitename>        Site name (alias: --sitename, default: 'Indie In A Box')\n"
+               . "  --fqdn <fqdn>            Site URL / FQDN (alias: --url, default: 'http://localhost:8080')\n"
+               . "  --password <password>    Admin / IndieAuth password (auto-generated if omitted)\n"
+               . "  --author <author>        Author display name\n"
+               . "  --db <path>              SQLite database file path (alias: --database, default: 'data/indieinabox.sqlite')\n"
+               . "  --data-dir <dir>         Data directory path for database and feeds\n"
+               . "  --lang <lang>            Default language or comma-separated list (alias: --defaultlang, default: 'en')\n"
+               . "  --content <dir>          Content directory path (alias: --contentdir, default: 'content')\n"
+               . "  --no-build               Skip building static site after setup\n"
+               . "  --non-interactive, -y    Run without prompting (flags or defaults used)";
     }
 
     #[\Override]

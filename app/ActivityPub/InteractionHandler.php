@@ -89,7 +89,7 @@ class InteractionHandler
             }
         }
 
-        $domain = (string)preg_replace('#^https?://#', '', $domain);
+        $domain = (string) preg_replace('#^https?://#', '', $domain);
         return rtrim($domain, '/');
     }
 
@@ -173,7 +173,7 @@ class InteractionHandler
                 return;
             }
 
-            $remoteActorUrl = (string)$remoteObj['attributedTo'];
+            $remoteActorUrl = (string) $remoteObj['attributedTo'];
             $remoteActor = $this->fetchRemoteJson($remoteActorUrl);
             $inbox = $remoteActor['inbox'] ?? null;
 
@@ -210,7 +210,7 @@ class InteractionHandler
         string $actorId,
         string $remoteActorUrl,
         string $inbox,
-        bool $createLocal
+        bool $createLocal,
     ): void {
         $fqdn = rtrim($this->site->metadata->fqdn ?? '', '/');
         $activityId = $fqdn . '/activity/' . uniqid();
@@ -251,8 +251,8 @@ class InteractionHandler
                     'inReplyTo' => $uri,
                     'content' => nl2br(htmlspecialchars($replyContent)),
                     'to' => ['https://www.w3.org/ns/activitystreams#Public'],
-                    'cc' => [$remoteActorUrl]
-                ]
+                    'cc' => [$remoteActorUrl],
+                ],
             ];
 
             if ($createLocal) {
@@ -300,8 +300,8 @@ class InteractionHandler
         $ctx = stream_context_create([
             'http' => [
                 'header' => "Accept: application/activity+json, application/ld+json\r\nUser-Agent: Indieinabox\r\n",
-                'timeout' => 5
-            ]
+                'timeout' => 5,
+            ],
         ]);
         $raw = @file_get_contents($url, false, $ctx);
         if (!$raw) {

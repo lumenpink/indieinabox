@@ -42,7 +42,7 @@ class MicrosubService
         ?MicrosubRepositoryInterface $repository = null,
         ?ActivityPubRepositoryInterface $activityPubRepo = null,
         ?MediaProxyServiceInterface $mediaProxy = null,
-        ?MicrosubFilterServiceInterface $filterService = null
+        ?MicrosubFilterServiceInterface $filterService = null,
     ) {
         $this->db = $db ?? Database::getDb();
         $this->feedFetcher = $feedFetcher ?? new FetchFeedsService($this->db);
@@ -142,7 +142,7 @@ class MicrosubService
                     $content = file_get_contents($file);
                     if ($content !== false && preg_match('/^---\s*\n(.*?)\n---\s*\n(.*)$/s', $content, $matches)) {
                         $fm = $yamlParser->loadString($matches[1]);
-                        $pubInt = (int)($fm['published'] ?? filemtime($file));
+                        $pubInt = (int) ($fm['published'] ?? filemtime($file));
 
                         if ($before > 0 && $pubInt <= $before) {
                             continue;
@@ -160,7 +160,7 @@ class MicrosubService
                     }
                 }
 
-                usort($parsedItems, fn ($a, $b) => $b['pubInt'] <=> $a['pubInt']);
+                usort($parsedItems, fn($a, $b) => $b['pubInt'] <=> $a['pubInt']);
                 $parsedItems = array_slice($parsedItems, 0, $limit);
 
                 foreach ($parsedItems as $p) {
@@ -206,7 +206,7 @@ class MicrosubService
                     }
                     $entry->content['html'] = $contentHtml;
                     $entry->content['text'] = strip_tags($contentHtml);
-                    $entry->isRead = (bool)($fm['is_read'] ?? false);
+                    $entry->isRead = (bool) ($fm['is_read'] ?? false);
 
                     if (!empty($fm['author_name'])) {
                         $entry->author = [
@@ -272,7 +272,7 @@ class MicrosubService
                     $content = file_get_contents($file);
                     if ($content !== false && preg_match('/^---\s*\n(.*?)\n---\s*\n(.*)$/s', $content, $matches)) {
                         $fm = $yamlParser->loadString($matches[1]);
-                        if (($fm['id'] ?? '') === $id || md5((string)($fm['id'] ?? '')) === md5($id)) {
+                        if (($fm['id'] ?? '') === $id || md5((string) ($fm['id'] ?? '')) === md5($id)) {
                             $fm['is_read'] = 1;
                             $yamlStr = $yamlParser->dump($fm);
                             $newContent = "---\n" . $yamlStr . "---\n\n" . trim($matches[2]);
@@ -398,12 +398,12 @@ class MicrosubService
 
             if (str_starts_with($content, '{')) {
                 $json = json_decode($content, true);
-                if (is_array($json) && isset($json['@context']) && in_array('https://www.w3.org/ns/activitystreams', (array)$json['@context'])) {
+                if (is_array($json) && isset($json['@context']) && in_array('https://www.w3.org/ns/activitystreams', (array) $json['@context'])) {
                     $type = 'ap';
                     $name = $json['name'] ?? $json['preferredUsername'] ?? '';
                     $photo = $json['icon']['url'] ?? '';
                     $inboxUrl = $json['inbox'] ?? ($json['endpoints']['sharedInbox'] ?? '');
-                } elseif (is_array($json) && isset($json['version']) && str_starts_with((string)$json['version'], 'https://jsonfeed.org/version/')) {
+                } elseif (is_array($json) && isset($json['version']) && str_starts_with((string) $json['version'], 'https://jsonfeed.org/version/')) {
                     $type = 'json';
                     $name = $json['title'] ?? '';
                     $photo = $json['icon'] ?? ($json['favicon'] ?? '');
@@ -419,12 +419,12 @@ class MicrosubService
                 if ($xml !== false) {
                     if (isset($xml->channel)) {
                         $type = 'rss';
-                        $name = (string)($xml->channel->title ?? '');
-                        $photo = (string)($xml->channel->image->url ?? '');
+                        $name = (string) ($xml->channel->title ?? '');
+                        $photo = (string) ($xml->channel->image->url ?? '');
                     } elseif (isset($xml->entry) || isset($xml->title)) {
                         $type = 'atom';
-                        $name = (string)($xml->title ?? '');
-                        $photo = (string)($xml->icon ?? ($xml->logo ?? ''));
+                        $name = (string) ($xml->title ?? '');
+                        $photo = (string) ($xml->icon ?? ($xml->logo ?? ''));
                     }
                 }
             }
@@ -517,7 +517,7 @@ class MicrosubService
                             if (isset($fm['feed_url']) && $fm['feed_url'] === $url) {
                                 @unlink($file);
                             } elseif (!isset($fm['feed_url']) && isset($fm['url']) && $urlDomain) {
-                                $postDomain = parse_url((string)$fm['url'], PHP_URL_HOST);
+                                $postDomain = parse_url((string) $fm['url'], PHP_URL_HOST);
                                 if ($postDomain === $urlDomain) {
                                     @unlink($file);
                                 }

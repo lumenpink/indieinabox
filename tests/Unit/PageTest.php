@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Indieinabox\Page\Page;
 use Indieinabox\Page\Metadata;
 use Indieinabox\Page\Content;
-use Indieinabox\Page\Localization;
 
 it('creates a Page object with defaults', function () {
     $page = new Page(null, null, null);
@@ -46,7 +45,7 @@ it('creates Page from array structures', function () {
         'content' => 'Some markdown content',
         'lang' => 'es',
         'date' => $timestamp,
-        'tags' => ['blog', 'tech']
+        'tags' => ['blog', 'tech'],
     ];
 
     $page = Page::fromArray($data);
@@ -66,7 +65,7 @@ it('casts Content object to string', function () {
 test('garden kind receives default tags if missing', function () {
     $data = [
         'kind' => 'garden',
-        'title' => 'My Digital Garden'
+        'title' => 'My Digital Garden',
     ];
     $page = \Indieinabox\Page\Page::fromArray($data);
     expect($page->metadata->flowerbed)->toBe(['general']);
@@ -82,7 +81,7 @@ test('garden kind respects provided tags', function () {
         'flowerbed' => ['tech', 'design'],
         'confidence' => 'certain',
         'maturity' => 'tree',
-        'importance' => 'critical'
+        'importance' => 'critical',
     ];
     $page = \Indieinabox\Page\Page::fromArray($data);
     expect($page->metadata->flowerbed)->toBe(['tech', 'design']);
@@ -137,4 +136,3 @@ test('Pages collection aggregate filters and queries domain pages', function () 
     expect($pages->has('post-1'))->toBeFalse();
     expect($pages->count())->toBe(1);
 });
-

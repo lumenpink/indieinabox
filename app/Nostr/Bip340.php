@@ -122,7 +122,7 @@ class Bip340
 
         $e = gmp_mod(
             gmp_init(bin2hex(self::taggedHash('BIP0340/challenge', self::bytesFromInt($R[0]) . self::bytesFromInt($P[0]) . $msg)), 16),
-            self::$n
+            self::$n,
         );
 
         $s = gmp_mod(gmp_add($k, gmp_mul($e, $d)), self::$n);
@@ -155,7 +155,7 @@ class Bip340
 
         $e = gmp_mod(
             gmp_init(bin2hex(self::taggedHash('BIP0340/challenge', substr($sig, 0, 32) . $pubKey . $msg)), 16),
-            self::$n
+            self::$n,
         );
 
         // R = s*G - e*P = s*G + (n - e)*P

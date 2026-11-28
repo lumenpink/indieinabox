@@ -21,7 +21,7 @@ class ClaudeProvider implements AiTranslationProviderInterface
     public function __construct(
         string $apiKey = '',
         string $model = 'claude-3-5-haiku-20241022',
-        ?callable $transport = null
+        ?callable $transport = null,
     ) {
         $this->apiKey = trim($apiKey);
         $this->model = trim($model) ?: 'claude-3-5-haiku-20241022';
@@ -61,16 +61,16 @@ class ClaudeProvider implements AiTranslationProviderInterface
             'max_tokens' => 4096,
             'system' => $systemPrompt,
             'messages' => [
-                ['role' => 'user', 'content' => $text]
+                ['role' => 'user', 'content' => $text],
             ],
-            'temperature' => 0.2
+            'temperature' => 0.2,
         ];
 
-        $jsonPayload = (string)json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $jsonPayload = (string) json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         $headers = [
             'Content-Type: application/json',
             'x-api-key: ' . $this->apiKey,
-            'anthropic-version: 2023-06-01'
+            'anthropic-version: 2023-06-01',
         ];
 
         try {

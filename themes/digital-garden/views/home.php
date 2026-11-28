@@ -14,7 +14,7 @@
     <main>
         <?= \Indieinabox\Theme\ThemeData::getHCard($page, $site) ?>
 
-        <?php if (!empty($page->content) && (string)$page->content !== ''): ?>
+        <?php if (!empty($page->content) && (string) $page->content !== ''): ?>
             <div class="intro-block" style="margin-bottom: 2.5rem; background: var(--surface-card); padding: 1.25rem; border-radius: 8px;">
                 <?= $page->content ?>
             </div>

@@ -21,7 +21,7 @@ beforeEach(function () {
         'public_gopher',
         'public_media',
         'content',
-        'resources'
+        'resources',
     );
     $this->site = new Site(null, $paths);
     $this->site->metadata->sitename = 'Page Pub Blog';
@@ -35,7 +35,7 @@ beforeEach(function () {
     mkdir($themeViewDir, 0777, true);
     file_put_contents(
         $themeViewDir . '/post.php',
-        '<html><body><h1><?= htmlspecialchars($p->title) ?></h1><div><?= $p->content ?></div></body></html>'
+        '<html><body><h1><?= htmlspecialchars($p->title) ?></h1><div><?= $p->content ?></div></body></html>',
     );
     $this->site->paths->themeDir = 'theme';
 
@@ -233,7 +233,7 @@ it('binds Pages, Page and Site into Container during publishHtml', function () {
         echo "pages:" . ($container->has(\Indieinabox\Page\Pages::class) ? "yes" : "no");
         echo " page:" . ($container->has(\Indieinabox\Page\Page::class) ? "yes" : "no");
         echo " site:" . ($container->has(\Indieinabox\Site\Site::class) ? "yes" : "no");
-        ?>'
+        ?>',
     );
 
     $page = Page::fromArray([

@@ -15,7 +15,6 @@ use Indieinabox\Http\Controllers\MicropubController;
 use Indieinabox\Http\Controllers\MicrosubController;
 use Indieinabox\Http\Controllers\SearchController;
 use Indieinabox\Http\Controllers\WebmentionController;
-use Indieinabox\Http\StaticFileServer;
 use Indieinabox\Site\Site;
 
 /**
@@ -118,10 +117,10 @@ class WebRouter
             $pubKeyHex = \Indieinabox\Nostr\NostrService::getPublicKey($this->site);
             if (!empty($pubKeyHex)) {
                 $nip05Name = (string) (
-                    $this->site->config['nostr_nip05_name'] ??
-                    (\Indieinabox\Core\Database::isConnected() ? \Indieinabox\Core\Database::getSetting('nostr_nip05_name') : null) ??
-                    $this->site->metadata->author ??
-                    'lumen'
+                    $this->site->config['nostr_nip05_name']
+                    ?? (\Indieinabox\Core\Database::isConnected() ? \Indieinabox\Core\Database::getSetting('nostr_nip05_name') : null)
+                    ?? $this->site->metadata->author
+                    ?? 'lumen'
                 );
                 $relays = \Indieinabox\Nostr\NostrService::getRelays($this->site);
                 $requestedName = isset($_GET['name']) ? (string) $_GET['name'] : null;

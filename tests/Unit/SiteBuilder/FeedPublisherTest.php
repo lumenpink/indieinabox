@@ -21,7 +21,7 @@ beforeEach(function () {
         'public_gopher',
         'public_media',
         'content',
-        'resources'
+        'resources',
     );
     $this->site = new Site(null, $paths);
     $this->site->metadata->sitename = 'Feed Pub Blog';

@@ -11,7 +11,7 @@ it(
 
         expect($support->support)->toBe(["md", "txt", "html", "htm"]);
         expect($support->defaultCategory)->toBe('General');
-    }
+    },
 );
 
 it(
@@ -21,5 +21,5 @@ it(
 
         expect($support->support)->toBe(["doc", "xls"]);
         expect($support->defaultCategory)->toBe('None');
-    }
+    },
 );

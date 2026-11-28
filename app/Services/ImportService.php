@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Indieinabox\Services;
 
-use Exception;
 use Indieinabox\Core\Database;
 use Indieinabox\Services\Contracts\ExportServiceInterface;
 use Indieinabox\Services\Contracts\ImportServiceInterface;
@@ -390,7 +389,7 @@ class ImportService implements ImportServiceInterface
         $count = 0;
         $iterator = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator($source, \RecursiveDirectoryIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::SELF_FIRST
+            \RecursiveIteratorIterator::SELF_FIRST,
         );
 
         foreach ($iterator as $item) {
@@ -426,7 +425,7 @@ class ImportService implements ImportServiceInterface
 
         $items = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator($dir, \RecursiveDirectoryIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::CHILD_FIRST
+            \RecursiveIteratorIterator::CHILD_FIRST,
         );
 
         foreach ($items as $item) {

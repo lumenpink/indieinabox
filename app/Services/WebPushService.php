@@ -32,7 +32,7 @@ class WebPushService implements WebPushServiceInterface
     public function __construct(
         ?PDO $db = null,
         ?string $subject = null,
-        ?callable $customSender = null
+        ?callable $customSender = null,
     ) {
         $container = class_exists(Container::class) ? Container::getInstance() : null;
         $this->db = $db ?? ($container && $container->has(PDO::class) ? $container->get(PDO::class) : Database::getDb());
@@ -43,13 +43,13 @@ class WebPushService implements WebPushServiceInterface
     private function ensureSubscriptionsTable(): void
     {
         $this->db->exec(
-            'CREATE TABLE IF NOT EXISTS push_subscriptions (' .
-            'id INTEGER PRIMARY KEY AUTOINCREMENT, ' .
-            'endpoint TEXT NOT NULL UNIQUE, ' .
-            'p256dh TEXT NOT NULL, ' .
-            'auth TEXT NOT NULL, ' .
-            'user_agent TEXT, ' .
-            'created_at INTEGER NOT NULL)'
+            'CREATE TABLE IF NOT EXISTS push_subscriptions ('
+            . 'id INTEGER PRIMARY KEY AUTOINCREMENT, '
+            . 'endpoint TEXT NOT NULL UNIQUE, '
+            . 'p256dh TEXT NOT NULL, '
+            . 'auth TEXT NOT NULL, '
+            . 'user_agent TEXT, '
+            . 'created_at INTEGER NOT NULL)',
         );
     }
 
@@ -196,10 +196,10 @@ class WebPushService implements WebPushServiceInterface
         }
 
         $stmt = $this->db->prepare(
-            'INSERT INTO push_subscriptions (endpoint, p256dh, auth, user_agent, created_at) ' .
-            'VALUES (:endpoint, :p256dh, :auth, :ua, :created) ' .
-            'ON CONFLICT(endpoint) DO UPDATE SET ' .
-            'p256dh = :p256dh, auth = :auth, user_agent = :ua, created_at = :created'
+            'INSERT INTO push_subscriptions (endpoint, p256dh, auth, user_agent, created_at) '
+            . 'VALUES (:endpoint, :p256dh, :auth, :ua, :created) '
+            . 'ON CONFLICT(endpoint) DO UPDATE SET '
+            . 'p256dh = :p256dh, auth = :auth, user_agent = :ua, created_at = :created',
         );
 
         $stmt->bindValue(':endpoint', $endpointTrimmed, PDO::PARAM_STR);

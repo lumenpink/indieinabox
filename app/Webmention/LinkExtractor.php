@@ -18,7 +18,7 @@ class LinkExtractor
         'in-reply-to',
         'like-of',
         'repost-of',
-        'bookmark-of'
+        'bookmark-of',
     ];
 
     /**
@@ -34,7 +34,7 @@ class LinkExtractor
     {
         $links = array_merge(
             self::extractFromFrontmatter($frontmatter),
-            self::extractFromContent($content)
+            self::extractFromContent($content),
         );
 
         $unique = array_values(array_unique($links));

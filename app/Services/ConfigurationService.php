@@ -10,7 +10,6 @@ use Indieinabox\Repositories\SqliteSettingsRepository;
 use Indieinabox\Site\Site;
 use Indieinabox\SiteBuilder\SiteBuilder;
 use PDO;
-use ZipArchive;
 use InvalidArgumentException;
 use RuntimeException;
 
@@ -24,7 +23,7 @@ class ConfigurationService
 
     public function __construct(
         SettingsRepositoryInterface|PDO|null $settings = null,
-        ?PDO $db = null
+        ?PDO $db = null,
     ) {
         if ($settings instanceof PDO) {
             $this->db = $settings;

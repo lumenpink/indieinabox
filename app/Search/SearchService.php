@@ -80,7 +80,9 @@ class SearchService implements SearchServiceInterface
                 $words = array_values(array_filter(preg_split('/\s+/u', $remaining) ?: [], fn($w) => trim($w) !== ''));
                 foreach ($words as $i => $word) {
                     $wClean = preg_replace('/[^\p{L}\p{N}_-]/u', '', $word);
-                    if ($wClean === '') continue;
+                    if ($wClean === '') {
+                        continue;
+                    }
                     $terms[] = ($i === count($words) - 1 && mb_strlen($wClean) >= 2) ? '"' . $wClean . '"*' : '"' . $wClean . '"';
                 }
             }
@@ -97,7 +99,9 @@ class SearchService implements SearchServiceInterface
         $terms = [];
         foreach ($words as $i => $word) {
             $word = trim($word);
-            if ($word === '') continue;
+            if ($word === '') {
+                continue;
+            }
             if ($i === count($words) - 1 && mb_strlen($word) >= 2) {
                 $terms[] = '"' . $word . '"*';
             } else {
@@ -140,7 +144,7 @@ class SearchService implements SearchServiceInterface
         string $url = '',
         string $publishedAt = '',
         string $author = '',
-        string $lang = 'en'
+        string $lang = 'en',
     ): bool {
         $this->deleteDocument($docId);
 
@@ -231,7 +235,7 @@ class SearchService implements SearchServiceInterface
             url: $url,
             publishedAt: $dateIso,
             author: $author,
-            lang: $lang
+            lang: $lang,
         );
     }
 
@@ -299,7 +303,7 @@ class SearchService implements SearchServiceInterface
             url: $url,
             publishedAt: $date,
             author: $authorName,
-            lang: $lang
+            lang: $lang,
         );
     }
 
@@ -321,7 +325,9 @@ class SearchService implements SearchServiceInterface
             $channel = basename((string) $channelDir);
             $files = (array) glob($channelDir . '/*.md');
             foreach ($files as $file) {
-                if (!is_file((string) $file)) continue;
+                if (!is_file((string) $file)) {
+                    continue;
+                }
 
                 $content = (string) file_get_contents((string) $file);
                 $fm = [];
@@ -336,7 +342,7 @@ class SearchService implements SearchServiceInterface
                 $entry = [
                     'uid' => $fm['id'] ?? basename((string) $file, '.md'),
                     'url' => $fm['url'] ?? '',
-                    'published' => isset($fm['published']) ? (is_numeric($fm['published']) ? date('c', (int)$fm['published']) : $fm['published']) : date('c'),
+                    'published' => isset($fm['published']) ? (is_numeric($fm['published']) ? date('c', (int) $fm['published']) : $fm['published']) : date('c'),
                     'name' => $fm['title'] ?? $fm['name'] ?? null,
                     'author' => [
                         'name' => $fm['author_name'] ?? 'Unknown',

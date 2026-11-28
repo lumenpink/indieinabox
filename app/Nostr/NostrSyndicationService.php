@@ -24,7 +24,7 @@ class NostrSyndicationService
 
     public function __construct(
         ?Site $site = null,
-        ?NostrRelayClientInterface $relayClient = null
+        ?NostrRelayClientInterface $relayClient = null,
     ) {
         $this->site = $site;
         $this->relayClient = $relayClient ?? new NostrRelayClient();
@@ -42,7 +42,7 @@ class NostrSyndicationService
     {
         $parts = [];
         $title = trim((string) ($page->title ?? ''));
-        
+
         $body = '';
         if (isset($page->content)) {
             if (is_object($page->content)) {
@@ -112,7 +112,7 @@ class NostrSyndicationService
         }
 
         $content = $this->formatNoteContent($page);
-        
+
         $tags = [];
         $rawTags = $page->tags ?? [];
         if (is_array($rawTags)) {
@@ -139,7 +139,7 @@ class NostrSyndicationService
             createdAt: time(),
             kind: 1,
             tags: $tags,
-            content: $content
+            content: $content,
         );
 
         $event->sign($privHex);

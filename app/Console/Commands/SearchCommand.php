@@ -123,7 +123,7 @@ class SearchCommand extends AbstractCommand
             $snippet = str_replace(
                 ['<mark>', '</mark>'],
                 ["\033[1;33m", "\033[0;90m"],
-                (string) ($item['snippet'] ?? '')
+                (string) ($item['snippet'] ?? ''),
             );
 
             echo "  {$typeTag} \033[1m{$num}. {$title}\033[0m{$author} \033[90m({$date})\033[0m\n";

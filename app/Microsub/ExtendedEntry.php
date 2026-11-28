@@ -32,7 +32,7 @@ class ExtendedEntry
     public ?array $photos = null; // List of photos: [['url' => '...', 'alt' => '...', 'focal_point' => [x,y], 'blurhash' => '...']]
     public ?array $quote = null; // Misskey quote renote: ['url' => '...', 'content' => '...', 'author' => '...']
     public ?string $reaction = null; // Misskey emoji reaction
-    
+
     // Internal state
     public bool $isRead = false;
 
@@ -49,13 +49,13 @@ class ExtendedEntry
             'uid' => $this->uid,
             'url' => $this->url,
             'published' => $this->published,
-            '_is_read' => $this->isRead
+            '_is_read' => $this->isRead,
         ];
 
         if (!empty($this->author)) {
             $payload['author'] = $this->author;
         }
-        
+
         if (!empty($this->category)) {
             $payload['category'] = $this->category;
         }
@@ -63,7 +63,7 @@ class ExtendedEntry
         // Standard JF2 photo property if available
         if (!empty($this->photos)) {
             $photoUrls = array_map(function ($p) {
-                return is_array($p) ? ($p['url'] ?? '') : (string)$p;
+                return is_array($p) ? ($p['url'] ?? '') : (string) $p;
             }, $this->photos);
             $photoUrls = array_values(array_filter($photoUrls));
             if (!empty($photoUrls)) {
@@ -77,9 +77,10 @@ class ExtendedEntry
 
         // Fallback for Content Warning (collapsible <details>)
         if (!empty($this->contentWarning)) {
-            $htmlOut = sprintf('<div class="cw-fallback"><details><summary>CW: %s</summary>%s</details></div>', 
-                htmlspecialchars($this->contentWarning), 
-                $htmlOut
+            $htmlOut = sprintf(
+                '<div class="cw-fallback"><details><summary>CW: %s</summary>%s</details></div>',
+                htmlspecialchars($this->contentWarning),
+                $htmlOut,
             );
             $textOut = sprintf('CW: %s. %s', $this->contentWarning, $textOut);
         }
@@ -89,7 +90,7 @@ class ExtendedEntry
             $galleryHtml = "\n<div class=\"photo-gallery-fallback\">\n";
             $galleryText = "\n\nPhotos:\n";
             foreach ($this->photos as $photo) {
-                $url = is_array($photo) ? ($photo['url'] ?? '') : (string)$photo;
+                $url = is_array($photo) ? ($photo['url'] ?? '') : (string) $photo;
                 $alt = is_array($photo) ? ($photo['alt'] ?? ($photo['name'] ?? '')) : '';
                 if ($url !== '') {
                     $galleryHtml .= sprintf('<figure><img src="%s" alt="%s" /></figure>' . "\n", htmlspecialchars($url), htmlspecialchars($alt));
@@ -125,7 +126,7 @@ class ExtendedEntry
                 $quoteUrl,
                 $quoteUrl,
                 $quoteAuthor,
-                $quoteContent
+                $quoteContent,
             );
             $quoteText = sprintf("\n\nQuoting %s:\n%s\n", $quoteUrl, strip_tags($quoteContent));
             if (strpos($htmlOut, 'misskey-quote-fallback') === false) {
@@ -140,7 +141,7 @@ class ExtendedEntry
             $textOut .= "\n\nPoll:\n";
             foreach ($this->poll['options'] as $opt) {
                 $title = htmlspecialchars($opt['title'] ?? 'Option');
-                $votes = (int)($opt['votes'] ?? 0);
+                $votes = (int) ($opt['votes'] ?? 0);
                 $htmlOut .= sprintf('<li>%s (%d votes)</li>%s', $title, $votes, "\n");
                 $textOut .= sprintf('- %s (%d votes)' . "\n", $title, $votes);
             }
@@ -149,7 +150,7 @@ class ExtendedEntry
 
         $payload['content'] = [
             'html' => $htmlOut,
-            'text' => $textOut
+            'text' => $textOut,
         ];
 
         // --- Native Rich Metadata for Custom Clients ---
@@ -162,10 +163,10 @@ class ExtendedEntry
             'reels' => $this->reels,
             'photos' => $this->photos,
             'quote' => $this->quote,
-            'reaction' => $this->reaction
+            'reaction' => $this->reaction,
         ];
 
-        return array_filter($payload, function($val) {
+        return array_filter($payload, function ($val) {
             return $val !== null;
         });
     }

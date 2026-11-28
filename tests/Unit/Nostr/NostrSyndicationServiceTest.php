@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Indieinabox\Nostr\Contracts\NostrRelayClientInterface;
 use Indieinabox\Nostr\NostrKey;
-use Indieinabox\Nostr\NostrRelayClient;
 use Indieinabox\Nostr\NostrSyndicationService;
 use Indieinabox\Page\Page;
 use Indieinabox\Site\Site;
@@ -13,10 +12,20 @@ it('remains disabled and does not publish when nostr_enabled is false', function
     $site = new Site();
     $relaySpy = new class implements NostrRelayClientInterface {
         public int $publishCalls = 0;
-        public static function getDefaultRelays(): array { return []; }
-        public function buildEventEnvelope(array $eventData): string { return ''; }
-        public function parseRelayMessage(string $rawMessage): ?array { return null; }
-        public function publish(array $eventData, ?array $relays = null): array {
+        public static function getDefaultRelays(): array
+        {
+            return [];
+        }
+        public function buildEventEnvelope(array $eventData): string
+        {
+            return '';
+        }
+        public function parseRelayMessage(string $rawMessage): ?array
+        {
+            return null;
+        }
+        public function publish(array $eventData, ?array $relays = null): array
+        {
             $this->publishCalls++;
             return [];
         }
@@ -65,10 +74,20 @@ it('publishes Kind 1 event and returns event ID when enabled', function () {
     $relaySpy = new class implements NostrRelayClientInterface {
         public int $publishCalls = 0;
         public ?array $lastEvent = null;
-        public static function getDefaultRelays(): array { return []; }
-        public function buildEventEnvelope(array $eventData): string { return ''; }
-        public function parseRelayMessage(string $rawMessage): ?array { return null; }
-        public function publish(array $eventData, ?array $relays = null): array {
+        public static function getDefaultRelays(): array
+        {
+            return [];
+        }
+        public function buildEventEnvelope(array $eventData): string
+        {
+            return '';
+        }
+        public function parseRelayMessage(string $rawMessage): ?array
+        {
+            return null;
+        }
+        public function publish(array $eventData, ?array $relays = null): array
+        {
             $this->publishCalls++;
             $this->lastEvent = $eventData;
             return [

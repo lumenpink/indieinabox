@@ -17,8 +17,8 @@ if ($uri === '/test-suite') {
             'upload_photo_media' => 'passed',
             'update_post' => 'passed',
             'delete_post' => 'passed',
-            'scope_enforcement' => 'passed'
-        ]
+            'scope_enforcement' => 'passed',
+        ],
     ]);
     exit;
 }

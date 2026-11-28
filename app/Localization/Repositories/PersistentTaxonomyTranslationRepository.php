@@ -95,7 +95,7 @@ class PersistentTaxonomyTranslationRepository
         try {
             $stmt = $pdo->prepare(
                 'SELECT translated_term FROM ai_taxonomy_translations 
-                 WHERE source_lang = ? AND target_lang = ? AND taxonomy_type = ? AND source_term = ?'
+                 WHERE source_lang = ? AND target_lang = ? AND taxonomy_type = ? AND source_term = ?',
             );
             $stmt->execute([$sourceLang, $targetLang, $type, trim($sourceTerm)]);
             $val = $stmt->fetchColumn();
@@ -119,7 +119,7 @@ class PersistentTaxonomyTranslationRepository
             $stmt = $pdo->prepare(
                 'INSERT OR REPLACE INTO ai_taxonomy_translations 
                  (source_lang, target_lang, taxonomy_type, source_term, translated_term, created_at) 
-                 VALUES (?, ?, ?, ?, ?, ?)'
+                 VALUES (?, ?, ?, ?, ?, ?)',
             );
             $stmt->execute([
                 $sourceLang,
@@ -149,7 +149,7 @@ class PersistentTaxonomyTranslationRepository
         try {
             $stmt = $pdo->prepare(
                 'SELECT source_term, translated_term FROM ai_taxonomy_translations 
-                 WHERE source_lang = ? AND target_lang = ? AND taxonomy_type = ?'
+                 WHERE source_lang = ? AND target_lang = ? AND taxonomy_type = ?',
             );
             $stmt->execute([$sourceLang, $targetLang, $type]);
             $rows = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);

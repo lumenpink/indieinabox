@@ -50,7 +50,7 @@ class BookwyrmAdapter extends ActivityPubAdapter implements FederationAdapter
         string $reviewTitle,
         string $reviewContent,
         ?int $rating = null,
-        string $readingStatus = 'finished'
+        string $readingStatus = 'finished',
     ): array {
         $fqdn = $this->getFqdn();
         $actorUri = $this->getActorUri();
@@ -70,7 +70,7 @@ class BookwyrmAdapter extends ActivityPubAdapter implements FederationAdapter
             $fqdn,
             $reviewContent,
             $reviewTitle,
-            $metadata
+            $metadata,
         );
 
         $activityId = $objectId . '#activity';
@@ -92,7 +92,7 @@ class BookwyrmAdapter extends ActivityPubAdapter implements FederationAdapter
 
         $metadata = [
             'read_of' => $bookUri,
-            'read_status' => $status
+            'read_status' => $status,
         ];
 
         $object = ActivityBuilder::buildObjectForPageArray(
@@ -101,7 +101,7 @@ class BookwyrmAdapter extends ActivityPubAdapter implements FederationAdapter
             $fqdn,
             "Updated reading status to: " . htmlspecialchars($status),
             null,
-            $metadata
+            $metadata,
         );
 
         $activityId = $objectId . '#activity';

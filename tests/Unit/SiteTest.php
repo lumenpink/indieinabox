@@ -17,7 +17,7 @@ it(
         expect($site->options)->toMatchObject([
             'buildAll' => true,
             'skipStatic' => false,
-            'forceStaticOverride' => false
+            'forceStaticOverride' => false,
         ]);
         expect($site->paths)->toMatchObject([
             'baseDir' => '/',
@@ -25,23 +25,23 @@ it(
             'outputDirGemini' => 'public_gemini',
             'outputDirGopher' => 'public_gopher',
             'outputDirMedia' => 'public_html/media',
-            'contentDir' => 'content'
+            'contentDir' => 'content',
         ]);
         expect($site->localization)->toMatchObject([
             'lang' => ['en'],
-            'defaultLang' => 'en'
+            'defaultLang' => 'en',
         ]);
         expect($site->support)->toMatchObject([
             'support' => ['md', 'txt', 'html', 'htm'],
-            'defaultCategory' => 'General'
+            'defaultCategory' => 'General',
         ]);
         expect($site->metadata)->toMatchObject([
             'sitename' => 'My Site',
             'author' => 'Me',
             'defaultTitle' => 'Untitled',
-            'fqdn' => 'http://localhost:8080'
+            'fqdn' => 'http://localhost:8080',
         ]);
-    }
+    },
 );
 
 it(
@@ -52,13 +52,13 @@ it(
             new Paths('/custom', 'custom_html', 'custom_gemini', 'custom_gopher', 'custom_media', 'custom_content'),
             new Options(false, true, true, true),
             new Localization(['en', 'fr'], 'pt'),
-            new Support(['doc', 'xls'], 'None')
+            new Support(['doc', 'xls'], 'None'),
         );
 
         expect($site->options)->toMatchObject([
             'buildAll' => false,
             'skipStatic' => true,
-            'forceStaticOverride' => true
+            'forceStaticOverride' => true,
         ]);
         expect($site->paths)->toMatchObject([
             'baseDir' => '/custom',
@@ -66,21 +66,21 @@ it(
             'outputDirGemini' => 'custom_gemini',
             'outputDirGopher' => 'custom_gopher',
             'outputDirMedia' => 'custom_media',
-            'contentDir' => 'custom_content'
+            'contentDir' => 'custom_content',
         ]);
         expect($site->localization)->toMatchObject([
             'lang' => ['en', 'fr'],
-            'defaultLang' => 'pt'
+            'defaultLang' => 'pt',
         ]);
         expect($site->support)->toMatchObject([
             'support' => ['doc', 'xls'],
-            'defaultCategory' => 'None'
+            'defaultCategory' => 'None',
         ]);
         expect($site->metadata)->toMatchObject([
             'sitename' => 'description',
             'author' => 'keywords',
             'defaultTitle' => 'NoTitle',
-            'fqdn' => 'http://example.com'
+            'fqdn' => 'http://example.com',
         ]);
 
         expect($site->isDev())->toBeFalse();
@@ -90,6 +90,5 @@ it(
         expect($site->getDefaultLanguage())->toBe('pt');
         expect($site->getFqdn())->toBe('http://example.com');
         expect($site->getTitle())->toBe('NoTitle');
-    }
+    },
 );
-

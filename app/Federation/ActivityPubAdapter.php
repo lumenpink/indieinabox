@@ -72,7 +72,7 @@ class ActivityPubAdapter implements FederationAdapter
             $fqdn,
             $content,
             null,
-            $metadata
+            $metadata,
         );
 
         $activityId = $objectId . '#activity';
@@ -107,7 +107,7 @@ class ActivityPubAdapter implements FederationAdapter
             'POST',
             $destinationUrl,
             $payload,
-            ['Content-Type' => 'application/activity+json']
+            ['Content-Type' => 'application/activity+json'],
         );
 
         if ($this->transport !== null) {

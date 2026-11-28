@@ -1,7 +1,7 @@
 <?php
+
 declare(strict_types=1);
 
-use PHPUnit\Framework\Assert;
 use Indieinabox\Site\Site;
 use Indieinabox\Site\Paths;
 use Indieinabox\SiteBuilder\SiteBuilder;
@@ -16,7 +16,7 @@ beforeEach(function () {
     $this->paths = new Paths($this->tempDir, 'public_html', 'public_gemini', 'public_gopher', 'public_media', 'content', 'resources');
     $this->site = new Site(null, $this->paths);
     $this->site->metadata->fqdn = 'https://example.com';
-    
+
     global $site;
     $site = clone $this->site;
 });

@@ -20,7 +20,7 @@ it('generates compliant NIP-05 DNS verification JSON payload', function () {
         pubKeyHex: $pubKeyHex,
         nip05Name: 'lumen',
         relays: $relays,
-        requestedName: 'lumen'
+        requestedName: 'lumen',
     );
 
     expect($payload)->toHaveKeys(['names', 'relays'])

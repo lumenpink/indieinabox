@@ -26,9 +26,9 @@ afterEach(function () {
 });
 
 test('W3C: HTTP Link header takes priority over HTML link element', function () {
-    $headers = "HTTP/1.1 200 OK\r\n" .
-        "Content-Type: text/html; charset=UTF-8\r\n" .
-        "Link: <https://endpoint.example.org/webmention-from-header>; rel=\"webmention\"\r\n\r\n";
+    $headers = "HTTP/1.1 200 OK\r\n"
+        . "Content-Type: text/html; charset=UTF-8\r\n"
+        . "Link: <https://endpoint.example.org/webmention-from-header>; rel=\"webmention\"\r\n\r\n";
     $html = '<html><head><link rel="webmention" href="https://endpoint.example.org/webmention-from-link"></head><body>Hello</body></html>';
     $effectiveUrl = 'https://example.org/target';
 
@@ -106,23 +106,23 @@ test('W3C: receiver verifies exact target link exists in source HTML', function 
 
     // Source contains exact target link in <a> href
     $validSource = '<html><body>Great post: <a href="https://receiver.example.com/notes/123">read here</a></body></html>';
-    $v1 = new SourceVerifier(fn ($url) => $validSource);
+    $v1 = new SourceVerifier(fn($url) => $validSource);
     expect($v1->verifySourceLink($sourceUrl, $targetUrl)['success'])->toBeTrue();
 
     // Source contains target with query params in <a> href
     $targetWithQuery = 'https://receiver.example.com/notes/123?utm_source=indieweb';
     $sourceWithQuery = '<html><body><a href="https://receiver.example.com/notes/123?utm_source=indieweb">Link</a></body></html>';
-    $v2 = new SourceVerifier(fn ($url) => $sourceWithQuery);
+    $v2 = new SourceVerifier(fn($url) => $sourceWithQuery);
     expect($v2->verifySourceLink($sourceUrl, $targetWithQuery)['success'])->toBeTrue();
 
     // Target is only present as plain text, NOT as an href link
     $unlinkedSource = '<html><body>I saw https://receiver.example.com/notes/123 and liked it.</body></html>';
-    $v3 = new SourceVerifier(fn ($url) => $unlinkedSource);
+    $v3 = new SourceVerifier(fn($url) => $unlinkedSource);
     expect($v3->verifySourceLink($sourceUrl, $targetUrl)['success'])->toBeFalse();
 
     // Target does not exist at all in source
     $unrelatedSource = '<html><body><a href="https://other.com/post">Unrelated</a></body></html>';
-    $v4 = new SourceVerifier(fn ($url) => $unrelatedSource);
+    $v4 = new SourceVerifier(fn($url) => $unrelatedSource);
     expect($v4->verifySourceLink($sourceUrl, $targetUrl)['success'])->toBeFalse();
 });
 

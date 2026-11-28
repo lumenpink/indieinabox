@@ -82,15 +82,15 @@ it('resolves attachments from 99_anexo and configured obsidian folder', function
         outputDirGemini: 'public_gemini',
         outputDirGopher: 'public_gopher',
         outputDirMedia: 'public_media',
-        contentDir: $tempVault . '/97_floranda'
+        contentDir: $tempVault . '/97_floranda',
     ));
 
     $notePath = $notesDir . '/my_note.md';
     $resolved = AttachmentResolver::resolve('test_photo.jpg', $notePath, $site);
 
     expect($resolved)->not->toBeNull()
-        ->and(basename((string)$resolved))->toBe('test_photo.jpg')
-        ->and(file_exists((string)$resolved))->toBeTrue();
+        ->and(basename((string) $resolved))->toBe('test_photo.jpg')
+        ->and(file_exists((string) $resolved))->toBeTrue();
 
     // Clean up
     @unlink($anexoDir . '/test_photo.jpg');
@@ -115,7 +115,7 @@ it('resolves duplicate filenames using path proximity ranking', function () {
     $site = new Site(null, new Paths(
         baseDir: $tempVault,
         outputDirHtml: 'public_html',
-        contentDir: $tempVault . '/97_floranda'
+        contentDir: $tempVault . '/97_floranda',
     ));
 
     $noteA = $folderA . '/note_a.md';
@@ -153,7 +153,7 @@ it('renders ImageNode with dimensions, /media/ path, and mirrors across protocol
         outputDirGemini: 'public_gemini',
         outputDirGopher: 'public_gopher',
         outputDirMedia: 'public_media',
-        contentDir: $contentDir
+        contentDir: $contentDir,
     ));
 
     $page = new Page();

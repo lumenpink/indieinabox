@@ -15,7 +15,7 @@ beforeEach(function () use ($authFuncTempDir) {
     $_GET = [];
     $_POST = [];
     $_SERVER = [];
-    
+
     \Indieinabox\Core\Database::disconnect();
 
     \Indieinabox\Core\Database::connect(':memory:');
@@ -27,7 +27,7 @@ afterEach(function () use ($authFuncTempDir) {
     if (is_dir($authFuncTempDir)) {
         $files = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($authFuncTempDir, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($files as $fileinfo) {
             $todo = ($fileinfo->isDir() && !$fileinfo->isLink()) ? 'rmdir' : 'unlink';
@@ -40,13 +40,13 @@ afterEach(function () use ($authFuncTempDir) {
 it('prioritizes hidden .config.yml configuration file', function () use ($authFuncTempDir) {
     // Write both config.yml and .config.yml
     $yaml = new Yaml();
-    
+
     $configDefault = ['sitename' => 'Default Title', 'fqdn' => 'https://default.com/'];
     $configHidden = ['sitename' => 'Hidden Title', 'fqdn' => 'https://hidden.com/', 'indieauth_password' => 'secret123'];
-    
+
     file_put_contents($authFuncTempDir . '/config.yml', $yaml->dump($configDefault));
     file_put_contents($authFuncTempDir . '/.config.yml', $yaml->dump($configHidden));
-    
+
     // Simulate build.php config resolution
     $base = $authFuncTempDir;
     $configFile = $base . DIRECTORY_SEPARATOR . "config.yml";
@@ -54,11 +54,11 @@ it('prioritizes hidden .config.yml configuration file', function () use ($authFu
         $configFile = $base . DIRECTORY_SEPARATOR . ".config.yml";
     }
     $config = $yaml->loadFile($configFile);
-    
+
     $site = new Site();
     $site->metadata->sitename = $config['sitename'] ?? 'Default Title';
     $site->metadata->fqdn = $config['fqdn'] ?? 'https://default.com/';
-    $site->metadata->indieauthPassword = (string)($config['indieauth_password'] ?? '');
+    $site->metadata->indieauthPassword = (string) ($config['indieauth_password'] ?? '');
 
     expect($site->metadata->sitename)->toBe('Hidden Title')
         ->and($site->metadata->fqdn)->toBe('https://hidden.com/')
@@ -80,11 +80,11 @@ it('renders authorization form and processes login with plain text password', fu
         'state' => 'xyz123',
         'scope' => 'create update',
         'code_challenge' => 'E9Melhoa2OwvFrGMTJguCH5KGS2y',
-        'code_challenge_method' => 'plain'
+        'code_challenge_method' => 'plain',
     ];
 
     $router = new WebRouter($site);
-    
+
     ob_start();
     $router->handleRequest();
     $output = ob_get_clean();
@@ -103,7 +103,7 @@ it('renders authorization form and processes login with plain text password', fu
         'scope' => 'create update',
         'code_challenge' => 'E9Melhoa2OwvFrGMTJguCH5KGS2y',
         'code_challenge_method' => 'plain',
-        'password' => 'mypassword'
+        'password' => 'mypassword',
     ];
 
     ob_start();
@@ -114,7 +114,7 @@ it('renders authorization form and processes login with plain text password', fu
     $stmt = $db->query("SELECT * FROM indieauth_codes");
     $codes = $stmt->fetchAll(\PDO::FETCH_ASSOC);
     expect($codes)->toHaveCount(1);
-    
+
     $codeData = $codes[0];
     expect($codeData['client_id'])->toBe('https://app.com/')
         ->and($codeData['scope'])->toBe('create update')
@@ -135,7 +135,7 @@ it('processes login with bcrypt-hashed password', function () use ($authFuncTemp
         'redirect_uri' => 'https://app.com/redirect',
         'state' => 'xyz123',
         'scope' => 'create update',
-        'password' => 'mysecurepwd'
+        'password' => 'mysecurepwd',
     ];
 
     $router = new WebRouter($site);
@@ -153,11 +153,11 @@ it('verifies authorization code and exchanges it for access token with PKCE S256
     $site = new Site();
     $site->paths->baseDir = $authFuncTempDir;
     $site->metadata->fqdn = 'https://mysite.com';
-    
+
     // Prepare stored auth code manually
     $code = 'authcode_123';
     $codeChallenge = str_replace(['+', '/', '='], ['-', '_', ''], base64_encode(hash('sha256', 'my_code_verifier_123_abc', true)));
-    
+
     $db = \Indieinabox\Core\Database::getDb();
     $stmt = $db->prepare('INSERT INTO indieauth_codes (code_hash, client_id, redirect_uri, state, scope, code_challenge, code_challenge_method, expires_at, me) VALUES (:hash, :client_id, :redirect_uri, :state, :scope, :challenge, :method, :expires, :me)');
     $stmt->bindValue(':hash', hash('sha256', $code));
@@ -178,7 +178,7 @@ it('verifies authorization code and exchanges it for access token with PKCE S256
         'code' => $code,
         'client_id' => 'https://app.com/',
         'redirect_uri' => 'https://app.com/redirect',
-        'code_verifier' => 'my_code_verifier_123_abc'
+        'code_verifier' => 'my_code_verifier_123_abc',
     ];
 
     $router = new WebRouter($site);
@@ -195,7 +195,7 @@ it('verifies authorization code and exchanges it for access token with PKCE S256
     $stmt = $db->prepare('SELECT COUNT(*) FROM indieauth_codes WHERE code_hash = :hash');
     $stmt->bindValue(':hash', hash('sha256', $code));
     $stmt->execute();
-    expect((int)$stmt->fetchColumn())->toBe(0);
+    expect((int) $stmt->fetchColumn())->toBe(0);
 
     // 2. Token exchange flow
     // Re-insert code
@@ -218,7 +218,7 @@ it('verifies authorization code and exchanges it for access token with PKCE S256
         'code' => $code,
         'client_id' => 'https://app.com/',
         'redirect_uri' => 'https://app.com/redirect',
-        'code_verifier' => 'my_code_verifier_123_abc'
+        'code_verifier' => 'my_code_verifier_123_abc',
     ];
 
     ob_start();

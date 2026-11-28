@@ -49,7 +49,7 @@ class SourceVerifier
         if ($html === false) {
             return [
                 'success' => false,
-                'message' => 'Unable to fetch source URL.'
+                'message' => 'Unable to fetch source URL.',
             ];
         }
 
@@ -72,7 +72,7 @@ class SourceVerifier
         if (!$found) {
             return [
                 'success' => false,
-                'message' => 'No link to target URL found on source page.'
+                'message' => 'No link to target URL found on source page.',
             ];
         }
 
@@ -94,8 +94,8 @@ class SourceVerifier
                 'author_url' => $parsed['author_url'],
                 'interaction_type' => $parsed['interaction_type'],
                 'rsvp' => $parsed['rsvp'],
-                'whostyle' => $parsed['whostyle']
-            ]
+                'whostyle' => $parsed['whostyle'],
+            ],
         ];
     }
 
@@ -196,7 +196,7 @@ class SourceVerifier
                 'method' => 'GET',
                 'header' => "User-Agent: IndieinaboxWebmentionReceiver/0.1.0\r\nAccept: text/html\r\n",
                 'timeout' => 5,
-            ]
+            ],
         ];
         $context = stream_context_create($options);
         return @file_get_contents($url, false, $context);

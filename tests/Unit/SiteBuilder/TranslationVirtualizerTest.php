@@ -137,4 +137,3 @@ it('virtualizes intro page across languages for multilingual home banner (#59)',
     expect($ptIntro->kind)->toBe('page');
     expect($ptIntro->lang)->toBe('pt');
 });
-

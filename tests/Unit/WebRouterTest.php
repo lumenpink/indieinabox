@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Indieinabox\Http\Controllers\ActivityPubController;
 use Indieinabox\Http\Controllers\AdminController;
 use Indieinabox\Http\Controllers\ArchiveController;
 use Indieinabox\Http\Controllers\IndieAuthController;
@@ -85,7 +84,7 @@ it('dispatches webmention requests to WebmentionController', function () {
     $state = new stdClass();
     $state->called = false;
 
-    $router = new class($this->site, $state) extends WebRouter {
+    $router = new class ($this->site, $state) extends WebRouter {
         private stdClass $state;
         public function __construct(Site $site, stdClass $state)
         {
@@ -94,7 +93,7 @@ it('dispatches webmention requests to WebmentionController', function () {
         }
         public function getWebmentionController(): WebmentionController
         {
-            return new class($this->site, $this->state) extends WebmentionController {
+            return new class ($this->site, $this->state) extends WebmentionController {
                 private stdClass $state;
                 public function __construct(Site $site, stdClass $state)
                 {
@@ -119,7 +118,7 @@ it('dispatches auth requests to IndieAuthController', function () {
     $state = new stdClass();
     $state->called = false;
 
-    $router = new class($this->site, $state) extends WebRouter {
+    $router = new class ($this->site, $state) extends WebRouter {
         private stdClass $state;
         public function __construct(Site $site, stdClass $state)
         {
@@ -128,7 +127,7 @@ it('dispatches auth requests to IndieAuthController', function () {
         }
         public function getIndieAuthController(): IndieAuthController
         {
-            return new class($this->site, $this->state) extends IndieAuthController {
+            return new class ($this->site, $this->state) extends IndieAuthController {
                 private stdClass $state;
                 public function __construct(Site $site, stdClass $state)
                 {
@@ -153,7 +152,7 @@ it('dispatches micropub requests to MicropubController', function () {
     $state = new stdClass();
     $state->called = false;
 
-    $router = new class($this->site, $state) extends WebRouter {
+    $router = new class ($this->site, $state) extends WebRouter {
         private stdClass $state;
         public function __construct(Site $site, stdClass $state)
         {
@@ -162,7 +161,7 @@ it('dispatches micropub requests to MicropubController', function () {
         }
         public function getMicropubController(): MicropubController
         {
-            return new class($this->site, $this->state) extends MicropubController {
+            return new class ($this->site, $this->state) extends MicropubController {
                 private stdClass $state;
                 public function __construct(Site $site, stdClass $state)
                 {
@@ -187,7 +186,7 @@ it('dispatches archive requests to ArchiveController', function () {
     $state = new stdClass();
     $state->called = false;
 
-    $router = new class($this->site, $state) extends WebRouter {
+    $router = new class ($this->site, $state) extends WebRouter {
         private stdClass $state;
         public function __construct(Site $site, stdClass $state)
         {
@@ -196,7 +195,7 @@ it('dispatches archive requests to ArchiveController', function () {
         }
         public function getArchiveController(): ArchiveController
         {
-            return new class($this->site, $this->state) extends ArchiveController {
+            return new class ($this->site, $this->state) extends ArchiveController {
                 private stdClass $state;
                 public function __construct(Site $site, stdClass $state)
                 {
@@ -221,7 +220,7 @@ it('dispatches microsub requests to MicrosubController', function () {
     $state = new stdClass();
     $state->called = false;
 
-    $router = new class($this->site, $state) extends WebRouter {
+    $router = new class ($this->site, $state) extends WebRouter {
         private stdClass $state;
         public function __construct(Site $site, stdClass $state)
         {
@@ -230,7 +229,7 @@ it('dispatches microsub requests to MicrosubController', function () {
         }
         public function getMicrosubController(): MicrosubController
         {
-            return new class($this->site, $this->state) extends MicrosubController {
+            return new class ($this->site, $this->state) extends MicrosubController {
                 private stdClass $state;
                 public function __construct(Site $site, stdClass $state)
                 {
@@ -255,7 +254,7 @@ it('dispatches admin requests to AdminController', function () {
     $state = new stdClass();
     $state->called = false;
 
-    $router = new class($this->site, $state) extends WebRouter {
+    $router = new class ($this->site, $state) extends WebRouter {
         private stdClass $state;
         public function __construct(Site $site, stdClass $state)
         {
@@ -264,7 +263,7 @@ it('dispatches admin requests to AdminController', function () {
         }
         public function getAdminController(): AdminController
         {
-            return new class($this->site, $this->state) extends AdminController {
+            return new class ($this->site, $this->state) extends AdminController {
                 private stdClass $state;
                 public function __construct(Site $site, stdClass $state)
                 {
@@ -289,7 +288,7 @@ it('dispatches search requests to SearchController', function () {
     $state = new stdClass();
     $state->called = false;
 
-    $router = new class($this->site, $state) extends WebRouter {
+    $router = new class ($this->site, $state) extends WebRouter {
         private stdClass $state;
         public function __construct(Site $site, stdClass $state)
         {
@@ -298,7 +297,7 @@ it('dispatches search requests to SearchController', function () {
         }
         public function getSearchController(): \Indieinabox\Http\Controllers\SearchController
         {
-            return new class($this->site, $this->state) extends \Indieinabox\Http\Controllers\SearchController {
+            return new class ($this->site, $this->state) extends \Indieinabox\Http\Controllers\SearchController {
                 private stdClass $state;
                 public function __construct(Site $site, stdClass $state)
                 {
@@ -316,4 +315,3 @@ it('dispatches search requests to SearchController', function () {
     $router->handleRequest();
     expect($state->called)->toBeTrue();
 });
-

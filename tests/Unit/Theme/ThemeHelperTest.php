@@ -25,7 +25,7 @@ it('renders metadata html safely when tags or flowerbed contain arrays or empty 
 it('renders post snippets with clickable thumbnail and text linking to post slug', function () {
     $site = new \Indieinabox\Site\Site();
     $site->config['kinds'] = [
-        'note' => ['has_title' => false, 'display_mode' => 'thumbnail_snippet']
+        'note' => ['has_title' => false, 'display_mode' => 'thumbnail_snippet'],
     ];
     \Indieinabox\Core\Container::getInstance()->instance(\Indieinabox\Site\Site::class, $site);
     $GLOBALS['site'] = $site;
@@ -53,7 +53,7 @@ it('renders summary view with clickable thumbnail and clickable text snippet for
     $site->localization->defaultLang = 'pt';
     $site->paths->themeDir = dirname(__DIR__, 3) . '/resources';
     $site->config['kinds'] = [
-        'note' => ['has_title' => false]
+        'note' => ['has_title' => false],
     ];
     \Indieinabox\Core\Container::getInstance()->instance(\Indieinabox\Site\Site::class, $site);
     $GLOBALS['site'] = $site;
@@ -125,16 +125,29 @@ it('displays only non-zero social counters when interactions exist in getMetadat
     ];
 
     $mockRepo = new class implements \Indieinabox\Repositories\Contracts\InteractionRepositoryInterface {
-        public function findByPageSlug(string $slug, ?string $type = null): array {
+        public function findByPageSlug(string $slug, ?string $type = null): array
+        {
             if ($type === 'like') {
                 return [['id' => '1', 'author' => 'Alice']];
             }
             return [];
         }
-        public function listByStatus(string $status = 'pending'): array { return []; }
-        public function updateStatus(string $id, string $status, string $type = 'pending'): bool { return true; }
-        public function save(string $id, array $metadata, string $content = '', string $channel = 'notifications'): bool { return true; }
-        public function delete(string $id, string $type = 'pending'): bool { return true; }
+        public function listByStatus(string $status = 'pending'): array
+        {
+            return [];
+        }
+        public function updateStatus(string $id, string $status, string $type = 'pending'): bool
+        {
+            return true;
+        }
+        public function save(string $id, array $metadata, string $content = '', string $channel = 'notifications'): bool
+        {
+            return true;
+        }
+        public function delete(string $id, string $type = 'pending'): bool
+        {
+            return true;
+        }
     };
     \Indieinabox\Core\Container::getInstance()->instance(\Indieinabox\Repositories\Contracts\InteractionRepositoryInterface::class, $mockRepo);
 
@@ -197,16 +210,29 @@ it('renders non-zero social counters in summary view when interactions exist', f
     $page->shortlink = 'https://lumen.pink/p/active';
 
     $mockRepo = new class implements \Indieinabox\Repositories\Contracts\InteractionRepositoryInterface {
-        public function findByPageSlug(string $slug, ?string $type = null): array {
+        public function findByPageSlug(string $slug, ?string $type = null): array
+        {
             if ($type === 'repost') {
                 return [['id' => '2', 'author' => 'Bob']];
             }
             return [];
         }
-        public function listByStatus(string $status = 'pending'): array { return []; }
-        public function updateStatus(string $id, string $status, string $type = 'pending'): bool { return true; }
-        public function save(string $id, array $metadata, string $content = '', string $channel = 'notifications'): bool { return true; }
-        public function delete(string $id, string $type = 'pending'): bool { return true; }
+        public function listByStatus(string $status = 'pending'): array
+        {
+            return [];
+        }
+        public function updateStatus(string $id, string $status, string $type = 'pending'): bool
+        {
+            return true;
+        }
+        public function save(string $id, array $metadata, string $content = '', string $channel = 'notifications'): bool
+        {
+            return true;
+        }
+        public function delete(string $id, string $type = 'pending'): bool
+        {
+            return true;
+        }
     };
     \Indieinabox\Core\Container::getInstance()->instance(\Indieinabox\Repositories\Contracts\InteractionRepositoryInterface::class, $mockRepo);
 
@@ -229,7 +255,7 @@ it('renders clickable thumbnail and accessible link for photo post without title
     $site = new \Indieinabox\Site\Site();
     $site->localization->defaultLang = 'pt';
     $site->config['kinds'] = [
-        'photo' => ['has_title' => false, 'display_mode' => 'default']
+        'photo' => ['has_title' => false, 'display_mode' => 'default'],
     ];
     \Indieinabox\Core\Container::getInstance()->instance(\Indieinabox\Site\Site::class, $site);
     $GLOBALS['site'] = $site;

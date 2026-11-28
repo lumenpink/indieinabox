@@ -36,7 +36,7 @@ beforeEach(function () use ($tempDir) {
         $tempDir . '/public_gopher',
         $tempDir . '/public_media',
         $tempDir . '/content',
-        $tempDir . '/resources'
+        $tempDir . '/resources',
     );
     $this->site = new Site(null, $paths);
     $GLOBALS['site'] = $this->site;
@@ -49,7 +49,7 @@ afterEach(function () use ($tempDir) {
     if (is_dir($tempDir)) {
         $files = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($tempDir, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($files as $fileinfo) {
             $todo = ($fileinfo->isDir() && !$fileinfo->isLink()) ? 'rmdir' : 'unlink';
@@ -70,7 +70,7 @@ describe('BackgroundWorker', function () {
         $savedKey = null;
         $savedValue = null;
 
-        $fakeSettings = new class($savedKey, $savedValue) implements SettingsRepositoryInterface {
+        $fakeSettings = new class ($savedKey, $savedValue) implements SettingsRepositoryInterface {
             public mixed $savedKey;
             public mixed $savedValue;
             public function __construct(&$key, &$val)
@@ -78,21 +78,56 @@ describe('BackgroundWorker', function () {
                 $this->savedKey = &$key;
                 $this->savedValue = &$val;
             }
-            public function get(string $key, mixed $default = null): mixed { return null; }
-            public function set(string $key, mixed $value): bool { $this->savedKey = $key; $this->savedValue = $value; return true; }
-            public function all(): array { return ['backup_cron_enabled' => true, 'last_backup_date' => '2000-01-01']; }
-            public function getTranslations(): array { return []; }
-            public function saveTranslations(array $translations): bool { return true; }
-            public function getUrlTranslations(): array { return []; }
-            public function saveUrlTranslations(array $translations): bool { return true; }
-            public function getKinds(): array { return []; }
-            public function saveKinds(array $kinds): bool { return true; }
+            public function get(string $key, mixed $default = null): mixed
+            {
+                return null;
+            }
+            public function set(string $key, mixed $value): bool
+            {
+                $this->savedKey = $key;
+                $this->savedValue = $value;
+                return true;
+            }
+            public function all(): array
+            {
+                return ['backup_cron_enabled' => true, 'last_backup_date' => '2000-01-01'];
+            }
+            public function getTranslations(): array
+            {
+                return [];
+            }
+            public function saveTranslations(array $translations): bool
+            {
+                return true;
+            }
+            public function getUrlTranslations(): array
+            {
+                return [];
+            }
+            public function saveUrlTranslations(array $translations): bool
+            {
+                return true;
+            }
+            public function getKinds(): array
+            {
+                return [];
+            }
+            public function saveKinds(array $kinds): bool
+            {
+                return true;
+            }
         };
 
-        $fakeBackup = new class($backupRan) implements BackupServiceInterface {
+        $fakeBackup = new class ($backupRan) implements BackupServiceInterface {
             public bool $backupRan;
-            public function __construct(&$flag) { $this->backupRan = &$flag; }
-            public function run(bool $skipContent = false, bool $skipMedia = false): void { $this->backupRan = true; }
+            public function __construct(&$flag)
+            {
+                $this->backupRan = &$flag;
+            }
+            public function run(bool $skipContent = false, bool $skipMedia = false): void
+            {
+                $this->backupRan = true;
+            }
             public function rotateBackups(string $destDir, int $limit = 5): void {}
         };
 
@@ -101,7 +136,7 @@ describe('BackgroundWorker', function () {
             $fakeSettings,
             null,
             null,
-            $fakeBackup
+            $fakeBackup,
         );
 
         $worker->processBackups();
@@ -115,21 +150,54 @@ describe('BackgroundWorker', function () {
         $backupRan = false;
 
         $fakeSettings = new class implements SettingsRepositoryInterface {
-            public function get(string $key, mixed $default = null): mixed { return null; }
-            public function set(string $key, mixed $value): bool { return true; }
-            public function all(): array { return ['backup_cron_enabled' => false]; }
-            public function getTranslations(): array { return []; }
-            public function saveTranslations(array $translations): bool { return true; }
-            public function getUrlTranslations(): array { return []; }
-            public function saveUrlTranslations(array $translations): bool { return true; }
-            public function getKinds(): array { return []; }
-            public function saveKinds(array $kinds): bool { return true; }
+            public function get(string $key, mixed $default = null): mixed
+            {
+                return null;
+            }
+            public function set(string $key, mixed $value): bool
+            {
+                return true;
+            }
+            public function all(): array
+            {
+                return ['backup_cron_enabled' => false];
+            }
+            public function getTranslations(): array
+            {
+                return [];
+            }
+            public function saveTranslations(array $translations): bool
+            {
+                return true;
+            }
+            public function getUrlTranslations(): array
+            {
+                return [];
+            }
+            public function saveUrlTranslations(array $translations): bool
+            {
+                return true;
+            }
+            public function getKinds(): array
+            {
+                return [];
+            }
+            public function saveKinds(array $kinds): bool
+            {
+                return true;
+            }
         };
 
-        $fakeBackup = new class($backupRan) implements BackupServiceInterface {
+        $fakeBackup = new class ($backupRan) implements BackupServiceInterface {
             public bool $backupRan;
-            public function __construct(&$flag) { $this->backupRan = &$flag; }
-            public function run(bool $skipContent = false, bool $skipMedia = false): void { $this->backupRan = true; }
+            public function __construct(&$flag)
+            {
+                $this->backupRan = &$flag;
+            }
+            public function run(bool $skipContent = false, bool $skipMedia = false): void
+            {
+                $this->backupRan = true;
+            }
             public function rotateBackups(string $destDir, int $limit = 5): void {}
         };
 
@@ -138,7 +206,7 @@ describe('BackgroundWorker', function () {
             $fakeSettings,
             null,
             null,
-            $fakeBackup
+            $fakeBackup,
         );
 
         $worker->processBackups();
@@ -146,15 +214,42 @@ describe('BackgroundWorker', function () {
 
         // Already run today
         $fakeSettingsToday = new class implements SettingsRepositoryInterface {
-            public function get(string $key, mixed $default = null): mixed { return null; }
-            public function set(string $key, mixed $value): bool { return true; }
-            public function all(): array { return ['backup_cron_enabled' => true, 'last_backup_date' => date('Y-m-d')]; }
-            public function getTranslations(): array { return []; }
-            public function saveTranslations(array $translations): bool { return true; }
-            public function getUrlTranslations(): array { return []; }
-            public function saveUrlTranslations(array $translations): bool { return true; }
-            public function getKinds(): array { return []; }
-            public function saveKinds(array $kinds): bool { return true; }
+            public function get(string $key, mixed $default = null): mixed
+            {
+                return null;
+            }
+            public function set(string $key, mixed $value): bool
+            {
+                return true;
+            }
+            public function all(): array
+            {
+                return ['backup_cron_enabled' => true, 'last_backup_date' => date('Y-m-d')];
+            }
+            public function getTranslations(): array
+            {
+                return [];
+            }
+            public function saveTranslations(array $translations): bool
+            {
+                return true;
+            }
+            public function getUrlTranslations(): array
+            {
+                return [];
+            }
+            public function saveUrlTranslations(array $translations): bool
+            {
+                return true;
+            }
+            public function getKinds(): array
+            {
+                return [];
+            }
+            public function saveKinds(array $kinds): bool
+            {
+                return true;
+            }
         };
 
         $workerToday = new BackgroundWorker(
@@ -162,7 +257,7 @@ describe('BackgroundWorker', function () {
             $fakeSettingsToday,
             null,
             null,
-            $fakeBackup
+            $fakeBackup,
         );
 
         $workerToday->processBackups();
@@ -171,19 +266,50 @@ describe('BackgroundWorker', function () {
 
     it('delegates update check to UpdateServiceInterface', function () {
         $fakeUpdater = new class implements UpdateServiceInterface {
-            public function getVersionsDir(): string { return ''; }
-            public function checkAvailableVersions(): array { return []; }
-            public function getAvailableUpdates(): array { return []; }
-            public function getLatestRelease(bool $includePrerelease = false): ?array { return null; }
-            public function downloadAndInstall(string $downloadUrl): bool { return true; }
-            public function backupCurrentVersion(): string|false { return false; }
-            public function getLocalBackups(): array { return []; }
-            public function rollback(?string $backupFilename = null): bool { return true; }
-            public function processScheduledUpdate(int $intervalSeconds = 21600): array {
+            public function getVersionsDir(): string
+            {
+                return '';
+            }
+            public function checkAvailableVersions(): array
+            {
+                return [];
+            }
+            public function getAvailableUpdates(): array
+            {
+                return [];
+            }
+            public function getLatestRelease(bool $includePrerelease = false): ?array
+            {
+                return null;
+            }
+            public function downloadAndInstall(string $downloadUrl): bool
+            {
+                return true;
+            }
+            public function backupCurrentVersion(): string|false
+            {
+                return false;
+            }
+            public function getLocalBackups(): array
+            {
+                return [];
+            }
+            public function rollback(?string $backupFilename = null): bool
+            {
+                return true;
+            }
+            public function processScheduledUpdate(int $intervalSeconds = 21600): array
+            {
                 return ['checked' => true, 'upgraded' => false, 'message' => 'No updates needed.'];
             }
-            public function cleanupOldBackups(): int { return 0; }
-            public function getCurrentExecutablePath(): string { return ''; }
+            public function cleanupOldBackups(): int
+            {
+                return 0;
+            }
+            public function getCurrentExecutablePath(): string
+            {
+                return '';
+            }
         };
 
         $worker = new BackgroundWorker(
@@ -191,7 +317,7 @@ describe('BackgroundWorker', function () {
             null,
             null,
             $fakeUpdater,
-            null
+            null,
         );
 
         ob_start();

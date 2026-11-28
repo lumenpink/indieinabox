@@ -26,11 +26,11 @@ class MicrosubController extends AbstractController
         Site $site,
         ?TokenManager $tokenManager = null,
         ?MicrosubService $service = null,
-        ?WebPushServiceInterface $webPush = null
+        ?WebPushServiceInterface $webPush = null,
     ) {
         parent::__construct($site);
         $this->tokenManager = $tokenManager ?? new TokenManager();
-        $this->service = $service ?? new class($this) extends MicrosubService {
+        $this->service = $service ?? new class ($this) extends MicrosubService {
             private MicrosubController $controller;
 
             public function __construct(MicrosubController $controller)

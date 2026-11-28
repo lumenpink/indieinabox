@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Indieinabox\ActivityPub\ActivityBuilder;
 use Indieinabox\Core\Database;
-use Indieinabox\Microsub\ExtendedEntry;
 use Indieinabox\Microsub\NormalizationAdapter;
 
 beforeEach(function () {
@@ -41,7 +40,7 @@ it('normalizes Pixelfed multi-image gallery post with focal points, blurhash and
                 'blurhash' => 'U35;5*00_200~qIU%M%M00_2?b%M_3?b_3t7',
                 'focalPoint' => [0.12, -0.45],
                 'width' => 1920,
-                'height' => 1080
+                'height' => 1080,
             ],
             [
                 'type' => 'Image',
@@ -51,9 +50,9 @@ it('normalizes Pixelfed multi-image gallery post with focal points, blurhash and
                 'blurhash' => 'U67;5*00_200~qIU%M%M00_2?b%M_3?b_3t8',
                 'focal_point' => [0.0, 0.0],
                 'width' => 1080,
-                'height' => 1080
-            ]
-        ]
+                'height' => 1080,
+            ],
+        ],
     ];
 
     $entry = NormalizationAdapter::fromActivityPub($payload, $payload['content']);
@@ -95,13 +94,13 @@ it('normalizes Pixelfed short video reel with poster and vertical aspect ratio',
                 'name' => 'Hike video recap',
                 'icon' => [
                     'type' => 'Image',
-                    'url' => 'https://pixelfed.social/storage/m/_v2/1/poster.jpg'
+                    'url' => 'https://pixelfed.social/storage/m/_v2/1/poster.jpg',
                 ],
                 'is_reel' => true,
                 'width' => 1080,
-                'height' => 1920
-            ]
-        ]
+                'height' => 1920,
+            ],
+        ],
     ];
 
     $entry = NormalizationAdapter::fromActivityPub($payload, $payload['content']);
@@ -126,14 +125,14 @@ it('builds outgoing Pixelfed-compatible ActivityStreams object with focalPoint a
                 'blurhash' => 'L6PZfSi_.AyE_3t7t7R**0o#DgR4',
                 'focal_point' => [0.25, -0.15],
                 'width' => 2048,
-                'height' => 1365
+                'height' => 1365,
             ],
             [
                 'url' => '/media/dsc_002.png',
                 'alt' => 'Macro flower',
-                'focal_point' => [0.0, 0.5]
-            ]
-        ]
+                'focal_point' => [0.0, 0.5],
+            ],
+        ],
     ];
 
     $object = ActivityBuilder::buildObjectForPageArray(
@@ -142,7 +141,7 @@ it('builds outgoing Pixelfed-compatible ActivityStreams object with focalPoint a
         'https://myindie.org',
         '<p>Dawn walk by the coast</p>',
         'Dawn walk',
-        $metadata
+        $metadata,
     );
 
     expect($object['type'])->toBe('Article');
@@ -171,8 +170,8 @@ it('builds outgoing reel / video attachment for ActivityStreams', function () {
         'reel' => [
             'url' => '/media/video_short.mp4',
             'alt' => 'Coffee pour over',
-            'poster' => '/media/coffee_poster.jpg'
-        ]
+            'poster' => '/media/coffee_poster.jpg',
+        ],
     ];
 
     $object = ActivityBuilder::buildObjectForPageArray(
@@ -181,7 +180,7 @@ it('builds outgoing reel / video attachment for ActivityStreams', function () {
         'https://myindie.org',
         '<p>Morning coffee routine</p>',
         null,
-        $metadata
+        $metadata,
     );
 
     expect($object['type'])->toBe('Note');

@@ -23,7 +23,7 @@ class ContentProcessor
 
     /**
      * Initializes the ContentProcessor.
-     * Sets up the CommonMark environment with appropriate extensions 
+     * Sets up the CommonMark environment with appropriate extensions
      * (e.g., frontmatter, headings, autolinks) to parse the markdown body.
      */
     public function __construct()
@@ -52,7 +52,7 @@ class ContentProcessor
      *
      * @return null|string
      */
-    public function removeYamlFrontMatter(string $content): string|null
+    public function removeYamlFrontMatter(string $content): ?string
     {
         return preg_replace('/\A---\s*\r?\n(.*?)\r?\n---\s*(?:\r?\n|$)/s', '', $content, 1);
     }
@@ -105,7 +105,7 @@ class ContentProcessor
             function (string $tag): string {
                 return strtolower(ltrim(trim($tag), "#"));
             },
-            $tagmatches[0]
+            $tagmatches[0],
         );
 
         if (!isset($page["tags"])) {
@@ -117,7 +117,7 @@ class ContentProcessor
         // Filter out non-strings, comments/arrays, and empty or placeholder tags
         $cleanExistingTags = array_values(array_filter(
             $page["tags"],
-            fn($t) => is_string($t) && trim($t) !== '' && $t !== 'No Tag'
+            fn($t) => is_string($t) && trim($t) !== '' && $t !== 'No Tag',
         ));
 
         $page["tags"] = array_values(array_unique(array_merge($cleanExistingTags, $tags)));
@@ -136,7 +136,7 @@ class ContentProcessor
     public function processContent(
         string $content,
         ?\Indieinabox\Page\Page $page = null,
-        ?\Indieinabox\Page\Pages $pages = null
+        ?\Indieinabox\Page\Pages $pages = null,
     ): string {
         $content = $this->addTrailingSlashesToInternalLinks($content);
         $ast = $this->astParser->parse($content);
@@ -154,7 +154,7 @@ class ContentProcessor
      *
      * @return null|string
      */
-    private function addTrailingSlashesToInternalLinks(string $content): string|null
+    private function addTrailingSlashesToInternalLinks(string $content): ?string
     {
         return preg_replace_callback(
             "/\[(.*?)\]\((.*?)\)/",
@@ -166,7 +166,7 @@ class ContentProcessor
                 }
                 return "[" . $matches[1] . "](" . $link . ")";
             },
-            $content
+            $content,
         );
     }
 }

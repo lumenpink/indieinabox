@@ -37,7 +37,7 @@ MD;
         '__INLINE_CODE_1__',
         '__IMG_TARGET_2__',
         '__LNK_TARGET_3__',
-        '__LNK_TARGET_4__'
+        '__LNK_TARGET_4__',
     ]);
 
     // Test exact restoration

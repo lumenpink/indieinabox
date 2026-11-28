@@ -28,7 +28,7 @@ final class WebmentionReceivedEvent extends DomainEvent
         string $target,
         string $type = 'mention',
         ?array $author = null,
-        ?string $summary = null
+        ?string $summary = null,
     ) {
         parent::__construct();
         $this->source = $source;

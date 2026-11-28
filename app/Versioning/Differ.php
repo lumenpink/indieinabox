@@ -27,7 +27,7 @@ class Differ
         string $newText,
         string $oldLabel = 'old',
         string $newLabel = 'new',
-        int $contextLines = 3
+        int $contextLines = 3,
     ): string {
         $oldLines = self::splitLines($oldText);
         $newLines = self::splitLines($newText);
@@ -89,7 +89,7 @@ class Differ
         string $oldText,
         string $newText,
         string $oldTitle = 'Versão anterior',
-        string $newTitle = 'Versão mais recente'
+        string $newTitle = 'Versão mais recente',
     ): string {
         $oldLines = self::splitLines($oldText);
         $newLines = self::splitLines($newText);

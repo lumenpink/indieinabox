@@ -83,7 +83,7 @@ class Translator
             try {
                 $db = Database::getDb();
                 $ins = $db->prepare(
-                    'INSERT INTO translations (lang, phrase_key, phrase_value) VALUES (:lang, :key, :val)'
+                    'INSERT INTO translations (lang, phrase_key, phrase_value) VALUES (:lang, :key, :val)',
                 );
                 $ins->bindValue(':lang', $lang);
                 $ins->bindValue(':key', $text);
@@ -118,7 +118,7 @@ class Translator
         string $singular,
         string $plural,
         int $count,
-        ?string $lang = null
+        ?string $lang = null,
     ): string {
         $text = $count === 1 ? $singular : $plural;
         return self::translate($text, $lang);
@@ -176,7 +176,7 @@ class Translator
                         $upd->execute();
                     } else {
                         $ins = $db->prepare(
-                            'INSERT INTO translations (lang, phrase_key, phrase_value) VALUES (:lang, :key, :val)'
+                            'INSERT INTO translations (lang, phrase_key, phrase_value) VALUES (:lang, :key, :val)',
                         );
                         $ins->bindValue(':lang', $lang);
                         $ins->bindValue(':key', $key);

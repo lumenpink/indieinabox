@@ -26,9 +26,9 @@ beforeEach(function () {
                     . "  - news\n"
                     . "---\n"
                     . "Hello #world, this is a test. Check out [my link](/blog/other-post).\n"
-                    . "Also #anotherTag and #world."
-            ]
-        ]
+                    . "Also #anotherTag and #world.",
+            ],
+        ],
     ]);
 
     $backupSite = $site ?? null;
@@ -41,7 +41,7 @@ beforeEach(function () {
         new Paths('vfs://root', 'public_html', 'public_gemini', 'public_gopher', 'public_media', 'content'),
         null,
         null,
-        new Support(['md', 'html'])
+        new Support(['md', 'html']),
     );
 
     $base = 'vfs://root';
@@ -70,7 +70,7 @@ it('parses markdown file and extracts tags and formats links', function () {
         $fileProcessor,
         $contentProcessor,
         $languageProcessor,
-        $site
+        $site,
     );
 
     $filePath = 'vfs://root/content/blog/my-post.md';
@@ -98,23 +98,23 @@ it('detects language from top-level directory path and sets correct slug/kind', 
         'article' => [
             'content_dir' => [
                 'en' => 'articles',
-                'pt' => 'artigos'
+                'pt' => 'artigos',
             ],
             'title' => [
                 'en' => 'Articles',
-                'pt' => 'Artigos'
-            ]
-        ]
+                'pt' => 'Artigos',
+            ],
+        ],
     ];
 
     vfsStream::setup('root', null, [
         'content' => [
             'pt' => [
                 'articles' => [
-                    'my-post.md' => "---\ntitle: Meu Post\n---\nOlá mundo."
-                ]
-            ]
-        ]
+                    'my-post.md' => "---\ntitle: Meu Post\n---\nOlá mundo.",
+                ],
+            ],
+        ],
     ]);
 
     $fileProcessor     = new FileProcessor($site, $base);
@@ -126,7 +126,7 @@ it('detects language from top-level directory path and sets correct slug/kind', 
         $fileProcessor,
         $contentProcessor,
         $languageProcessor,
-        $site
+        $site,
     );
 
     $filePath = 'vfs://root/content/pt/articles/my-post.md';
@@ -148,42 +148,44 @@ it('virtualizes missing language translations and updates flags links correctly'
             'content_dir' => [
                 'en' => 'articles',
                 'pt' => 'artigos',
-                'es' => 'articulos'
+                'es' => 'articulos',
             ],
             'title' => [
                 'en' => 'Articles',
                 'pt' => 'Artigos',
-                'es' => 'Articulos'
-            ]
-        ]
+                'es' => 'Articulos',
+            ],
+        ],
     ];
 
     vfsStream::setup('root', null, [
         'content' => [
             'articles' => [
-                'my-post.md' => "---\ntitle: English Post\n---\nHello World."
-            ]
-        ]
+                'my-post.md' => "---\ntitle: English Post\n---\nHello World.",
+            ],
+        ],
     ]);
 
     $builder = new \Indieinabox\SiteBuilder\SiteBuilder($site);
     $builder->scan('vfs://root/content');
-    
+
     expect($builder->getPages()->count())->toBe(1);
-    
+
     // Create a new builder to avoid duplicate scanning during build()
     $builder = new \Indieinabox\SiteBuilder\SiteBuilder($site);
     $builder->build();
-    
+
     $pages = $builder->getPages()->all();
-    
+
     expect(count($pages))->toBe(6);
-    
+
     $ptPage = null;
     $esPage = null;
     $enPage = null;
     foreach ($pages as $p) {
-        if ($p->kind !== 'article') continue;
+        if ($p->kind !== 'article') {
+            continue;
+        }
         if ($p->lang === 'pt') {
             $ptPage = $p;
         } elseif ($p->lang === 'es') {
@@ -192,14 +194,14 @@ it('virtualizes missing language translations and updates flags links correctly'
             $enPage = $p;
         }
     }
-    
+
     expect($enPage)->not->toBeNull();
     expect($ptPage)->not->toBeNull();
     expect($esPage)->not->toBeNull();
-    
+
     expect($ptPage->title)->toBe('[PT] English Post');
     expect($esPage->title)->toBe('[ES] English Post');
-    
+
     expect($ptPage->slug)->toBe('pt/artigos/my-post/');
     expect($esPage->slug)->toBe('es/articulos/my-post/');
 
@@ -207,7 +209,7 @@ it('virtualizes missing language translations and updates flags links correctly'
     expect($links)->toBe([
         'en' => '/articles/my-post/',
         'pt' => '/pt/artigos/my-post/',
-        'es' => '/es/articulos/my-post/'
+        'es' => '/es/articulos/my-post/',
     ]);
 });
 
@@ -222,33 +224,35 @@ it('virtualizes page translations without titles by prefixing text content', fun
             'has_title' => false,
             'title' => [
                 'en' => 'Notes',
-                'pt' => 'Notas'
-            ]
-        ]
+                'pt' => 'Notas',
+            ],
+        ],
     ];
 
     vfsStream::setup('root', null, [
         'content' => [
             'notes' => [
-                'my-note.md' => "---\ntags: [tag1]\n---\nHello this is a note."
-            ]
-        ]
+                'my-note.md' => "---\ntags: [tag1]\n---\nHello this is a note.",
+            ],
+        ],
     ]);
 
     $builder = new \Indieinabox\SiteBuilder\SiteBuilder($site);
     $builder->build();
-    
+
     $pages = $builder->getPages()->all();
     expect(count($pages))->toBe(4);
-    
+
     $ptNote = null;
     foreach ($pages as $p) {
-        if ($p->kind !== 'note') continue;
+        if ($p->kind !== 'note') {
+            continue;
+        }
         if ($p->lang === 'pt') {
             $ptNote = $p;
         }
     }
-    
+
     expect($ptNote)->not->toBeNull();
     expect(str_contains($ptNote->content->content, '[PT] '))->toBeTrue();
     expect(str_contains($ptNote->content->rawBody, '[PT] Hello this is a note.'))->toBeTrue();

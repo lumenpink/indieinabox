@@ -44,7 +44,7 @@ class FetchFeedsService
         ?PDO $db = null,
         ?array $parsers = null,
         ?SettingsRepositoryInterface $settings = null,
-        ?MicrosubFilterServiceInterface $filterService = null
+        ?MicrosubFilterServiceInterface $filterService = null,
     ) {
         $this->db = $db ?? (Container::getInstance()->has(PDO::class) ? Container::getInstance()->get(PDO::class) : Database::getDb());
         if ($settings !== null) {
@@ -153,7 +153,7 @@ class FetchFeedsService
         // Check if ActivityPub Actor
         if (str_starts_with($content, '{')) {
             $json = json_decode($content, true);
-            if (is_array($json) && isset($json['@context']) && in_array('https://www.w3.org/ns/activitystreams', (array)$json['@context'])) {
+            if (is_array($json) && isset($json['@context']) && in_array('https://www.w3.org/ns/activitystreams', (array) $json['@context'])) {
                 return $this->parseActivityPub($channel, $url, $json);
             }
         }
@@ -178,7 +178,7 @@ class FetchFeedsService
                         $item['url'],
                         $item['content'],
                         $item['published_at'],
-                        $authorName
+                        $authorName,
                     );
                 } else {
                     $entry = NormalizationAdapter::fromFeed(
@@ -187,7 +187,7 @@ class FetchFeedsService
                         $processedContent,
                         $item['published_at'],
                         $authorName,
-                        $url
+                        $url,
                     );
                 }
 
@@ -256,7 +256,7 @@ class FetchFeedsService
                         }
 
                         $id = $obj['id'] ?? md5(json_encode($obj));
-                        if ($this->itemExists((string)$id, $channel)) {
+                        if ($this->itemExists((string) $id, $channel)) {
                             continue;
                         }
 
@@ -384,7 +384,7 @@ class FetchFeedsService
         $this->filterService = $filterService;
     }
 
-    public function processHtmlMedia(string $html): string|null
+    public function processHtmlMedia(string $html): ?string
     {
         return preg_replace_callback('/<(img|video|audio|source)[^>]+src=[\'"]([^\'"]+)[\'"][^>]*>/i', function ($matches) {
             $fullTag = $matches[0];
@@ -422,7 +422,7 @@ class FetchFeedsService
         }
 
         $maxSizeStr = $this->settings->get("download_media_max_size_mb");
-        $maxSizeMB = $maxSizeStr !== null && $maxSizeStr !== '' ? (float)$maxSizeStr : 10.0;
+        $maxSizeMB = $maxSizeStr !== null && $maxSizeStr !== '' ? (float) $maxSizeStr : 10.0;
         $maxSizeBytes = $maxSizeMB * 1024.0 * 1024.0;
 
         $baseDir = dirname(__DIR__, 2) . '/data/microsub/media';
@@ -514,7 +514,7 @@ class FetchFeedsService
                     'GET',
                     $url,
                     '',
-                    ['Accept' => 'application/activity+json']
+                    ['Accept' => 'application/activity+json'],
                 );
 
                 $headersList = [

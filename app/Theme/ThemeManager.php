@@ -11,7 +11,7 @@ use Indieinabox\Theme\Contracts\ThemeEcosystemInterface;
 
 /**
  * Class ThemeManager
- * 
+ *
  * Manages the resolution, inclusion, and rendering of theme view templates,
  * as well as the Theme Ecosystem (discovery, manifest validation, ZIP/Git installation, and switching).
  */
@@ -198,7 +198,7 @@ class ThemeManager implements ThemeEcosystemInterface
                 'license' => 'MIT',
                 'path' => 'resources',
                 'is_active' => $activeSlug === 'default',
-            ]
+            ],
         ];
 
         $themesDir = $baseThemesDir ?? 'themes';

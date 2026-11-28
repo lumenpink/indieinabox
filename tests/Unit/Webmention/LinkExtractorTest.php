@@ -10,7 +10,7 @@ it('extracts links from frontmatter interaction properties', function () {
         'like-of' => 'https://external.com/post/2',
         'repost-of' => ['https://external.com/post/3', 'invalid-url'],
         'bookmark-of' => 'https://external.com/post/4',
-        'other' => 'https://external.com/should-not-extract'
+        'other' => 'https://external.com/should-not-extract',
     ];
 
     $links = LinkExtractor::extractFromFrontmatter($frontmatter);
@@ -43,7 +43,7 @@ it('filters out self-pings matching the source host', function () {
         'https://myblog.com/posts/previous',
         'https://myblog.com/about',
         'https://otherblog.org/commentary',
-        'https://another.net/post'
+        'https://another.net/post',
     ];
 
     $filtered = LinkExtractor::filterSelfPings($sourceUrl, $links);
@@ -58,7 +58,7 @@ it('extracts and deduplicates all links combined with filterSelfPings', function
     $sourceUrl = 'https://myblog.com/posts/new';
     $frontmatter = [
         'in-reply-to' => 'https://friend.com/post',
-        'like-of' => 'https://myblog.com/own-post' // self-ping
+        'like-of' => 'https://myblog.com/own-post', // self-ping
     ];
     $content = 'Also linking to [friend](https://friend.com/post) and [wiki](https://en.wikipedia.org/wiki/IndieWeb).';
 

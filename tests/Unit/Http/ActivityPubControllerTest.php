@@ -153,7 +153,7 @@ it('accepts Outbox POST with valid Bearer token and wraps Note in Create activit
     $token = 'test_token_c2s_123';
     $tokenHash = hash('sha256', $token);
     $stmt = $this->db->prepare(
-        "INSERT INTO indieauth_tokens (token_hash, client_id, scope, me, created_at) VALUES (?, ?, ?, ?, ?)"
+        "INSERT INTO indieauth_tokens (token_hash, client_id, scope, me, created_at) VALUES (?, ?, ?, ?, ?)",
     );
     $stmt->execute([$tokenHash, 'https://client.example.com', 'create', 'https://example.com/actor', time()]);
 
@@ -162,7 +162,7 @@ it('accepts Outbox POST with valid Bearer token and wraps Note in Create activit
 
     // Simulate followers
     $stmtFollow = $this->db->prepare(
-        "INSERT INTO activitypub_followers (actor_url, inbox_url) VALUES (?, ?)"
+        "INSERT INTO activitypub_followers (actor_url, inbox_url) VALUES (?, ?)",
     );
     $stmtFollow->execute(['https://remote.social/users/bob', 'https://remote.social/users/bob/inbox']);
 
@@ -176,7 +176,7 @@ it('accepts Outbox POST with valid Bearer token and wraps Note in Create activit
     // We can invoke the service directly or test through controller
     $service = new \Indieinabox\Federation\ActivityPubC2SService(
         $this->site,
-        new \Indieinabox\Repositories\SqliteActivityPubRepository($this->db)
+        new \Indieinabox\Repositories\SqliteActivityPubRepository($this->db),
     );
 
     $auth = ['me' => 'https://example.com/actor', 'client_id' => 'https://client.example.com', 'scope' => 'create'];

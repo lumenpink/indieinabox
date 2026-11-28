@@ -13,8 +13,8 @@ it('translates title and body text using DictionaryTranslationEngine', function 
         'pt' => [
             'Hello World' => 'Olá Mundo',
             'Welcome to indieinabox' => 'Bem-vindo ao indieinabox',
-            'Read more' => 'Leia mais'
-        ]
+            'Read more' => 'Leia mais',
+        ],
     ]);
 
     expect($engine->getName())->toBe('dictionary');
@@ -29,8 +29,8 @@ it('preserves code blocks, inline code, and HTML tags during dictionary translat
         'pt' => [
             'Hello' => 'Olá',
             'world' => 'mundo',
-            'code' => 'código'
-        ]
+            'code' => 'código',
+        ],
     ]);
 
     $content = <<<MD
@@ -62,11 +62,16 @@ it('integrates TranslationEngine with TranslationVirtualizer seamlessly', functi
     $site->localization->lang = ['en', 'pt'];
 
     $customEngine = new class implements TranslationEngineInterface {
-        public function getName(): string { return 'mock'; }
-        public function translateText(string $text, string $targetLang, string $sourceLang = 'en'): string {
+        public function getName(): string
+        {
+            return 'mock';
+        }
+        public function translateText(string $text, string $targetLang, string $sourceLang = 'en'): string
+        {
             return 'Translated: ' . $text;
         }
-        public function translateContent(string $content, string $targetLang, string $sourceLang = 'en'): string {
+        public function translateContent(string $content, string $targetLang, string $sourceLang = 'en'): string
+        {
             return 'Translated Content: ' . $content;
         }
     };
@@ -92,18 +97,18 @@ it('loads dictionary with translations and kinds without type errors during tran
         'name' => 'Português',
         'translations' => [
             'Hello' => 'Olá',
-            'Read more' => 'Leia mais'
+            'Read more' => 'Leia mais',
         ],
         'kinds' => [
             'article' => [
                 'title' => 'Artigos',
-                'content_dir' => 'artigos'
+                'content_dir' => 'artigos',
             ],
             'note' => [
                 'title' => 'Notas',
-                'content_dir' => 'notas'
-            ]
-        ]
+                'content_dir' => 'notas',
+            ],
+        ],
     ]));
 
     $engine = new DictionaryTranslationEngine();

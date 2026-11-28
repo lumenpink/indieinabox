@@ -401,16 +401,16 @@ class DiscoveryView
             All Networks <span class="filter-count">(<?= $total ?>)</span>
         </a>
         <a href="<?= $buildUrl(['network' => 'activitypub', 'offset' => null]) ?>" class="filter-btn <?= ($currentNetwork === 'activitypub' || $currentNetwork === 'ap') ? 'active' : '' ?>">
-            ActivityPub <span class="filter-count">(<?= (int)($networks['activitypub'] ?? ($networks['ap'] ?? 0)) ?>)</span>
+            ActivityPub <span class="filter-count">(<?= (int) ($networks['activitypub'] ?? ($networks['ap'] ?? 0)) ?>)</span>
         </a>
         <a href="<?= $buildUrl(['network' => 'twtxt', 'offset' => null]) ?>" class="filter-btn <?= $currentNetwork === 'twtxt' ? 'active' : '' ?>">
-            Twtxt <span class="filter-count">(<?= (int)($networks['twtxt'] ?? 0) ?>)</span>
+            Twtxt <span class="filter-count">(<?= (int) ($networks['twtxt'] ?? 0) ?>)</span>
         </a>
         <a href="<?= $buildUrl(['network' => 'rss', 'offset' => null]) ?>" class="filter-btn <?= $currentNetwork === 'rss' ? 'active' : '' ?>">
-            RSS/Atom <span class="filter-count">(<?= (int)($networks['rss'] ?? 0) ?>)</span>
+            RSS/Atom <span class="filter-count">(<?= (int) ($networks['rss'] ?? 0) ?>)</span>
         </a>
         <a href="<?= $buildUrl(['network' => 'local', 'offset' => null]) ?>" class="filter-btn <?= $currentNetwork === 'local' ? 'active' : '' ?>">
-            Local Posts <span class="filter-count">(<?= (int)($networks['local'] ?? 0) ?>)</span>
+            Local Posts <span class="filter-count">(<?= (int) ($networks['local'] ?? 0) ?>)</span>
         </a>
     </div>
 
@@ -430,15 +430,15 @@ class DiscoveryView
         <div class="timeline">
             <?php foreach ($items as $item): ?>
                 <?php
-                $net = strtolower((string)($item['network'] ?? 'local'));
+                $net = strtolower((string) ($item['network'] ?? 'local'));
                 $badgeInfo = $networkLabels[$net] ?? ['name' => ucfirst($net), 'class' => 'badge-local'];
                 $author = $item['author'] ?? [];
-                $authorName = htmlspecialchars((string)($author['name'] ?? 'Anonymous'));
-                $authorUrl = htmlspecialchars((string)($author['url'] ?? '#'));
-                $authorPhoto = htmlspecialchars((string)($author['photo'] ?? ''));
+                $authorName = htmlspecialchars((string) ($author['name'] ?? 'Anonymous'));
+                $authorUrl = htmlspecialchars((string) ($author['url'] ?? '#'));
+                $authorPhoto = htmlspecialchars((string) ($author['photo'] ?? ''));
                 $initial = mb_substr($authorName, 0, 1, 'UTF-8');
-                $pubTs = (int)($item['published_ts'] ?? 0);
-                $pubFormatted = $pubTs > 0 ? date('M j, Y H:i', $pubTs) : (string)($item['published'] ?? '');
+                $pubTs = (int) ($item['published_ts'] ?? 0);
+                $pubFormatted = $pubTs > 0 ? date('M j, Y H:i', $pubTs) : (string) ($item['published'] ?? '');
                 $cw = $item['content_warning'] ?? null;
                 ?>
                 <article class="entry-card">
@@ -462,7 +462,7 @@ class DiscoveryView
                     </div>
 
                     <?php if (!empty($item['title'])): ?>
-                        <h2 class="entry-title"><?= htmlspecialchars((string)$item['title']) ?></h2>
+                        <h2 class="entry-title"><?= htmlspecialchars((string) $item['title']) ?></h2>
                     <?php endif; ?>
 
                     <?php if ($cw !== null && $cw !== ''): ?>
@@ -481,7 +481,7 @@ class DiscoveryView
                     <?php if (!empty($item['photos']) && is_array($item['photos'])): ?>
                         <div class="gallery">
                             <?php foreach ($item['photos'] as $photo): ?>
-                                <img src="<?= htmlspecialchars((string)$photo) ?>" alt="Attachment" loading="lazy">
+                                <img src="<?= htmlspecialchars((string) $photo) ?>" alt="Attachment" loading="lazy">
                             <?php endforeach; ?>
                         </div>
                     <?php endif; ?>
@@ -489,16 +489,16 @@ class DiscoveryView
                     <?php if (!empty($item['tags']) && is_array($item['tags'])): ?>
                         <div class="tags-list">
                             <?php foreach ($item['tags'] as $t): ?>
-                                <?php $cleanTag = ltrim((string)$t, '#'); ?>
+                                <?php $cleanTag = ltrim((string) $t, '#'); ?>
                                 <a href="<?= $buildUrl(['tag' => $cleanTag, 'offset' => null]) ?>" class="tag-pill">#<?= htmlspecialchars($cleanTag) ?></a>
                             <?php endforeach; ?>
                         </div>
                     <?php endif; ?>
 
                     <div class="entry-footer">
-                        <span><?= htmlspecialchars((string)($item['origin_server'] ?? 'Federated')) ?></span>
+                        <span><?= htmlspecialchars((string) ($item['origin_server'] ?? 'Federated')) ?></span>
                         <?php if (!empty($item['url'])): ?>
-                            <a href="<?= htmlspecialchars((string)$item['url']) ?>" target="_blank" rel="noopener">View Original ↗</a>
+                            <a href="<?= htmlspecialchars((string) $item['url']) ?>" target="_blank" rel="noopener">View Original ↗</a>
                         <?php endif; ?>
                     </div>
                 </article>

@@ -34,7 +34,7 @@ class SqliteActivityPubRepository implements ActivityPubRepositoryInterface
     public function addFollower(string $actorUrl, string $inboxUrl, ?string $sharedInboxUrl = null): bool
     {
         $stmt = $this->getDb()->prepare(
-            'INSERT OR REPLACE INTO activitypub_followers (actor_url, inbox_url, shared_inbox_url) VALUES (?, ?, ?)'
+            'INSERT OR REPLACE INTO activitypub_followers (actor_url, inbox_url, shared_inbox_url) VALUES (?, ?, ?)',
         );
         return $stmt->execute([$actorUrl, $inboxUrl, $sharedInboxUrl]);
     }
@@ -65,7 +65,7 @@ class SqliteActivityPubRepository implements ActivityPubRepositoryInterface
     public function getDistinctInboxes(): array
     {
         $stmt = $this->getDb()->query(
-            'SELECT DISTINCT COALESCE(NULLIF(shared_inbox_url, ""), inbox_url) as inbox FROM activitypub_followers WHERE inbox_url != ""'
+            'SELECT DISTINCT COALESCE(NULLIF(shared_inbox_url, ""), inbox_url) as inbox FROM activitypub_followers WHERE inbox_url != ""',
         );
         if (!$stmt) {
             return [];
@@ -84,7 +84,7 @@ class SqliteActivityPubRepository implements ActivityPubRepositoryInterface
     public function enqueueOutbox(string $payloadJson, string $targetInbox, ?int $createdAt = null): int
     {
         $stmt = $this->getDb()->prepare(
-            "INSERT INTO activitypub_outbox (payload_json, target_inbox, status, created_at) VALUES (?, ?, 'pending', ?)"
+            "INSERT INTO activitypub_outbox (payload_json, target_inbox, status, created_at) VALUES (?, ?, 'pending', ?)",
         );
         $stmt->execute([$payloadJson, $targetInbox, $createdAt ?? time()]);
         return (int) $this->getDb()->lastInsertId();
@@ -94,7 +94,7 @@ class SqliteActivityPubRepository implements ActivityPubRepositoryInterface
     public function getPendingOutbox(int $limit = 50): array
     {
         $stmt = $this->getDb()->prepare(
-            "SELECT id, payload_json, target_inbox FROM activitypub_outbox WHERE status = 'pending' LIMIT ?"
+            "SELECT id, payload_json, target_inbox FROM activitypub_outbox WHERE status = 'pending' LIMIT ?",
         );
         $stmt->bindValue(1, $limit, PDO::PARAM_INT);
         $stmt->execute();
@@ -120,8 +120,8 @@ class SqliteActivityPubRepository implements ActivityPubRepositoryInterface
     public function recordActivity(string $activityId, string $type, string $actor, string $payloadJson, ?int $createdAt = null): bool
     {
         $stmt = $this->getDb()->prepare(
-            'INSERT OR REPLACE INTO activitypub_activities (activity_id, type, actor, payload_json, created_at) ' .
-            'VALUES (?, ?, ?, ?, ?)'
+            'INSERT OR REPLACE INTO activitypub_activities (activity_id, type, actor, payload_json, created_at) '
+            . 'VALUES (?, ?, ?, ?, ?)',
         );
         return $stmt->execute([$activityId, $type, $actor, $payloadJson, $createdAt ?? time()]);
     }
@@ -131,8 +131,8 @@ class SqliteActivityPubRepository implements ActivityPubRepositoryInterface
     {
         try {
             $stmt = $this->getDb()->prepare(
-                'SELECT id, activity_id, type, actor, payload_json, created_at FROM activitypub_activities ' .
-                'ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?'
+                'SELECT id, activity_id, type, actor, payload_json, created_at FROM activitypub_activities '
+                . 'ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?',
             );
             $stmt->bindValue(1, $limit, PDO::PARAM_INT);
             $stmt->bindValue(2, $offset, PDO::PARAM_INT);
@@ -158,8 +158,8 @@ class SqliteActivityPubRepository implements ActivityPubRepositoryInterface
     public function addFlowerbedFollower(string $flowerbedSlug, string $actorUrl, string $inboxUrl, ?string $sharedInboxUrl = null): bool
     {
         $stmt = $this->getDb()->prepare(
-            'INSERT OR REPLACE INTO flowerbed_followers (flowerbed_slug, actor_url, inbox_url, shared_inbox_url, created_at) ' .
-            'VALUES (?, ?, ?, ?, ?)'
+            'INSERT OR REPLACE INTO flowerbed_followers (flowerbed_slug, actor_url, inbox_url, shared_inbox_url, created_at) '
+            . 'VALUES (?, ?, ?, ?, ?)',
         );
         return $stmt->execute([$flowerbedSlug, $actorUrl, $inboxUrl, $sharedInboxUrl, time()]);
     }
@@ -168,7 +168,7 @@ class SqliteActivityPubRepository implements ActivityPubRepositoryInterface
     public function removeFlowerbedFollower(string $flowerbedSlug, string $actorUrl): bool
     {
         $stmt = $this->getDb()->prepare(
-            'DELETE FROM flowerbed_followers WHERE flowerbed_slug = ? AND actor_url = ?'
+            'DELETE FROM flowerbed_followers WHERE flowerbed_slug = ? AND actor_url = ?',
         );
         return $stmt->execute([$flowerbedSlug, $actorUrl]);
     }
@@ -177,8 +177,8 @@ class SqliteActivityPubRepository implements ActivityPubRepositoryInterface
     public function getFlowerbedFollowerInboxes(string $flowerbedSlug): array
     {
         $stmt = $this->getDb()->prepare(
-            'SELECT DISTINCT COALESCE(NULLIF(shared_inbox_url, ""), inbox_url) as inbox ' .
-            'FROM flowerbed_followers WHERE flowerbed_slug = ? AND inbox_url != ""'
+            'SELECT DISTINCT COALESCE(NULLIF(shared_inbox_url, ""), inbox_url) as inbox '
+            . 'FROM flowerbed_followers WHERE flowerbed_slug = ? AND inbox_url != ""',
         );
         $stmt->execute([$flowerbedSlug]);
         $inboxes = [];

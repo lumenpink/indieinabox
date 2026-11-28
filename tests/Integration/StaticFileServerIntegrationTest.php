@@ -23,7 +23,7 @@ describe('StaticFileServer Integration', function () {
 
         $this->container = new Container();
         $this->container->instance(Site::class, $this->site);
-        $this->container->singleton(StaticFileServer::class, fn () => new StaticFileServer($this->site));
+        $this->container->singleton(StaticFileServer::class, fn() => new StaticFileServer($this->site));
     });
 
     afterEach(function () {

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Indieinabox\Localization\Engines\AiTranslationEngine;
-use Indieinabox\Localization\Engines\DictionaryTranslationEngine;
 use Indieinabox\Localization\Providers\ClaudeProvider;
 use Indieinabox\Localization\Providers\GeminiProvider;
 use Indieinabox\Localization\Providers\OpenAiCompatibleProvider;
@@ -37,12 +36,12 @@ it('translates text using GeminiProvider with mock transport', function () {
                     [
                         'content' => [
                             'parts' => [
-                                ['text' => 'Olá mundo']
-                            ]
-                        ]
-                    ]
-                ]
-            ])
+                                ['text' => 'Olá mundo'],
+                            ],
+                        ],
+                    ],
+                ],
+            ]),
         ];
     };
 
@@ -66,11 +65,11 @@ it('translates text using OpenAiCompatibleProvider for OpenAI, Grok, and Ollama'
                 'choices' => [
                     [
                         'message' => [
-                            'content' => 'Bonjour le monde'
-                        ]
-                    ]
-                ]
-            ])
+                            'content' => 'Bonjour le monde',
+                        ],
+                    ],
+                ],
+            ]),
         ];
     };
 
@@ -80,7 +79,7 @@ it('translates text using OpenAiCompatibleProvider for OpenAI, Grok, and Ollama'
         'https://api.openai.com/v1/chat/completions',
         'fake-openai-key',
         'gpt-4o-mini',
-        $transport
+        $transport,
     );
 
     expect($provider->getName())->toBe('openai');
@@ -103,10 +102,10 @@ it('translates text using ClaudeProvider with mock transport', function () {
             'body' => json_encode([
                 'content' => [
                     [
-                        'text' => 'Hallo Welt'
-                    ]
-                ]
-            ])
+                        'text' => 'Hallo Welt',
+                    ],
+                ],
+            ]),
         ];
     };
 
@@ -125,10 +124,10 @@ it('caches translations via TranslationCacheService to prevent redundant API req
             'body' => json_encode([
                 'choices' => [
                     [
-                        'message' => ['content' => 'Traduzido']
-                    ]
-                ]
-            ])
+                        'message' => ['content' => 'Traduzido'],
+                    ],
+                ],
+            ]),
         ];
     };
 
@@ -155,7 +154,7 @@ it('virtualizes pages with translated_by: ai metadata flag when AI engine is act
     $provider = new OpenAiCompatibleProvider('openai', 'OpenAI', 'https://api.openai.com', 'key', 'gpt', function () {
         return [
             'code' => 200,
-            'body' => json_encode(['choices' => [['message' => ['content' => 'Conteúdo em Português']]]])
+            'body' => json_encode(['choices' => [['message' => ['content' => 'Conteúdo em Português']]]]),
         ];
     });
 
@@ -201,12 +200,12 @@ it('GeminiProvider configures permissive safetySettings and payload for academic
                     [
                         'content' => [
                             'parts' => [
-                                ['text' => 'Translated long text']
-                            ]
-                        ]
-                    ]
-                ]
-            ])
+                                ['text' => 'Translated long text'],
+                            ],
+                        ],
+                    ],
+                ],
+            ]),
         ];
     };
 
@@ -232,4 +231,3 @@ it('GeminiProvider has a default timeout of at least 180s for long article trans
     $provider = new GeminiProvider('fake-key', 'gemini-3.5-flash');
     expect($provider->getTimeout())->toBeGreaterThanOrEqual(180);
 });
-

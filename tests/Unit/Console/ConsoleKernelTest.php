@@ -59,7 +59,7 @@ test('it returns error on unknown command', function () {
 
 test('it allows registering custom commands', function () {
     /** @var \Tests\TestCase $this */
-    $mockCommand = new class($this->site) extends AbstractCommand {
+    $mockCommand = new class ($this->site) extends AbstractCommand {
         public function getName(): string
         {
             return 'custom:test';

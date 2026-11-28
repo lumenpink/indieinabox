@@ -51,7 +51,7 @@ class FileProcessor
     {
         return [
             'ext' => pathinfo($file, PATHINFO_EXTENSION),
-            'filename' => pathinfo($file, PATHINFO_FILENAME)
+            'filename' => pathinfo($file, PATHINFO_FILENAME),
         ];
     }
 

@@ -8,18 +8,12 @@ use Indieinabox\Core\Container;
 use Indieinabox\Markdown\ParserInterface;
 use Indieinabox\Page\Pages;
 use Indieinabox\Site\Site;
-use Indieinabox\SiteBuilder\AssetPublisher;
-use Indieinabox\SiteBuilder\ContentScanner;
-use Indieinabox\SiteBuilder\FeedPublisher;
-use Indieinabox\SiteBuilder\IndexPublisher;
-use Indieinabox\SiteBuilder\PagePublisher;
-use Indieinabox\SiteBuilder\TranslationVirtualizer;
 use Indieinabox\Taxonomy\Contracts\TaxonomyServiceInterface;
 use Indieinabox\Taxonomy\TaxonomyService;
 
 /**
  * Class SiteBuilder
- * 
+ *
  * Orchestrates the static site generation process. It coordinates scanning,
  * translation virtualization, content rendering, feed generation, and asset publishing.
  */
@@ -87,7 +81,7 @@ class SiteBuilder
         ?TranslationVirtualizer $translationVirtualizer = null,
         ?IndexPublisher $indexPublisher = null,
         ?ContentScanner $contentScanner = null,
-        ?TaxonomyServiceInterface $taxonomyService = null
+        ?TaxonomyServiceInterface $taxonomyService = null,
     ) {
         $this->site = $site;
         $this->pages = $pages ?? new Pages();
@@ -209,7 +203,7 @@ class SiteBuilder
 
     /**
      * Adds a file path to the manifest array.
-     * 
+     *
      * @param string $path
      * @return void
      */
@@ -220,7 +214,7 @@ class SiteBuilder
 
     /**
      * Executes the main build pipeline.
-     * 
+     *
      * Cleans the output directory, scans content files, handles translation virtualization,
      * and triggers generation of HTML, feeds, and static assets.
      */
@@ -248,7 +242,7 @@ class SiteBuilder
         }
         $s3 = microtime(true);
         $timings['Generate HTML/GMI/Gopher'] = ($s3 - $s2) * 1000.0;
-        
+
         // Generate Feeds
         $this->feedPublisher->publishFeeds($this->pages);
         $this->indexPublisher->publishTimelineStaticPage();
@@ -311,7 +305,7 @@ class SiteBuilder
     }
 
     /**
-     * Iterates over all parsed pages and triggers the generation of HTML, 
+     * Iterates over all parsed pages and triggers the generation of HTML,
      * Gemini, and Gopher files for each. Also generates sitemaps and indexes.
      *
      * @return void
@@ -324,7 +318,7 @@ class SiteBuilder
 
         $this->indexPublisher->publishAll($this->pages);
     }
-    
+
     /**
      * Ensures a mandatory homepage (index.html) exists in the output.
      * Delegates to ContentScanner.
@@ -352,10 +346,10 @@ class SiteBuilder
                 @mkdir($wellKnownDir, 0755, true);
             }
             $nip05Name = (string) (
-                $this->site->config['nostr_nip05_name'] ??
-                (\Indieinabox\Core\Database::isConnected() ? \Indieinabox\Core\Database::getSetting('nostr_nip05_name') : null) ??
-                $this->site->metadata->author ??
-                'lumen'
+                $this->site->config['nostr_nip05_name']
+                ?? (\Indieinabox\Core\Database::isConnected() ? \Indieinabox\Core\Database::getSetting('nostr_nip05_name') : null)
+                ?? $this->site->metadata->author
+                ?? 'lumen'
             );
             $relays = \Indieinabox\Nostr\NostrService::getRelays($this->site);
             $payload = \Indieinabox\Nostr\NostrService::buildNip05Payload($pubKeyHex, $nip05Name, $relays);
@@ -366,8 +360,8 @@ class SiteBuilder
 
         // ATProto DID
         $did = (string) (
-            $this->site->config['atproto_did'] ??
-            (\Indieinabox\Core\Database::isConnected() ? \Indieinabox\Core\Database::getSetting('atproto_did') : '')
+            $this->site->config['atproto_did']
+            ?? (\Indieinabox\Core\Database::isConnected() ? \Indieinabox\Core\Database::getSetting('atproto_did') : '')
         );
         if (!empty($did)) {
             if (!is_dir($wellKnownDir)) {
@@ -379,4 +373,3 @@ class SiteBuilder
         }
     }
 }
-

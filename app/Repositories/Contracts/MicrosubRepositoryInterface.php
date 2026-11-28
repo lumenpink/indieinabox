@@ -43,7 +43,7 @@ interface MicrosubRepositoryInterface
         string $url,
         string $type = 'feed',
         string $name = '',
-        string $photo = ''
+        string $photo = '',
     ): bool;
 
     /**

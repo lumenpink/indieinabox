@@ -62,16 +62,16 @@ class GeminiProvider implements AiTranslationProviderInterface
         $payload = [
             'system_instruction' => [
                 'parts' => [
-                    ['text' => $systemInstruction]
-                ]
+                    ['text' => $systemInstruction],
+                ],
             ],
             'contents' => [
                 [
                     'role' => 'user',
                     'parts' => [
-                        ['text' => $text]
-                    ]
-                ]
+                        ['text' => $text],
+                    ],
+                ],
             ],
             'generationConfig' => [
                 'temperature' => 0.2,
@@ -84,7 +84,7 @@ class GeminiProvider implements AiTranslationProviderInterface
             ],
         ];
 
-        $jsonPayload = (string)json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $jsonPayload = (string) json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         $headers = ['Content-Type: application/json'];
 
         try {

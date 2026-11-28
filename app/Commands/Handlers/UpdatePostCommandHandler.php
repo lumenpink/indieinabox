@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Indieinabox\Commands\Handlers;
 
 use Indieinabox\Commands\UpdatePostCommand;
-use Indieinabox\Core\Container;
 use Indieinabox\Core\Database;
 use Indieinabox\Repositories\Contracts\ContentRepositoryInterface;
 use Indieinabox\Repositories\FileSystemContentRepository;

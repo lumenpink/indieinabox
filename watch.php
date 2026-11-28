@@ -17,8 +17,8 @@ if (file_exists($dbPath)) {
         // Ignore and fallback to 'content'
     }
 }
-$content_path = (str_starts_with($contentDir, DIRECTORY_SEPARATOR) || preg_match('#^[a-zA-Z]:\\\\#', $contentDir)) 
-    ? rtrim($contentDir, DIRECTORY_SEPARATOR) 
+$content_path = (str_starts_with($contentDir, DIRECTORY_SEPARATOR) || preg_match('#^[a-zA-Z]:\\\\#', $contentDir))
+    ? rtrim($contentDir, DIRECTORY_SEPARATOR)
     : __DIR__ . DIRECTORY_SEPARATOR . $contentDir;
 
 echo "Starting PHP development server on localhost:8081...\n";
@@ -26,7 +26,7 @@ $server = proc_open('php -S localhost:8081 build.php', [STDIN, STDOUT, STDERR], 
 if (!is_resource($server)) {
     die("Failed to start development server.\n");
 }
-register_shutdown_function(function() use ($server) {
+register_shutdown_function(function () use ($server) {
     echo "Stopping development server...\n";
     proc_terminate($server);
 });
@@ -38,7 +38,9 @@ $lastHash = '';
 while (true) {
     $currentHash = '';
     foreach ($directories as $dir) {
-        if (!is_dir($dir)) continue;
+        if (!is_dir($dir)) {
+            continue;
+        }
         $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir));
         foreach ($files as $file) {
             if ($file->isFile()) {
@@ -46,15 +48,15 @@ while (true) {
             }
         }
     }
-    
+
     $currentHash = md5($currentHash);
-    
+
     if ($currentHash !== $lastHash) {
         echo "[" . date('H:i:s') . "] Changes detected! Rebuilding...\n";
         passthru('php compile.php');
         passthru('php build.php -d');
     }
-    
+
     $lastHash = $currentHash;
     sleep(1);
 }

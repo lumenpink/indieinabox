@@ -42,7 +42,7 @@ class Twtxt
         string $description = '',
         string $avatar = '',
         array $following = [],
-        array $hubs = []
+        array $hubs = [],
     ) {
         $this->nick = $nick;
         $this->description = $description;

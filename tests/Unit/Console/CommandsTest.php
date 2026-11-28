@@ -2,12 +2,7 @@
 
 declare(strict_types=1);
 
-use Indieinabox\Console\Commands\BackupCommand;
-use Indieinabox\Console\Commands\BuildCommand;
 use Indieinabox\Console\Commands\ConfigCommand;
-use Indieinabox\Console\Commands\CronCommand;
-use Indieinabox\Console\Commands\FetchCommand;
-use Indieinabox\Console\Commands\LinkCheckCommand;
 use Indieinabox\Console\Commands\PostCommand;
 use Indieinabox\Console\Commands\ProfileCommand;
 use Indieinabox\Console\Commands\SetupCommand;
@@ -35,7 +30,7 @@ beforeEach(function () {
         $this->tempDir . '/public_gopher',
         $this->tempDir . '/public_media',
         $this->tempDir . '/content',
-        $this->tempDir . '/resources'
+        $this->tempDir . '/resources',
     );
     $this->site = new Site(null, $paths);
 

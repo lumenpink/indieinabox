@@ -112,9 +112,7 @@ test('MicrosubController delegates API and reader actions', function () {
 test('WebmentionController, IndieAuthController, and ConfigController handle actions cleanly', function () {
     $mockWmService = new class extends WebmentionService {
         public bool $queued = false;
-        public function __construct()
-        {
-        }
+        public function __construct() {}
         public function queue(string $source, string $target): bool
         {
             $this->queued = true;
@@ -147,9 +145,7 @@ test('WebmentionController, IndieAuthController, and ConfigController handle act
 test('ArchiveController handles snapshots and force updates', function () {
     $mockArchive = new class extends ArchiveService {
         public array $called = [];
-        public function __construct()
-        {
-        }
+        public function __construct() {}
         public function findSnapshot(string $url, ?int $timestamp = null): ?array
         {
             $this->called[] = 'find';

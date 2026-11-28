@@ -15,7 +15,6 @@ use Indieinabox\Repositories\Contracts\InteractionRepositoryInterface;
 use Indieinabox\Repositories\Contracts\SettingsRepositoryInterface;
 use Indieinabox\Repositories\FileInteractionRepository;
 use Indieinabox\Repositories\SqliteSettingsRepository;
-use Indieinabox\Site\Site;
 use PDO;
 use Psr\Container\ContainerInterface;
 use ReflectionClass;

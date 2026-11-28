@@ -30,7 +30,7 @@ interface ContentRepositoryInterface
         array $frontmatter = [],
         ?string $lang = null,
         ?string $year = null,
-        ?string $month = null
+        ?string $month = null,
     ): string;
 
     /**
@@ -56,7 +56,7 @@ interface ContentRepositoryInterface
         string $baseSlug,
         ?string $lang = null,
         ?string $year = null,
-        ?string $month = null
+        ?string $month = null,
     ): string;
 
     /**

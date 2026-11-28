@@ -137,19 +137,19 @@ test('ContentRepository queries files against specifications', function () {
         'article',
         'post-one',
         'Body of article one',
-        ['title' => 'Article One', 'date' => '2026-03-01 10:00:00', 'tags' => ['php', 'web']]
+        ['title' => 'Article One', 'date' => '2026-03-01 10:00:00', 'tags' => ['php', 'web']],
     );
     $this->contentRepo->save(
         'article',
         'post-two',
         'Body of article two',
-        ['title' => 'Article Two', 'date' => '2026-04-01 10:00:00', 'tags' => ['indieweb']]
+        ['title' => 'Article Two', 'date' => '2026-04-01 10:00:00', 'tags' => ['indieweb']],
     );
     $this->contentRepo->save(
         'note',
         'note-one',
         'Short quick note',
-        ['date' => '2026-04-15 12:00:00', 'tags' => ['php']]
+        ['date' => '2026-04-15 12:00:00', 'tags' => ['php']],
     );
 
     // Query articles only
@@ -158,20 +158,20 @@ test('ContentRepository queries files against specifications', function () {
 
     // Query PHP articles only (Article AND Php)
     $phpArticles = $this->contentRepo->query(
-        (new KindSpecification('article'))->and(new TagSpecification('php'))
+        (new KindSpecification('article'))->and(new TagSpecification('php')),
     );
     expect($phpArticles)->toHaveCount(1);
     expect($phpArticles[0]['slug'])->toBe('post-one');
 
     // Query notes OR indieweb tagged posts
     $notesOrIndieweb = $this->contentRepo->query(
-        (new KindSpecification('note'))->or(new TagSpecification('indieweb'))
+        (new KindSpecification('note'))->or(new TagSpecification('indieweb')),
     );
     expect($notesOrIndieweb)->toHaveCount(2);
 
     // Query NOT php
     $notPhp = $this->contentRepo->query(
-        (new TagSpecification('php'))->not()
+        (new TagSpecification('php'))->not(),
     );
     expect($notPhp)->toHaveCount(1);
     expect($notPhp[0]['slug'])->toBe('post-two');

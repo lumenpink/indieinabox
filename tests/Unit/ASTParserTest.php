@@ -23,7 +23,7 @@ it('parses headings correctly and extracts their levels', function () {
     $ast = $parser->parse($markdown);
 
     expect($ast->children)->toHaveCount(3);
-    
+
     $h1 = $ast->children[0];
     expect($h1)->toBeInstanceOf(HeadingNode::class)
         ->and($h1->level)->toBe(1)
@@ -45,10 +45,10 @@ it('renders headings to HTML correctly', function () {
     $markdown = "# Heading 1\n### Heading 3";
     $parser = new ASTParser();
     $ast = $parser->parse($markdown);
-    
+
     $renderer = new HtmlRenderer();
     $html = $renderer->render($ast);
-    
+
     expect($html)->toBe("<h1 class=\"p-name\">Heading 1</h1>\n<h3>Heading 3</h3>\n");
 });
 
@@ -58,7 +58,7 @@ it('parses standard paragraphs and handles multi-line paragraphs', function () {
     $ast = $parser->parse($markdown);
 
     expect($ast->children)->toHaveCount(2);
-    
+
     $p1 = $ast->children[0];
     expect($p1)->toBeInstanceOf(ParagraphNode::class)
         ->and($p1->children[0]->text)->toBe("This is a single paragraph line.\nAnd this is appended to the same paragraph.");
@@ -96,10 +96,10 @@ it('renders lists to HTML correctly', function () {
     $markdown = "- Item 1\n- Item 2";
     $parser = new ASTParser();
     $ast = $parser->parse($markdown);
-    
+
     $renderer = new HtmlRenderer();
     $html = $renderer->render($ast);
-    
+
     expect($html)->toBe("<ul>\n  <li>Item 1</li>\n  <li>Item 2</li>\n</ul>\n");
 });
 
@@ -107,7 +107,7 @@ it('parses inline elements including bold, italic, and inline code', function ()
     $markdown = "Demonstrating **bold**, *italic*, _emphasis_ and `code`.";
     $parser = new ASTParser();
     $ast = $parser->parse($markdown);
-    
+
     $p = $ast->children[0];
     expect($p->children)->toHaveCount(9);
 
@@ -131,10 +131,10 @@ it('renders inline HTML correctly', function () {
     $markdown = "This is **bold** and *italic* and `code`.";
     $parser = new ASTParser();
     $ast = $parser->parse($markdown);
-    
+
     $renderer = new HtmlRenderer();
     $html = $renderer->render($ast);
-    
+
     expect($html)->toBe("<p>This is <strong>bold</strong> and <em>italic</em> and <code>code</code>.</p>\n");
 });
 
@@ -142,7 +142,7 @@ it('parses Obsidian simple and aliased wikilinks', function () {
     $markdown = "Link to [[My Page]] and [[Another Page|Custom Label]].";
     $parser = new ASTParser();
     $ast = $parser->parse($markdown);
-    
+
     $p = $ast->children[0];
     expect($p->children)->toHaveCount(5);
 
@@ -161,10 +161,10 @@ it('renders Obsidian wikilinks to HTML correctly', function () {
     $markdown = "Check [[My Note]] and [[Target Note | Display Alias]].";
     $parser = new ASTParser();
     $ast = $parser->parse($markdown);
-    
+
     $renderer = new HtmlRenderer();
     $html = $renderer->render($ast);
-    
+
     expect($html)->toBe("<p>Check <a href=\"./my-note/\" class=\"wikilink missing\">My Note</a> and <a href=\"./target-note/\" class=\"wikilink missing\">Display Alias</a>.</p>\n");
 });
 
@@ -172,14 +172,14 @@ it('handles recursive nested inline nodes correctly', function () {
     $markdown = "This is **bold containing *italic* format**.";
     $parser = new ASTParser();
     $ast = $parser->parse($markdown);
-    
+
     $p = $ast->children[0];
     expect($p->children)->toHaveCount(3);
-    
+
     $strong = $p->children[1];
     expect($strong)->toBeInstanceOf(StrongNode::class)
         ->and($strong->children)->toHaveCount(3);
-        
+
     expect($strong->children[0]->text)->toBe('bold containing ');
     expect($strong->children[1])->toBeInstanceOf(EmphasisNode::class)
         ->and($strong->children[1]->children[0]->text)->toBe('italic');
@@ -209,10 +209,10 @@ it('renders standard Markdown links to HTML correctly', function () {
     $markdown = "This is [my link](/blog/other-post).";
     $parser = new ASTParser();
     $ast = $parser->parse($markdown);
-    
+
     $renderer = new HtmlRenderer();
     $html = $renderer->render($ast);
-    
+
     expect($html)->toBe("<p>This is <a href=\"/blog/other-post\">my link</a>.</p>\n");
 });
 
@@ -220,10 +220,10 @@ it('rewrites external Markdown links to use the archive route in HtmlRenderer', 
     $markdown = "Check [external](https://example.com/foo).";
     $parser = new ASTParser();
     $ast = $parser->parse($markdown);
-    
+
     $renderer = new HtmlRenderer();
     $html = $renderer->render($ast);
-    
+
     // We expect the URL to be rewritten. The ts will be the current time, so we just match the prefix
     expect($html)->toMatch('#<p>Check <a href="/archive\?url=https%3A%2F%2Fexample\.com%2Ffoo&amp;ts=\d+">external</a>.</p>#');
 });

@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Indieinabox\ActivityPub\ActivityBuilder;
 use Indieinabox\Core\Database;
 use Indieinabox\DTO\InteractionDto;
-use Indieinabox\Microsub\ExtendedEntry;
 use Indieinabox\Microsub\NormalizationAdapter;
 
 beforeEach(function () {
@@ -36,8 +35,8 @@ it('normalizes incoming Misskey quote post into ExtendedEntry with fallback rend
         '_misskey_quote' => 'https://remote.social/notes/111222',
         '_misskey_quote_object' => [
             'content' => '<p>The IndieWeb puts you in control of your digital identity.</p>',
-            'attributedTo' => 'https://remote.social/users/alice'
-        ]
+            'attributedTo' => 'https://remote.social/users/alice',
+        ],
     ];
 
     $entry = NormalizationAdapter::fromActivityPub($payload, $payload['content']);
@@ -63,7 +62,7 @@ it('normalizes incoming Misskey custom emoji reaction into ExtendedEntry and Int
         'id' => 'https://misskey.test/notes/333444',
         'type' => 'Note',
         'content' => '<p>Reacting post</p>',
-        '_misskey_reaction' => '🎉'
+        '_misskey_reaction' => '🎉',
     ];
     $entry = NormalizationAdapter::fromActivityPub($entryPayload, $entryPayload['content']);
     expect($entry->reaction)->toBe('🎉');
@@ -74,7 +73,7 @@ it('normalizes incoming Misskey custom emoji reaction into ExtendedEntry and Int
         'type' => 'Like',
         'actor' => 'https://misskey.test/users/bob',
         'object' => 'https://myindie.org/notes/my-post',
-        '_misskey_reaction' => ':blobcat_party:'
+        '_misskey_reaction' => ':blobcat_party:',
     ];
 
     $dto = InteractionDto::fromActivityPub($likeActivity, ['name' => 'Bob Misskey']);
@@ -86,7 +85,7 @@ it('normalizes incoming Misskey custom emoji reaction into ExtendedEntry and Int
 
 it('builds outgoing Misskey-compliant quote renote activity', function () {
     $metadata = [
-        'quote' => 'https://misskey.art/notes/abc888'
+        'quote' => 'https://misskey.art/notes/abc888',
     ];
 
     $object = ActivityBuilder::buildObjectForPageArray(
@@ -95,7 +94,7 @@ it('builds outgoing Misskey-compliant quote renote activity', function () {
         'https://myindie.org',
         '<p>Fascinating perspective!</p>',
         null,
-        $metadata
+        $metadata,
     );
 
     expect($object)->toHaveKey('_misskey_quote');

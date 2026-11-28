@@ -32,7 +32,7 @@ afterEach(function () use ($tempDir) {
     if (is_dir($tempDir)) {
         $files = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($tempDir, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($files as $fileinfo) {
             $todo = ($fileinfo->isDir() && !$fileinfo->isLink()) ? 'rmdir' : 'unlink';
@@ -62,7 +62,7 @@ describe('MicrosubService', function () {
         expect($deleted)->toBeTrue();
 
         // Cannot delete default channel
-        expect(fn () => $service->deleteChannel('inbox'))->toThrow(Exception::class);
+        expect(fn() => $service->deleteChannel('inbox'))->toThrow(Exception::class);
     });
 
     it('manages timeline entries and marks items as read', function () {

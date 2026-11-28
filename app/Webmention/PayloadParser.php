@@ -70,7 +70,7 @@ class PayloadParser
 
         $authorName = $author['name'];
         if ($authorName === '') {
-            $defaultHost = (string)parse_url($sourceUrl, PHP_URL_HOST);
+            $defaultHost = (string) parse_url($sourceUrl, PHP_URL_HOST);
             $authorName = $title !== '' ? $title : ('Webmention from ' . ($defaultHost !== '' ? $defaultHost : 'external link'));
         }
 
@@ -84,7 +84,7 @@ class PayloadParser
             'interaction_type' => $interaction['type'],
             'rsvp' => $interaction['rsvp'],
             'published' => is_string($published) ? $published : null,
-            'whostyle' => $whostyleData
+            'whostyle' => $whostyleData,
         ];
     }
 
@@ -126,7 +126,7 @@ class PayloadParser
                 return [
                     'name' => trim($rawAuthor),
                     'photo' => '',
-                    'url' => filter_var($rawAuthor, FILTER_VALIDATE_URL) ? $rawAuthor : ''
+                    'url' => filter_var($rawAuthor, FILTER_VALIDATE_URL) ? $rawAuthor : '',
                 ];
             }
         }
@@ -140,25 +140,25 @@ class PayloadParser
             $props = $authorCard['properties'];
 
             $rawName = $props['name'][0] ?? '';
-            $name = is_array($rawName) ? (string)($rawName['value'] ?? '') : (string)$rawName;
+            $name = is_array($rawName) ? (string) ($rawName['value'] ?? '') : (string) $rawName;
 
             $rawPhoto = $props['photo'][0] ?? '';
-            $photo = is_array($rawPhoto) ? (string)($rawPhoto['value'] ?? '') : (string)$rawPhoto;
+            $photo = is_array($rawPhoto) ? (string) ($rawPhoto['value'] ?? '') : (string) $rawPhoto;
 
             $rawUrl = $props['url'][0] ?? '';
-            $url = is_array($rawUrl) ? (string)($rawUrl['value'] ?? '') : (string)$rawUrl;
+            $url = is_array($rawUrl) ? (string) ($rawUrl['value'] ?? '') : (string) $rawUrl;
 
             return [
                 'name' => trim($name),
                 'photo' => trim($photo),
-                'url' => trim($url)
+                'url' => trim($url),
             ];
         }
 
         return [
             'name' => '',
             'photo' => '',
-            'url' => ''
+            'url' => '',
         ];
     }
 
@@ -199,17 +199,17 @@ class PayloadParser
         if ($entry && isset($entry['properties']['content'][0])) {
             $rawContent = $entry['properties']['content'][0];
             if (is_array($rawContent)) {
-                $text = (string)($rawContent['value'] ?? '');
-                $contentHtml = (string)($rawContent['html'] ?? '');
+                $text = (string) ($rawContent['value'] ?? '');
+                $contentHtml = (string) ($rawContent['html'] ?? '');
                 return [
                     'text' => trim($text),
-                    'html' => trim($contentHtml)
+                    'html' => trim($contentHtml),
                 ];
             }
             if (is_string($rawContent)) {
                 return [
                     'text' => trim($rawContent),
-                    'html' => nl2br(htmlspecialchars(trim($rawContent)))
+                    'html' => nl2br(htmlspecialchars(trim($rawContent))),
                 ];
             }
         }
@@ -219,7 +219,7 @@ class PayloadParser
             $summary = trim($entry['properties']['summary'][0]);
             return [
                 'text' => $summary,
-                'html' => htmlspecialchars($summary)
+                'html' => htmlspecialchars($summary),
             ];
         }
 
@@ -233,7 +233,7 @@ class PayloadParser
 
         return [
             'text' => $text,
-            'html' => htmlspecialchars($text)
+            'html' => htmlspecialchars($text),
         ];
     }
 
@@ -283,14 +283,14 @@ class PayloadParser
             $rsvp = $props['rsvp'][0] ?? null;
             return [
                 'type' => $rsvp ? 'rsvp' : 'reply',
-                'rsvp' => is_string($rsvp) ? strtolower($rsvp) : null
+                'rsvp' => is_string($rsvp) ? strtolower($rsvp) : null,
             ];
         }
 
         if (!empty($props['rsvp'][0])) {
             return [
                 'type' => 'rsvp',
-                'rsvp' => strtolower((string)$props['rsvp'][0])
+                'rsvp' => strtolower((string) $props['rsvp'][0]),
             ];
         }
 

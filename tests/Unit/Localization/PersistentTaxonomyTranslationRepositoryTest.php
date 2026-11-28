@@ -30,6 +30,6 @@ it('persists and retrieves taxonomy translations in SQLite', function () {
     $tags = $repo->getAllForType('en', 'pt', 'tag');
     expect($tags)->toBe([
         'indieweb' => 'indieweb-pt',
-        'php' => 'php-pt'
+        'php' => 'php-pt',
     ]);
 });

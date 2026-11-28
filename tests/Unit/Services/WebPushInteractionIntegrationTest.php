@@ -22,7 +22,7 @@ beforeEach(function () {
     $this->dispatcher = new EventDispatcher();
 
     $this->broadcastCalls = [];
-    $this->mockWebPush = new class($this->broadcastCalls) implements WebPushServiceInterface {
+    $this->mockWebPush = new class ($this->broadcastCalls) implements WebPushServiceInterface {
         /** @var array<int, array{title: string, body: string, url: ?string, tag: ?string}> */
         public array $broadcastCalls;
 
@@ -31,13 +31,34 @@ beforeEach(function () {
             $this->broadcastCalls = &$broadcastCalls;
         }
 
-        public function getVapidPublicKey(): string { return 'test-key'; }
-        public function getVapidKeys(): array { return ['publicKey' => 'test-pub', 'privateKey' => 'test-priv']; }
-        public function createVapidJwt(string $audience, ?int $expiresIn = null): string { return 'test-jwt'; }
-        public function subscribe(string $endpoint, string $p256dh, string $auth, ?string $userAgent = null): bool { return true; }
-        public function unsubscribe(string $endpoint): bool { return true; }
-        public function getSubscriptions(): array { return []; }
-        public function sendNotification(array $subscription, array $payload): bool { return true; }
+        public function getVapidPublicKey(): string
+        {
+            return 'test-key';
+        }
+        public function getVapidKeys(): array
+        {
+            return ['publicKey' => 'test-pub', 'privateKey' => 'test-priv'];
+        }
+        public function createVapidJwt(string $audience, ?int $expiresIn = null): string
+        {
+            return 'test-jwt';
+        }
+        public function subscribe(string $endpoint, string $p256dh, string $auth, ?string $userAgent = null): bool
+        {
+            return true;
+        }
+        public function unsubscribe(string $endpoint): bool
+        {
+            return true;
+        }
+        public function getSubscriptions(): array
+        {
+            return [];
+        }
+        public function sendNotification(array $subscription, array $payload): bool
+        {
+            return true;
+        }
         public function broadcast(string $title, string $body, ?string $url = null, ?string $tag = null): int
         {
             $this->broadcastCalls[] = [
@@ -69,7 +90,7 @@ test('IngestInteractionService broadcasts web push alert on notifications channe
         null,
         'Awesome update!',
         new \DateTimeImmutable(),
-        'pending'
+        'pending',
     );
 
     $saved = $service->ingest($dto, 'notifications');
@@ -95,7 +116,7 @@ test('IngestInteractionService does not broadcast web push for non-notification 
         null,
         'Buy crypto now',
         new \DateTimeImmutable(),
-        'spam'
+        'spam',
     );
 
     $saved = $service->ingest($dto, 'spam');

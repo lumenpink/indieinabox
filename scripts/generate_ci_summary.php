@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /**
@@ -22,8 +23,8 @@ if (file_exists($cloverFile)) {
     $xml = @simplexml_load_file($cloverFile);
     if ($xml && isset($xml->project->metrics)) {
         $metrics = $xml->project->metrics;
-        $totalLines = (int)($metrics['loc'] ?? $metrics['statements'] ?? 0);
-        $coveredLines = (int)($metrics['coveredstatements'] ?? 0);
+        $totalLines = (int) ($metrics['loc'] ?? $metrics['statements'] ?? 0);
+        $coveredLines = (int) ($metrics['coveredstatements'] ?? 0);
         if ($totalLines > 0) {
             $coveragePct = round(($coveredLines / $totalLines) * 100, 1);
         }
@@ -40,10 +41,10 @@ if (file_exists($junitFile) && filesize($junitFile) > 0) {
     $xml = @simplexml_load_file($junitFile);
     if ($xml) {
         foreach ($xml->testsuite as $suite) {
-            $testCount += (int)($suite['tests'] ?? 0);
-            $testFailures += (int)($suite['failures'] ?? 0);
-            $testErrors += (int)($suite['errors'] ?? 0);
-            $testTime += (float)($suite['time'] ?? 0);
+            $testCount += (int) ($suite['tests'] ?? 0);
+            $testFailures += (int) ($suite['failures'] ?? 0);
+            $testErrors += (int) ($suite['errors'] ?? 0);
+            $testTime += (float) ($suite['time'] ?? 0);
         }
     }
 }
@@ -53,7 +54,7 @@ $psalmFile = $coverageDir . '/psalm.json';
 $psalmIssues = 0;
 $psalmErrors = [];
 if (file_exists($psalmFile)) {
-    $data = json_decode((string)file_get_contents($psalmFile), true);
+    $data = json_decode((string) file_get_contents($psalmFile), true);
     if (is_array($data)) {
         $psalmIssues = count($data);
         $psalmErrors = array_slice($data, 0, 5);
@@ -65,12 +66,12 @@ $linkFile = $coverageDir . '/link-check-report.json';
 $linksSummary = ['total' => 0, 'internal' => 0, 'external' => 0, 'errors' => 0];
 $brokenLinks = [];
 if (file_exists($linkFile)) {
-    $data = json_decode((string)file_get_contents($linkFile), true);
+    $data = json_decode((string) file_get_contents($linkFile), true);
     if (isset($data['summary'])) {
-        $linksSummary['total'] = (int)($data['summary']['total_links'] ?? 0);
-        $linksSummary['internal'] = (int)($data['summary']['internal'] ?? 0);
-        $linksSummary['external'] = (int)($data['summary']['external'] ?? 0);
-        $linksSummary['errors'] = (int)($data['summary']['errors'] ?? 0);
+        $linksSummary['total'] = (int) ($data['summary']['total_links'] ?? 0);
+        $linksSummary['internal'] = (int) ($data['summary']['internal'] ?? 0);
+        $linksSummary['external'] = (int) ($data['summary']['external'] ?? 0);
+        $linksSummary['errors'] = (int) ($data['summary']['errors'] ?? 0);
     }
     $brokenLinks = $data['errors'] ?? [];
 }
@@ -266,12 +267,15 @@ HTML;
     echo "Dashboard para Pages gerado em {$outDir}/index.html\n";
 }
 
-function copyDir(string $src, string $dst): void {
+function copyDir(string $src, string $dst): void
+{
     if (!is_dir($dst)) {
         mkdir($dst, 0755, true);
     }
     $dir = opendir($src);
-    if (!$dir) return;
+    if (!$dir) {
+        return;
+    }
     while (false !== ($file = readdir($dir))) {
         if ($file !== '.' && $file !== '..') {
             if (is_dir($src . '/' . $file)) {

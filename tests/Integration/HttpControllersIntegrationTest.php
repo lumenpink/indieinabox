@@ -14,7 +14,6 @@ use Indieinabox\Http\Controllers\IndieAuthController;
 use Indieinabox\Http\Controllers\MicropubController;
 use Indieinabox\Http\Controllers\MicrosubController;
 use Indieinabox\Http\Controllers\WebmentionController;
-use Indieinabox\Http\WebRouter;
 use Indieinabox\Services\ModerationService;
 use Indieinabox\Services\WebmentionService;
 use Indieinabox\Site\Site;

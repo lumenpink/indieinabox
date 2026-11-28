@@ -124,7 +124,7 @@ class FileInteractionRepository implements InteractionRepositoryInterface
             }
 
             $id = substr($f, 0, -3);
-            $content = (string)file_get_contents($dir . DIRECTORY_SEPARATOR . $f);
+            $content = (string) file_get_contents($dir . DIRECTORY_SEPARATOR . $f);
 
             $meta = [];
             $body = '';
@@ -178,7 +178,7 @@ class FileInteractionRepository implements InteractionRepositoryInterface
             }
         }
 
-        $content = (string)file_get_contents($srcPath);
+        $content = (string) file_get_contents($srcPath);
         if ($content === '') {
             return false;
         }

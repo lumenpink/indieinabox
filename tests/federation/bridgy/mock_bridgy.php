@@ -25,7 +25,7 @@ if ($uri === '/publish/webmention' || $uri === '/webmention') {
             'type' => 'post',
             'url' => 'https://bridgy.local/response/12345',
             'source' => $source,
-            'target' => $target
+            'target' => $target,
         ]);
         exit;
     }

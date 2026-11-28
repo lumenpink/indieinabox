@@ -1,10 +1,9 @@
 <?php
+
 declare(strict_types=1);
 
-use PHPUnit\Framework\Assert;
 use Indieinabox\Markdown\ASTParser;
 use Indieinabox\Markdown\HtmlRenderer;
-use Indieinabox\Markdown\ContentProcessor;
 
 it('parses block html and inline html without escaping them', function () {
     $markdown = <<<MD

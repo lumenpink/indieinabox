@@ -21,7 +21,7 @@ class TestMicrosubRouter extends \Indieinabox\Http\WebRouter
             }
         };
 
-        return new class($this->site, $mockAuth) extends \Indieinabox\Http\Controllers\MicrosubController {
+        return new class ($this->site, $mockAuth) extends \Indieinabox\Http\Controllers\MicrosubController {
             public function __construct(Site $site, \Indieinabox\IndieAuth\TokenManager $auth)
             {
                 parent::__construct($site, $auth);
@@ -71,7 +71,7 @@ afterEach(function () use ($funcTempDir) {
     if (is_dir($funcTempDir)) {
         $files = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($funcTempDir, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($files as $fileinfo) {
             $todo = ($fileinfo->isDir() && !$fileinfo->isLink()) ? 'rmdir' : 'unlink';
@@ -154,15 +154,15 @@ it('fetches timeline with pagination', function () use ($funcTempDir) {
     if (!is_dir($inboxDir)) {
         @mkdir($inboxDir, 0755, true);
     }
-    
+
     $yamlParser = new \Indieinabox\Support\Yaml();
-    
+
     $fm1 = $yamlParser->dump(['id' => 'id1', 'url' => 'http://1', 'published' => 1000, 'author_name' => 'Author', 'is_read' => 0]);
     file_put_contents($inboxDir . '/id1.md', "---\n$fm1---\n\npost 1");
-    
+
     $fm2 = $yamlParser->dump(['id' => 'id2', 'url' => 'http://2', 'published' => 2000, 'author_name' => 'Author', 'is_read' => 0]);
     file_put_contents($inboxDir . '/id2.md', "---\n$fm2---\n\npost 2");
-    
+
     $fm3 = $yamlParser->dump(['id' => 'id3', 'url' => 'http://3', 'published' => 3000, 'author_name' => 'Author', 'is_read' => 0]);
     file_put_contents($inboxDir . '/id3.md', "---\n$fm3---\n\npost 3");
 
@@ -208,10 +208,10 @@ it('queues a poll_vote interaction via ActivityPub outbox', function () use ($fu
     // Need to mock file_get_contents inside the handler so it doesn't try to fetch mastodon.test
     // Actually, MicrosubHandler uses @file_get_contents for the actor profile.
     // If it fails, it returns "Could not find actor".
-    // We can just test that if the target URL is invalid, it returns error, 
-    // but the logic requires fetching the actor. To avoid real network, we might skip the full integration 
+    // We can just test that if the target URL is invalid, it returns error,
+    // but the logic requires fetching the actor. To avoid real network, we might skip the full integration
     // or test the error path to prove the route is handled.
-    
+
     // Instead of a full e2e which needs network mocking, let's just assert the validation runs.
     ob_start();
     $router->handleRequest();
@@ -379,5 +379,3 @@ test('MicrosubReaderView renders push notification toggle button and JS hooks', 
     expect($html)->toContain('initPushUI()');
     expect($html)->toContain('urlBase64ToUint8Array');
 });
-
-

@@ -12,7 +12,7 @@ it(
         expect($options->buildAll)->toBe(true);
         expect($options->skipStatic)->toBe(false);
         expect($options->forceStaticOverride)->toBe(false);
-    }
+    },
 );
 
 it(
@@ -23,5 +23,5 @@ it(
         expect($options->buildAll)->toBe(false);
         expect($options->skipStatic)->toBe(true);
         expect($options->forceStaticOverride)->toBe(true);
-    }
+    },
 );

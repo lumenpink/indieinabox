@@ -14,8 +14,8 @@ beforeEach(function () {
 
     vfsStream::setup('root', null, [
         'data' => [
-            'translations.php' => "<?php\nglobal \$translations;\n\$translations = [];\n?>"
-        ]
+            'translations.php' => "<?php\nglobal \$translations;\n\$translations = [];\n?>",
+        ],
     ]);
 
     $backupTranslations = $translations ?? [];
@@ -34,9 +34,9 @@ beforeEach(function () {
         new Paths('vfs://root'),
         null,
         new Localization('en'),
-        null
+        null,
     );
-    
+
     $site->config['translations'] = [
         'Welcome Friend' => ['es' => 'Bienvenido Amigo'],
         'Hello' => ['es' => 'Hola'],
@@ -92,7 +92,7 @@ it('adds missing keys to database dynamically', function () {
     $db = \Indieinabox\Core\Database::getDb();
     $stmt = $db->query("SELECT * FROM translations WHERE phrase_key = 'Missing key example' AND lang = 'es'");
     $row = $stmt->fetch(\PDO::FETCH_ASSOC);
-    
+
     expect($row)->not->toBeFalse();
     expect($row['phrase_value'])->toBe('');
 });

@@ -27,7 +27,7 @@ class NostrService
         string $pubKeyHex,
         string $nip05Name,
         array $relays = [],
-        ?string $requestedName = null
+        ?string $requestedName = null,
     ): array {
         $cleanPub = trim($pubKeyHex);
         if (str_starts_with($cleanPub, 'npub1')) {

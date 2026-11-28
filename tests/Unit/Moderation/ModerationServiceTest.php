@@ -10,7 +10,6 @@ use Indieinabox\Http\Controllers\WebmentionController;
 use Indieinabox\Moderation\ModerationService;
 use Indieinabox\Site\Metadata;
 use Indieinabox\Site\Site;
-use PDO;
 
 beforeEach(function () {
     $this->tempDir = sys_get_temp_dir() . '/iiab_mod_test_' . uniqid();

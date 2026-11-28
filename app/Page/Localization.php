@@ -64,7 +64,7 @@ class Localization
         array $otherlang = [],
         array $otherlangpath = [],
         string $localizeddate = "Saturday, January 1 of 2001, 00:00 UTC",
-        string $localizedkind = "note"
+        string $localizedkind = "note",
     ) {
         $this->lang = $lang;
         $this->langpath = $langpath;

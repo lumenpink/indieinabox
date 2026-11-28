@@ -193,7 +193,7 @@ class Version
         string $remoteVersion,
         ?string $currentVersion = null,
         ?string $remoteDate = null,
-        ?string $currentDate = null
+        ?string $currentDate = null,
     ): bool {
         $currentVersion = $currentVersion ?? self::get();
         $currentDate = $currentDate ?? self::getBuildDate();

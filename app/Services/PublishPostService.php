@@ -28,7 +28,7 @@ class PublishPostService
         Site $site,
         ?OutboxService $outboxService = null,
         ?EventDispatcherInterface $events = null,
-        ?ContentRepositoryInterface $contentRepo = null
+        ?ContentRepositoryInterface $contentRepo = null,
     ) {
         $this->site = $site;
         $this->outboxService = $outboxService;
@@ -63,7 +63,7 @@ class PublishPostService
         string $text,
         array $mediaPaths = [],
         string $kind = 'note',
-        ?string $title = null
+        ?string $title = null,
     ): array {
         $date = date('Y-m-d-H-i-s');
         $subfolder = $kind === 'article' ? 'articles' : 'notes';
@@ -105,7 +105,7 @@ class PublishPostService
                 $kind,
                 $title,
                 $body,
-                $mediaPaths
+                $mediaPaths,
             ));
         }
 
@@ -121,7 +121,7 @@ class PublishPostService
                 $actorUri,
                 $fqdn,
                 $text,
-                $title
+                $title,
             );
 
             $createActivity = ActivityBuilder::buildCreateActivity($objectId . '#activity', $actorUri, $object);
@@ -141,8 +141,8 @@ class PublishPostService
         try {
             if (\Indieinabox\Nostr\NostrService::isEnabled($this->site)) {
                 $autoSyndicate = (bool) (
-                    $this->site->config['nostr_auto_syndicate'] ??
-                    (\Indieinabox\Core\Database::isConnected() ? \Indieinabox\Core\Database::getSetting('nostr_auto_syndicate') : false)
+                    $this->site->config['nostr_auto_syndicate']
+                    ?? (\Indieinabox\Core\Database::isConnected() ? \Indieinabox\Core\Database::getSetting('nostr_auto_syndicate') : false)
                 );
                 if ($autoSyndicate) {
                     $nostr = new \Indieinabox\Nostr\NostrSyndicationService($this->site);

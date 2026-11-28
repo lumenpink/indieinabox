@@ -9,5 +9,5 @@ declare(strict_types=1);
 echo \Indieinabox\Views\Admin\AdminLayoutView::render(
     $content ?? '',
     $activeTab ?? 'microsub',
-    $fqdn ?? ''
+    $fqdn ?? '',
 );

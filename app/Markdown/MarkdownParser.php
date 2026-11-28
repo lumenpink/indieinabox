@@ -50,7 +50,7 @@ class MarkdownParser implements ParserInterface
         FileProcessor $fileProcessor,
         ContentProcessor $contentProcessor,
         LanguageProcessor $languageProcessor,
-        Site $site
+        Site $site,
     ) {
         $this->fileProcessor = $fileProcessor;
         $this->contentProcessor = $contentProcessor;
@@ -207,7 +207,7 @@ class MarkdownParser implements ParserInterface
         array $fileInfo,
         array $page,
         string $detectedLang,
-        string $defaultLang
+        string $defaultLang,
     ): string {
         $cleanFilename = (string) $fileInfo['filename'];
         $ext = (string) $fileInfo['ext'];

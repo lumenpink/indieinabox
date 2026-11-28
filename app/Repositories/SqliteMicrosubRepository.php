@@ -73,10 +73,10 @@ class SqliteMicrosubRepository implements MicrosubRepositoryInterface
         string $url,
         string $type = 'feed',
         string $name = '',
-        string $photo = ''
+        string $photo = '',
     ): bool {
         $stmt = $this->getDb()->prepare(
-            'INSERT INTO microsub_subscriptions (channel_uid, url, type, name, photo) VALUES (:channel, :url, :type, :name, :photo)'
+            'INSERT INTO microsub_subscriptions (channel_uid, url, type, name, photo) VALUES (:channel, :url, :type, :name, :photo)',
         );
         $stmt->bindValue(':channel', $channelUid, PDO::PARAM_STR);
         $stmt->bindValue(':url', $url, PDO::PARAM_STR);
@@ -118,13 +118,13 @@ class SqliteMicrosubRepository implements MicrosubRepositoryInterface
     private function ensureFiltersTable(): void
     {
         $this->getDb()->exec(
-            'CREATE TABLE IF NOT EXISTS microsub_filters (' .
-            'id INTEGER PRIMARY KEY AUTOINCREMENT, ' .
-            'filter_type TEXT NOT NULL, ' .
-            'content TEXT NOT NULL, ' .
-            'action TEXT NOT NULL DEFAULT \'mute\', ' .
-            'channel_uid TEXT DEFAULT \'*\', ' .
-            'created_at INTEGER NOT NULL)'
+            'CREATE TABLE IF NOT EXISTS microsub_filters ('
+            . 'id INTEGER PRIMARY KEY AUTOINCREMENT, '
+            . 'filter_type TEXT NOT NULL, '
+            . 'content TEXT NOT NULL, '
+            . 'action TEXT NOT NULL DEFAULT \'mute\', '
+            . 'channel_uid TEXT DEFAULT \'*\', '
+            . 'created_at INTEGER NOT NULL)',
         );
     }
 
@@ -139,7 +139,7 @@ class SqliteMicrosubRepository implements MicrosubRepositoryInterface
         }
 
         $stmt = $this->getDb()->prepare(
-            'SELECT * FROM microsub_filters WHERE channel_uid = :channel OR channel_uid = \'*\' ORDER BY id DESC'
+            'SELECT * FROM microsub_filters WHERE channel_uid = :channel OR channel_uid = \'*\' ORDER BY id DESC',
         );
         $stmt->bindValue(':channel', $channelUid, PDO::PARAM_STR);
         $stmt->execute();
@@ -161,8 +161,8 @@ class SqliteMicrosubRepository implements MicrosubRepositoryInterface
         $channel = trim($channelUid) !== '' ? trim($channelUid) : '*';
 
         $stmt = $this->getDb()->prepare(
-            'INSERT INTO microsub_filters (filter_type, content, action, channel_uid, created_at) ' .
-            'VALUES (:type, :content, :action, :channel, :created_at)'
+            'INSERT INTO microsub_filters (filter_type, content, action, channel_uid, created_at) '
+            . 'VALUES (:type, :content, :action, :channel, :created_at)',
         );
         $stmt->bindValue(':type', $type, PDO::PARAM_STR);
         $stmt->bindValue(':content', $contentTrimmed, PDO::PARAM_STR);

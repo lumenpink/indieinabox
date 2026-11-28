@@ -8,7 +8,7 @@ use Indieinabox\Support\TextParser;
 
 /**
  * Normalization Adapter
- * 
+ *
  * Takes parsed data from various networks (ActivityPub, Twtxt, RSS)
  * and normalizes it into a Universal Post Object (ExtendedEntry).
  */
@@ -21,10 +21,10 @@ class NormalizationAdapter
     {
         $entry = new ExtendedEntry();
         $entry->network = 'activitypub';
-        
+
         $entry->uid = $json['id'] ?? md5(json_encode($json));
         $entry->url = $json['url'] ?? $entry->uid;
-        
+
         if (isset($json['published'])) {
             $entry->published = date('c', strtotime($json['published']));
         } else {
@@ -70,19 +70,19 @@ class NormalizationAdapter
                 continue;
             }
 
-            $type = (string)($att['type'] ?? '');
-            $mediaType = (string)($att['mediaType'] ?? ($att['mimeType'] ?? ''));
-            $url = (string)($att['url'] ?? '');
+            $type = (string) ($att['type'] ?? '');
+            $mediaType = (string) ($att['mediaType'] ?? ($att['mimeType'] ?? ''));
+            $url = (string) ($att['url'] ?? '');
             if (is_array($att['url'] ?? null)) {
-                $url = (string)($att['url']['href'] ?? ($att['url']['url'] ?? ''));
+                $url = (string) ($att['url']['href'] ?? ($att['url']['url'] ?? ''));
             }
 
             if ($url === '') {
                 continue;
             }
 
-            $name = (string)($att['name'] ?? ($att['summary'] ?? ''));
-            $blurhash = (string)($att['blurhash'] ?? '');
+            $name = (string) ($att['name'] ?? ($att['summary'] ?? ''));
+            $blurhash = (string) ($att['blurhash'] ?? '');
             $focalPoint = null;
             if (isset($att['focalPoint']) && is_array($att['focalPoint'])) {
                 $focalPoint = array_values(array_map('floatval', $att['focalPoint']));
@@ -90,8 +90,8 @@ class NormalizationAdapter
                 $focalPoint = array_values(array_map('floatval', $att['focal_point']));
             }
 
-            $width = isset($att['width']) ? (int)$att['width'] : null;
-            $height = isset($att['height']) ? (int)$att['height'] : null;
+            $width = isset($att['width']) ? (int) $att['width'] : null;
+            $height = isset($att['height']) ? (int) $att['height'] : null;
 
             $isImage = str_starts_with($mediaType, 'image/') || in_array($type, ['Image', 'Document'], true) || preg_match('/\.(jpe?g|png|gif|webp|avif)$/i', $url);
             $isVideo = str_starts_with($mediaType, 'video/') || in_array($type, ['Video'], true) || preg_match('/\.(mp4|webm|mov)$/i', $url);
@@ -121,9 +121,9 @@ class NormalizationAdapter
 
                 $poster = null;
                 if (isset($att['icon']['url'])) {
-                    $poster = (string)$att['icon']['url'];
+                    $poster = (string) $att['icon']['url'];
                 } elseif (isset($att['preview']['url'])) {
-                    $poster = (string)$att['preview']['url'];
+                    $poster = (string) $att['preview']['url'];
                 }
 
                 $reel = [
@@ -152,8 +152,8 @@ class NormalizationAdapter
             $quoteContent = '';
             $quoteAuthor = '';
             if (isset($json['_misskey_quote_object']) && is_array($json['_misskey_quote_object'])) {
-                $quoteContent = (string)($json['_misskey_quote_object']['content'] ?? '');
-                $quoteAuthor = (string)($json['_misskey_quote_object']['attributedTo'] ?? '');
+                $quoteContent = (string) ($json['_misskey_quote_object']['content'] ?? '');
+                $quoteAuthor = (string) ($json['_misskey_quote_object']['attributedTo'] ?? '');
             }
             $entry->quote = [
                 'url' => $quoteUrl,
@@ -165,7 +165,7 @@ class NormalizationAdapter
 
         // Misskey Custom Emoji Reaction (_misskey_reaction or reaction tag)
         if (!empty($json['_misskey_reaction'])) {
-            $entry->reaction = (string)$json['_misskey_reaction'];
+            $entry->reaction = (string) $json['_misskey_reaction'];
         }
 
         // Poll extraction
@@ -177,14 +177,14 @@ class NormalizationAdapter
                 if (isset($choice['name'])) {
                     $options[] = [
                         'title' => $choice['name'],
-                        'votes' => $choice['replies']['totalItems'] ?? 0
+                        'votes' => $choice['replies']['totalItems'] ?? 0,
                     ];
                 }
             }
             if (count($options) > 0) {
                 $entry->poll = [
                     'multiple_choice' => !empty($json['anyOf']),
-                    'options' => $options
+                    'options' => $options,
                 ];
             }
         }
@@ -202,16 +202,16 @@ class NormalizationAdapter
         $entry->uid = $uid;
         $entry->url = $url;
         $entry->published = date('c', $timestamp);
-        
+
         $entry->content['text'] = $text;
-        
+
         $entry->content['html'] = \Indieinabox\Twtxt\TwtxtManager::formatMessageToHtml($text);
 
         $entry->category = TextParser::extractHashtags($text);
 
         $entry->author = [
             'type' => 'card',
-            'name' => $authorName
+            'name' => $authorName,
         ];
 
         // Capability Constraints for Twtxt
@@ -234,15 +234,15 @@ class NormalizationAdapter
         $entry->uid = $uid;
         $entry->url = $url;
         $entry->published = date('c', $timestamp);
-        
+
         $entry->content['html'] = $htmlContent;
         $entry->content['text'] = strip_tags($htmlContent);
-        
+
         $entry->category = TextParser::extractHashtags($entry->content['text']);
 
         $entry->author = [
             'type' => 'card',
-            'name' => $authorName
+            'name' => $authorName,
         ];
 
         // Webmention Discovery Cache Lookup

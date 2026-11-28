@@ -46,7 +46,7 @@ test('OutgoingWebmentionDispatcher prunes old records older than 7 days', functi
     ob_get_clean();
 
     $count = $this->db->query("SELECT COUNT(*) FROM outgoing_webmentions")->fetchColumn();
-    expect((int)$count)->toBe(0);
+    expect((int) $count)->toBe(0);
 });
 
 test('OutgoingWebmentionDispatcher marks as failed when no endpoint discovered', function () {

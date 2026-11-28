@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Indieinabox\Site\Metadata;
 
-
 it(
     'Create Metadata class with default values',
     function () {
@@ -14,7 +13,7 @@ it(
         expect($metadata->author)->toBe('Me');
         expect($metadata->defaultTitle)->toBe('Untitled');
         expect($metadata->fqdn)->toBe('http://localhost:8080');
-    }
+    },
 );
 
 it(
@@ -24,12 +23,12 @@ it(
             'My Site Name',
             'Author Name',
             'Default Title',
-            'https://example.com'
+            'https://example.com',
         );
 
         expect($metadata->sitename)->toBe('My Site Name');
         expect($metadata->author)->toBe('Author Name');
         expect($metadata->defaultTitle)->toBe('Default Title');
         expect($metadata->fqdn)->toBe('https://example.com');
-    }
+    },
 );

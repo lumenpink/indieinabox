@@ -49,7 +49,7 @@ test('TokenManager creates authorization code and verifies it', function () {
         'https://app.example.com',
         'https://app.example.com/redirect',
         'https://author.example.com/',
-        'create update'
+        'create update',
     );
 
     expect($code)->toHaveLength(32);
@@ -57,7 +57,7 @@ test('TokenManager creates authorization code and verifies it', function () {
     $result = $this->tokenManager->verifyAuthorizationCode(
         $code,
         'https://app.example.com',
-        'https://app.example.com/redirect'
+        'https://app.example.com/redirect',
     );
 
     expect($result)->toHaveKey('me', 'https://author.example.com/')
@@ -67,7 +67,7 @@ test('TokenManager creates authorization code and verifies it', function () {
     $retry = $this->tokenManager->verifyAuthorizationCode(
         $code,
         'https://app.example.com',
-        'https://app.example.com/redirect'
+        'https://app.example.com/redirect',
     );
     expect($retry)->toHaveKey('error');
 });
@@ -83,7 +83,7 @@ test('TokenManager verifies PKCE challenge on code verification', function () {
         'https://author.example.com/',
         'create',
         $challenge,
-        'S256'
+        'S256',
     );
 
     // Fail with wrong verifier
@@ -91,7 +91,7 @@ test('TokenManager verifies PKCE challenge on code verification', function () {
         $code,
         'https://app.example.com',
         'https://app.example.com/redirect',
-        'wrong-verifier'
+        'wrong-verifier',
     );
     expect($fail)->toHaveKey('error');
 
@@ -102,14 +102,14 @@ test('TokenManager verifies PKCE challenge on code verification', function () {
         'https://author.example.com/',
         'create',
         $challenge,
-        'S256'
+        'S256',
     );
 
     $success = $this->tokenManager->verifyAuthorizationCode(
         $code2,
         'https://app.example.com',
         'https://app.example.com/redirect',
-        $verifier
+        $verifier,
     );
     expect($success)->toHaveKey('me', 'https://author.example.com/');
 });
@@ -120,13 +120,13 @@ test('TokenManager exchanges authorization code for bearer access token', functi
         'https://app.example.com',
         'https://app.example.com/redirect',
         'https://author.example.com/',
-        'create media'
+        'create media',
     );
 
     $tokenData = $this->tokenManager->exchangeCodeForToken(
         $code,
         'https://app.example.com',
-        'https://app.example.com/redirect'
+        'https://app.example.com/redirect',
     );
 
     expect($tokenData)->toHaveKey('access_token')

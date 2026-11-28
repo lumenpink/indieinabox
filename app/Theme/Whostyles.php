@@ -7,7 +7,8 @@ namespace Indieinabox\Theme;
 /**
  * Class Whostyles
  */
-class Whostyles {
+class Whostyles
+{
     private const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
     /**
      * @var mixed
@@ -20,13 +21,14 @@ class Whostyles {
      *
      * @return array The alphabet map array.
      */
-    private static function getAlphabetMap(): array {
+    private static function getAlphabetMap(): array
+    {
         if (self::$ALPHABET_MAP === null) {
             self::$ALPHABET_MAP = array_flip(str_split(self::ALPHABET));
         }
         return self::$ALPHABET_MAP;
     }
-    
+
     private const RADIXES = [
         'typography' => 28,
         'transform' => 4,
@@ -38,7 +40,7 @@ class Whostyles {
         'border_radius' => 17,
         'shadow_offset' => 9,
         'shadow_blur' => 9,
-        'letter_spacing' => 26
+        'letter_spacing' => 26,
     ];
 
     /**
@@ -47,12 +49,15 @@ class Whostyles {
      * @param string $str The encoded string to decode.
      * @return int The decoded integer value.
      */
-    public static function decodeBase64(string $str): int {
+    public static function decodeBase64(string $str): int
+    {
         $map = self::getAlphabetMap();
         $value = 0;
         $multiplier = 1;
         for ($i = 0; $i < strlen($str); $i++) {
-            if (!isset($map[$str[$i]])) throw new \Exception("Invalid base64 character");
+            if (!isset($map[$str[$i]])) {
+                throw new \Exception("Invalid base64 character");
+            }
             $charVal = $map[$str[$i]];
             $value += $charVal * $multiplier;
             $multiplier *= 64;
@@ -64,10 +69,11 @@ class Whostyles {
      * Method encodeBase64
      * @param int $value
      * @param int $length
-     * 
+     *
      * @return string
      */
-    public static function encodeBase64(int $value, int $length): string {
+    public static function encodeBase64(int $value, int $length): string
+    {
         $result = '';
         for ($i = 0; $i < $length; $i++) {
             $result .= self::ALPHABET[$value % 64];
@@ -82,7 +88,8 @@ class Whostyles {
      * @param string $str The 3-character encoded color string.
      * @return string The decoded hex color string.
      */
-    public static function decodeColor(string $str): string {
+    public static function decodeColor(string $str): string
+    {
         $map = self::getAlphabetMap();
         $val = 0;
         $val = ($val << 6) | $map[$str[0]];
@@ -98,7 +105,8 @@ class Whostyles {
      * @param string $hex The hex color string to encode.
      * @return string The encoded string.
      */
-    public static function encodeColor(string $hex): string {
+    public static function encodeColor(string $hex): string
+    {
         $val = hexdec(ltrim($hex, '#'));
         $result = '';
         $result .= self::ALPHABET[($val >> 18) & 63];
@@ -114,7 +122,8 @@ class Whostyles {
      * @param string $hash The full Whostyles encoded string.
      * @return array|null Array of RGB color arrays (e.g., background, text, link, etc.), or null on failure.
      */
-    public static function decode(string $hash): ?array {
+    public static function decode(string $hash): ?array
+    {
         if (PHP_INT_MAX < 179639500800) {
             throw new \Exception("Whostyle v2 requires a 64-bit PHP environment or GMP/bcmath extensions for safe decoding.");
         }
@@ -141,9 +150,9 @@ class Whostyles {
         $colors = [];
         $colorOrder = [
             'light_bg', 'light_text', 'light_accent', 'light_texture',
-            'dark_bg', 'dark_text', 'dark_accent', 'dark_texture'
+            'dark_bg', 'dark_text', 'dark_accent', 'dark_texture',
         ];
-        
+
         for ($i = 0; $i < count($colorOrder); $i++) {
             /** @psalm-suppress InvalidArrayOffset */
             $colors[$colorOrder[$i]] = self::decodeColor(substr($colorsB64, $i * 4, 4));
@@ -156,33 +165,34 @@ class Whostyles {
      * Method encode
      * @param array $config
      * @param array $colors
-     * 
+     *
      * @return string
      */
-    public static function encode(array $config, array $colors): string {
+    public static function encode(array $config, array $colors): string
+    {
         if (PHP_INT_MAX < 179639500800) {
             throw new \Exception("Whostyle v2 requires a 64-bit PHP environment or GMP/bcmath extensions for safe encoding.");
         }
 
         $value = 0;
-        
+
         $order = array_reverse(array_keys(self::RADIXES));
         foreach ($order as $key) {
             $value = $value * self::RADIXES[$key] + ($config[$key] ?? 0);
         }
-        
+
         $configB64 = self::encodeBase64($value, 7);
-        
+
         $colorOrder = [
             'light_bg', 'light_text', 'light_accent', 'light_texture',
-            'dark_bg', 'dark_text', 'dark_accent', 'dark_texture'
+            'dark_bg', 'dark_text', 'dark_accent', 'dark_texture',
         ];
-        
+
         $colorsB64 = '';
         foreach ($colorOrder as $key) {
             $colorsB64 .= self::encodeColor($colors[$key] ?? '#000000');
         }
-        
+
         return "{ws2:{$configB64}{$colorsB64}}";
     }
 
@@ -193,7 +203,8 @@ class Whostyles {
      * @param string $html The HTML content to search.
      * @return string|null The extracted Whostyles string, or null if not found.
      */
-    public static function extract(string $html): ?string {
+    public static function extract(string $html): ?string
+    {
         $metaHash = null;
         $inlineHash = null;
 
@@ -223,7 +234,8 @@ class Whostyles {
      *
      * @return null|string The cleaned and adjusted HTML string.
      */
-    public static function clean(string $html): string|null {
+    public static function clean(string $html): ?string
+    {
         return preg_replace_callback(
             '/((?:<|&lt;)meta(?:(?!(?:>|&gt;)).){0,250}?name=(?:["\']|&quot;|&#39;|&#039;)?whostyle(?:["\']|&quot;|&#39;|&#039;)?(?:(?!(?:>|&gt;)).){0,250}?content=(?:["\']|&quot;|&#39;|&#039;)?{ws2:[A-Za-z0-9\-_]{39}}(?:["\']|&quot;|&#39;|&#039;)?(?:(?!(?:>|&gt;)).){0,250}?(?:>|&gt;))|({ws2:[A-Za-z0-9\-_]{39}})/is',
             function ($matches) {
@@ -232,7 +244,7 @@ class Whostyles {
                 }
                 return '';
             },
-            $html
+            $html,
         );
     }
 
@@ -247,7 +259,7 @@ class Whostyles {
             'georgia', 'times-new-roman', 'garamond', 'palatino', 'baskerville',
             'bookman', 'cambria', 'didot', 'bodoni', 'rockwell',
             'monospace', 'consolas', 'courier-new', 'monaco', 'lucida-console',
-            'andale-mono', 'sf-mono', 'cascadia-code'
+            'andale-mono', 'sf-mono', 'cascadia-code',
         ],
         'textures' => [
             'none', 'noise', 'stripes-v', 'stripes-h', 'stripes-d-right',
@@ -256,8 +268,8 @@ class Whostyles {
             'checkerboard-tilt', 'triangles', 'diamonds', 'argyle', 'honeycomb',
             'chevron', 'houndstooth', 'brick-wall', 'dots-sparse', 'polka-dots',
             'circles-concentric', 'scallop', 'waves', 'woven', 'denim',
-            'tartan', 'confetti'
-        ]
+            'tartan', 'confetti',
+        ],
     ];
 
     /**
@@ -266,7 +278,8 @@ class Whostyles {
      * @param string $hex The hex color string.
      * @return float The relative luminance (0.0 to 1.0).
      */
-    public static function getLuminance(string $hex): float {
+    public static function getLuminance(string $hex): float
+    {
         $r = (float) intval(hexdec(substr($hex, 1, 2))) / 255.0;
         $g = (float) intval(hexdec(substr($hex, 3, 2))) / 255.0;
         $b = (float) intval(hexdec(substr($hex, 5, 2))) / 255.0;
@@ -285,7 +298,8 @@ class Whostyles {
      * @param string $hex2 The second hex color.
      * @return float The contrast ratio (1.0 to 21.0).
      */
-    public static function getContrast(string $hex1, string $hex2): float {
+    public static function getContrast(string $hex1, string $hex2): float
+    {
         $l1 = self::getLuminance($hex1);
         $l2 = self::getLuminance($hex2);
         return (max($l1, $l2) + 0.05) / (min($l1, $l2) + 0.05);
@@ -297,9 +311,12 @@ class Whostyles {
      * @param string $hash The encoded Whostyles payload.
      * @return string A string of HTML data attributes (e.g., `data-bg="#..." data-text="#..."`).
      */
-    public static function generateAttributes(string $hash): string {
+    public static function generateAttributes(string $hash): string
+    {
         $decoded = self::decode($hash);
-        if (!$decoded) return '';
+        if (!$decoded) {
+            return '';
+        }
 
         $config = $decoded['config'];
         $colors = $decoded['colors'];
@@ -311,14 +328,14 @@ class Whostyles {
         $classNames = [
             'whostyle-container',
             "ws-typography-{$typographyClass}",
-            "ws-texture-{$textureClass}"
+            "ws-texture-{$textureClass}",
         ];
 
         $transform = $M['transforms'][$config['transform']] ?? 'none';
         $align = $M['aligns'][$config['align']] ?? 'left';
         $list = $M['lists'][$config['list']] ?? 'disc';
         $bstyle = $M['borders'][$config['border_style']] ?? 'none';
-        
+
         $bwidth = (string) $config['border_width'] . 'px';
         $bradius = (string) $config['border_radius'] . 'px';
         $soffset = (string) ($config['shadow_offset'] - 4) . 'px';
@@ -366,7 +383,7 @@ class Whostyles {
             "--ws-dark-bg: {$d_bg}",
             "--ws-dark-text: {$d_text}",
             "--ws-dark-accent: {$d_accent}",
-            "--ws-dark-texture: {$d_texture}"
+            "--ws-dark-texture: {$d_texture}",
         ];
 
         $classes = implode(' ', $classNames);

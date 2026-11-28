@@ -56,7 +56,7 @@ class WebmentionDiscovery
         }
 
         $stmtUpdate = $this->db->prepare(
-            "UPDATE webmention_discovery_cache SET supports_webmention = ?, last_checked = ? WHERE domain = ?"
+            "UPDATE webmention_discovery_cache SET supports_webmention = ?, last_checked = ? WHERE domain = ?",
         );
 
         foreach ($domains as $row) {

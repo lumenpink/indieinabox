@@ -5,7 +5,8 @@ declare(strict_types=1);
 $base = __DIR__;
 
 // 1. Get all PHP files in app/ recursively
-function getPhpFiles(string $dir): array {
+function getPhpFiles(string $dir): array
+{
     $files = [];
     $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir));
     foreach ($iterator as $file) {
@@ -116,21 +117,21 @@ $globalFiles = [];
 // Output each class file in its own namespace block to prevent use-statement import conflicts
 foreach ($appFiles as $file) {
     $content = file_get_contents($file);
-    
+
     // Determine namespace
     $namespace = '';
     if (preg_match('/^\s*namespace\s+([^;{\s]+)\s*;/m', $content, $matches)) {
         $namespace = $matches[1];
     }
-    
+
     // Clean content
     $content = preg_replace('/^\s*<\?php\s*/', '', $content);
     $content = preg_replace('/^\s*declare\s*\(\s*strict_types\s*=\s*1\s*\)\s*;/m', '', $content);
     $content = preg_replace('/^\s*namespace\s+[^;{\s]+\s*;/m', '', $content);
-    
+
     // Fix directory traversals because compiled file is one level higher than app/ directory
     $content = str_replace(['dirname(__DIR__, 2)', 'dirname(__DIR__)'], '__DIR__', $content);
-    
+
     $cleaned = trim($content);
     $relativeName = str_replace($base . '/', '', $file);
 
@@ -149,7 +150,7 @@ foreach ($appFiles as $file) {
         }
         $cleaned = implode("\n", $useLines) . "\n\nif (!class_exists('Mf2\\Parser', false)) {\n" . implode("\n", $otherLines) . "\n}";
     }
-    
+
     if ($namespace !== '') {
         $compiled .= "namespace {$namespace} {\n";
         $compiled .= "    // File: {$relativeName}\n";
@@ -161,7 +162,7 @@ foreach ($appFiles as $file) {
     } else {
         $globalFiles[] = [
             'file' => $relativeName,
-            'content' => $cleaned
+            'content' => $cleaned,
         ];
     }
 }
@@ -202,7 +203,7 @@ if (!empty($useStatements)) {
     $compiled .= "\n";
 }
 
-    $runnerCode = "    \$base = __DIR__;\n";
+$runnerCode = "    \$base = __DIR__;\n";
 
 // Inject SQL schema as a constant or variable string
 $sqlContent = file_get_contents($base . '/database.sql');
@@ -211,8 +212,11 @@ $runnerCode .= $sqlContent . "\n";
 $runnerCode .= "SQL;\n\n";
 
 // Inject embedded default theme
-function getThemeFiles(string $dir): array {
-    if (!is_dir($dir)) return [];
+function getThemeFiles(string $dir): array
+{
+    if (!is_dir($dir)) {
+        return [];
+    }
     $files = [];
     $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir));
     foreach ($iterator as $file) {

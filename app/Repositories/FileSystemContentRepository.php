@@ -40,7 +40,7 @@ class FileSystemContentRepository implements ContentRepositoryInterface
         string $kind,
         ?string $lang = null,
         ?string $year = null,
-        ?string $month = null
+        ?string $month = null,
     ): string {
         $dir = $this->contentBaseDir;
 
@@ -65,7 +65,7 @@ class FileSystemContentRepository implements ContentRepositoryInterface
         string $baseSlug,
         ?string $lang = null,
         ?string $year = null,
-        ?string $month = null
+        ?string $month = null,
     ): string {
         $dir = $this->resolveTargetDirectory($kind, $lang, $year, $month);
         $slug = $baseSlug;
@@ -136,7 +136,7 @@ class FileSystemContentRepository implements ContentRepositoryInterface
         array $frontmatter = [],
         ?string $lang = null,
         ?string $year = null,
-        ?string $month = null
+        ?string $month = null,
     ): string {
         $dir = $this->resolveTargetDirectory($kind, $lang, $year, $month);
 

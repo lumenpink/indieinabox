@@ -23,7 +23,7 @@ beforeEach(function () {
         $this->tempDir . '/public_gopher',
         $this->tempDir . '/public_media',
         $this->tempDir . '/content',
-        $this->tempDir . '/resources'
+        $this->tempDir . '/resources',
     );
     $this->site = new Site(null, $paths);
     $this->site->metadata = new Metadata();
@@ -88,7 +88,7 @@ it('processes Like interaction and creates outbox record and local markdown post
         'https://example.com/actor',
         'https://remote.social/actor',
         'https://remote.social/inbox',
-        true
+        true,
     );
 
     $stmt = $this->db->query("SELECT * FROM activitypub_outbox");
@@ -119,7 +119,7 @@ it('processes Announce interaction and creates repost markdown', function () {
         'https://example.com/actor',
         'https://remote.social/actor',
         'https://remote.social/inbox',
-        true
+        true,
     );
 
     $repostsDir = $this->tempDir . '/content/reposts';
@@ -140,7 +140,7 @@ it('processes Create reply interaction with reply content and local note', funct
         'https://example.com/actor',
         'https://remote.social/actor',
         'https://remote.social/inbox',
-        true
+        true,
     );
 
     $stmt = $this->db->query("SELECT * FROM activitypub_outbox");

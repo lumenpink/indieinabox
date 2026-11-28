@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Indieinabox\Services;
 
 use Indieinabox\Core\Container;
-use Indieinabox\Federation\Contracts\FederationAdapter;
 use Indieinabox\Federation\FederationManager;
 use Indieinabox\Repositories\Contracts\ActivityPubRepositoryInterface;
 use Indieinabox\Repositories\SqliteActivityPubRepository;
@@ -23,7 +22,7 @@ class OutboxService
     public function __construct(
         FederationManager|PDO|null $federationManager = null,
         ?FollowService $followService = null,
-        ActivityPubRepositoryInterface|PDO|null $repository = null
+        ActivityPubRepositoryInterface|PDO|null $repository = null,
     ) {
         $pdo = null;
         if ($federationManager instanceof PDO) {

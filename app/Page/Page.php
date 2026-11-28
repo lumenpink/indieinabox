@@ -91,7 +91,7 @@ class Page
         ?Localization $localization = null,
         ?DateTime $date = null,
         string $relpath = "",
-        string $slug = "untitled"
+        string $slug = "untitled",
     ) {
         $this->metadata = $metadata ?? new Metadata();
         $this->content = $content ?? new Content();
@@ -239,7 +239,7 @@ class Page
             'lang', 'langpath', 'langslug', 'otherlang', 'otherlangpath',
             'localizeddate', 'localizedkind', 'title', 'tags', 'category',
             'nick', 'noauthor', 'kind', 'layout', 'content', 'originalcontent',
-            'images', 'rawBody', 'isodate'
+            'images', 'rawBody', 'isodate',
         ]);
     }
 
@@ -266,11 +266,11 @@ class Page
             (bool) ($data['noauthor'] ?? false),
             (string) ($data['kind'] ?? 'note'),
             (string) ($data['layout'] ?? 'page'),
-            isset($data['maturity']) ? (string)$data['maturity'] : null,
+            isset($data['maturity']) ? (string) $data['maturity'] : null,
             isset($data['menu']) ? $data['menu'] : null,
-            isset($data['menu_order']) ? (int)$data['menu_order'] : null,
-            isset($data['hide_title']) ? (bool)$data['hide_title'] : false,
-            isset($data['hide_on_rss']) ? $data['hide_on_rss'] : false
+            isset($data['menu_order']) ? (int) $data['menu_order'] : null,
+            isset($data['hide_title']) ? (bool) $data['hide_title'] : false,
+            isset($data['hide_on_rss']) ? $data['hide_on_rss'] : false,
         );
 
         if (isset($data['flowerbed'])) {
@@ -288,9 +288,9 @@ class Page
             'category', 'tags', 'title', 'nick', 'noauthor', 'kind', 'layout', 'maturity',
             'menu', 'menu_order', 'hide_title', 'hide_on_rss', 'flowerbed', 'confidence', 'importance',
             'content', 'originalcontent', 'images', 'rawBody', 'lang', 'langpath', 'langslug',
-            'otherlang', 'otherlangpath', 'localizeddate', 'localizedkind', 'date', 'slug', 'relpath'
+            'otherlang', 'otherlangpath', 'localizeddate', 'localizedkind', 'date', 'slug', 'relpath',
         ];
-        
+
         foreach ($data as $key => $value) {
             if (!in_array($key, $handledKeys)) {
                 $metadata->{$key} = $value;
@@ -301,7 +301,7 @@ class Page
             (string) ($data['content'] ?? 'Hello World'),
             (string) ($data['originalcontent'] ?? 'Hello World'),
             (array) ($data['images'] ?? []),
-            (string) ($data['rawBody'] ?? '')
+            (string) ($data['rawBody'] ?? ''),
         );
 
         $localization = new Localization(
@@ -311,7 +311,7 @@ class Page
             (array) ($data['otherlang'] ?? []),
             (array) ($data['otherlangpath'] ?? []),
             (string) ($data['localizeddate'] ?? 'Saturday, January 1 of 2001, 00:00 UTC'),
-            (string) ($data['localizedkind'] ?? 'note')
+            (string) ($data['localizedkind'] ?? 'note'),
         );
 
         $date = null;
@@ -353,12 +353,12 @@ class Page
             $localization,
             $date,
             $relpath,
-            $slug
+            $slug,
         );
     }
 
     /**
-     * Deep clones the Page object to ensure nested Metadata, Content, 
+     * Deep clones the Page object to ensure nested Metadata, Content,
      * and Localization objects are also duplicated.
      */
     public function __clone()

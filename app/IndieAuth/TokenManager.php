@@ -69,16 +69,16 @@ class TokenManager
         ?string $codeChallenge = null,
         ?string $codeChallengeMethod = null,
         ?string $state = null,
-        int $ttl = 600
+        int $ttl = 600,
     ): string {
         $code = bin2hex(random_bytes(16));
         $now = time();
         $expiresAt = $now + $ttl;
 
         $stmt = $this->getDb()->prepare(
-            'INSERT INTO indieauth_codes ' .
-            '(code_hash, client_id, redirect_uri, state, scope, code_challenge, code_challenge_method, expires_at, me) ' .
-            'VALUES (:hash, :client_id, :redirect_uri, :state, :scope, :challenge, :method, :expires, :me)'
+            'INSERT INTO indieauth_codes '
+            . '(code_hash, client_id, redirect_uri, state, scope, code_challenge, code_challenge_method, expires_at, me) '
+            . 'VALUES (:hash, :client_id, :redirect_uri, :state, :scope, :challenge, :method, :expires, :me)',
         );
 
         $stmt->bindValue(':hash', hash('sha256', $code), PDO::PARAM_STR);
@@ -108,7 +108,7 @@ class TokenManager
         string $code,
         string $clientId,
         string $redirectUri,
-        ?string $codeVerifier = null
+        ?string $codeVerifier = null,
     ): array {
         $codeData = $this->fetchAndConsumeCode($code);
         if (!$codeData) {
@@ -139,7 +139,7 @@ class TokenManager
         string $code,
         string $clientId,
         string $redirectUri,
-        ?string $codeVerifier = null
+        ?string $codeVerifier = null,
     ): array {
         $codeData = $this->fetchAndConsumeCode($code);
         if (!$codeData) {
@@ -153,8 +153,8 @@ class TokenManager
 
         $token = 'ia_' . bin2hex(random_bytes(24));
         $stmt = $this->getDb()->prepare(
-            'INSERT INTO indieauth_tokens (token_hash, client_id, scope, me, created_at) ' .
-            'VALUES (:hash, :client_id, :scope, :me, :created)'
+            'INSERT INTO indieauth_tokens (token_hash, client_id, scope, me, created_at) '
+            . 'VALUES (:hash, :client_id, :scope, :me, :created)',
         );
         $stmt->bindValue(':hash', hash('sha256', $token), PDO::PARAM_STR);
         $stmt->bindValue(':client_id', $clientId, PDO::PARAM_STR);
@@ -184,7 +184,7 @@ class TokenManager
         ?string &$tokenOut = null,
         ?string $authHeader = null,
         ?string $queryToken = null,
-        ?string $postToken = null
+        ?string $postToken = null,
     ): ?array {
         $token = '';
         $header = $authHeader ?? ($_SERVER['HTTP_AUTHORIZATION'] ?? '');
@@ -257,7 +257,7 @@ class TokenManager
         array $codeData,
         string $clientId,
         string $redirectUri,
-        ?string $codeVerifier
+        ?string $codeVerifier,
     ): ?string {
         if (($codeData['expires_at'] ?? 0) < time()) {
             return 'Authorization code has expired.';

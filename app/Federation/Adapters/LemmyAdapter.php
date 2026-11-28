@@ -74,7 +74,7 @@ class LemmyAdapter extends ActivityPubAdapter implements FederationAdapter
         $objectId = $fqdn . '/posts/' . date('Y-m-d-H-i-s') . '-' . uniqid();
 
         $metadata = [
-            'syndicate_to' => [$communityActorUri]
+            'syndicate_to' => [$communityActorUri],
         ];
         if ($url !== null) {
             $metadata['url'] = $url;
@@ -86,7 +86,7 @@ class LemmyAdapter extends ActivityPubAdapter implements FederationAdapter
             $fqdn,
             $content,
             $title,
-            $metadata
+            $metadata,
         );
 
         // Community is recipient and audience

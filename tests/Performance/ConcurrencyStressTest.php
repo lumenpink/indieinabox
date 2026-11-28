@@ -8,7 +8,6 @@ use Indieinabox\Core\Database;
 use Indieinabox\Http\SecurityHeaders;
 use Indieinabox\Moderation\ModerationService;
 use Indieinabox\Repositories\SqliteActivityPubRepository;
-use PDO;
 
 beforeEach(function () {
     $this->tempDir = sys_get_temp_dir() . '/iiab_perf_' . uniqid();

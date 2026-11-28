@@ -27,74 +27,55 @@ abstract class Node
     public ?string $rawText = null;
 }
 
-class RootNode extends Node
-{
-}
+class RootNode extends Node {}
 
 class HeadingNode extends Node
 {
     public function __construct(
-        public int $level
-    ) {
-    }
+        public int $level,
+    ) {}
 }
 
-class ParagraphNode extends Node
-{
-}
+class ParagraphNode extends Node {}
 
-class ListNode extends Node
-{
-}
+class ListNode extends Node {}
 
-class ListItemNode extends Node
-{
-}
+class ListItemNode extends Node {}
 
-abstract class InlineNode extends Node
-{
-}
+abstract class InlineNode extends Node {}
 
 class TextNode extends InlineNode
 {
     public function __construct(
-        public string $text
-    ) {
-    }
+        public string $text,
+    ) {}
 }
 
-class StrongNode extends InlineNode
-{
-}
+class StrongNode extends InlineNode {}
 
-class EmphasisNode extends InlineNode
-{
-}
+class EmphasisNode extends InlineNode {}
 
 class CodeInlineNode extends InlineNode
 {
     public function __construct(
-        public string $code
-    ) {
-    }
+        public string $code,
+    ) {}
 }
 
 class WikilinkNode extends InlineNode
 {
     public function __construct(
         public string $target,
-        public string $label
-    ) {
-    }
+        public string $label,
+    ) {}
 }
 
 class LinkNode extends InlineNode
 {
     public function __construct(
         public string $target,
-        public string $label
-    ) {
-    }
+        public string $label,
+    ) {}
 }
 
 class ImageNode extends InlineNode
@@ -103,9 +84,8 @@ class ImageNode extends InlineNode
         public string $target,
         public string $label = '',
         public ?string $width = null,
-        public ?string $height = null
-    ) {
-    }
+        public ?string $height = null,
+    ) {}
 }
 
 /**
@@ -187,7 +167,7 @@ class ASTParser
                 $currentBlock->html .= "\n" . $line;
                 continue;
             }
-            
+
             if (preg_match('/^<([a-zA-Z0-9\-]+)(?:\s|>|\/>)/', $trimmed, $matches)) {
                 $tag = strtolower($matches[1]);
                 $inlineTags = ['a', 'span', 'b', 'strong', 'i', 'em', 'code', 'kbd', 'del', 'sub', 'sup'];
@@ -260,7 +240,7 @@ class ASTParser
                     $htmlNode = new RawHtmlInlineNode();
                     $htmlNode->html = $matches[0];
                     $nodes[] = $htmlNode;
-                    
+
                     $i += strlen($matches[0]);
                     $plainStart = $i;
                     continue;

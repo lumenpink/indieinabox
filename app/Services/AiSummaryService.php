@@ -7,7 +7,6 @@ namespace Indieinabox\Services;
 use Indieinabox\Core\Database;
 use Indieinabox\Localization\AiModels;
 use Indieinabox\Localization\Services\AiResponseSanitizer;
-use Indieinabox\Page\Page;
 use Indieinabox\Repositories\FileSystemContentRepository;
 use Indieinabox\Site\Site;
 use Throwable;
@@ -31,7 +30,7 @@ class AiSummaryService
         ?string $apiKey = null,
         ?string $model = null,
         ?Site $site = null,
-        ?callable $transport = null
+        ?callable $transport = null,
     ) {
         $this->apiKey = $apiKey ? trim($apiKey) : null;
         $this->model = $model ? trim($model) : AiModels::getDefaultModel('gemini');
@@ -143,21 +142,21 @@ class AiSummaryService
         $payload = [
             'system_instruction' => [
                 'parts' => [
-                    ['text' => $systemInstruction]
-                ]
+                    ['text' => $systemInstruction],
+                ],
             ],
             'contents' => [
                 [
                     'role' => 'user',
                     'parts' => [
-                        ['text' => $userPrompt]
-                    ]
-                ]
+                        ['text' => $userPrompt],
+                    ],
+                ],
             ],
             'generationConfig' => [
                 'temperature' => 0.4,
                 'maxOutputTokens' => 80,
-            ]
+            ],
         ];
 
         $jsonPayload = (string) json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);

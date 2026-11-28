@@ -61,7 +61,7 @@ test('ActivityPubAdapter builds reply activity', function () {
     $reply = $adapter->buildReplyActivity(
         'https://remote.example/posts/123',
         '<p>Great post!</p>',
-        'https://remote.example/posts/123'
+        'https://remote.example/posts/123',
     );
 
     expect($reply['type'])->toBe('Create');

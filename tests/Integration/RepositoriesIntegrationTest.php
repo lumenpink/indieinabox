@@ -41,7 +41,7 @@ afterEach(function () use ($integTempDir) {
     if (is_dir($integTempDir)) {
         $files = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($integTempDir, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($files as $fileinfo) {
             $todo = ($fileinfo->isDir() && !$fileinfo->isLink()) ? 'rmdir' : 'unlink';
@@ -83,15 +83,43 @@ describe('Repositories Architecture Integration', function () {
 
         $mockRepo = new class implements SettingsRepositoryInterface {
             private array $store = ['injected_flag' => 'active_value'];
-            public function get(string $key, mixed $default = null): mixed { return $this->store[$key] ?? $default; }
-            public function set(string $key, mixed $value): bool { $this->store[$key] = $value; return true; }
-            public function all(): array { return $this->store; }
-            public function getTranslations(): array { return []; }
-            public function getUrlTranslations(): array { return []; }
-            public function getKinds(): array { return ['custom_kind' => []]; }
-            public function saveKinds(array $kinds): bool { return true; }
-            public function saveTranslations(array $translations): bool { return true; }
-            public function saveUrlTranslations(array $urlTranslations): bool { return true; }
+            public function get(string $key, mixed $default = null): mixed
+            {
+                return $this->store[$key] ?? $default;
+            }
+            public function set(string $key, mixed $value): bool
+            {
+                $this->store[$key] = $value;
+                return true;
+            }
+            public function all(): array
+            {
+                return $this->store;
+            }
+            public function getTranslations(): array
+            {
+                return [];
+            }
+            public function getUrlTranslations(): array
+            {
+                return [];
+            }
+            public function getKinds(): array
+            {
+                return ['custom_kind' => []];
+            }
+            public function saveKinds(array $kinds): bool
+            {
+                return true;
+            }
+            public function saveTranslations(array $translations): bool
+            {
+                return true;
+            }
+            public function saveUrlTranslations(array $urlTranslations): bool
+            {
+                return true;
+            }
         };
 
         $container->instance(SettingsRepositoryInterface::class, $mockRepo);

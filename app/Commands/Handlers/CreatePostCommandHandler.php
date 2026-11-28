@@ -28,7 +28,7 @@ class CreatePostCommandHandler
     public function __construct(
         ?ContentRepositoryInterface $contentRepo = null,
         ?EventDispatcherInterface $eventDispatcher = null,
-        ?OutboxService $outboxService = null
+        ?OutboxService $outboxService = null,
     ) {
         $this->contentRepo = $contentRepo;
 
@@ -158,12 +158,12 @@ class CreatePostCommandHandler
                 $baseUrl,
                 $content,
                 $name,
-                $frontmatter
+                $frontmatter,
             );
             $createActivity = ActivityBuilder::buildCreateActivity(
                 $postUrl . '#activity',
                 $actorId,
-                $object
+                $object,
             );
             $outbox->broadcastActivity($createActivity);
         }
@@ -186,8 +186,8 @@ class CreatePostCommandHandler
         try {
             if (\Indieinabox\Nostr\NostrService::isEnabled($site)) {
                 $autoSyndicate = (bool) (
-                    $site->config['nostr_auto_syndicate'] ??
-                    (\Indieinabox\Core\Database::isConnected() ? \Indieinabox\Core\Database::getSetting('nostr_auto_syndicate') : false)
+                    $site->config['nostr_auto_syndicate']
+                    ?? (\Indieinabox\Core\Database::isConnected() ? \Indieinabox\Core\Database::getSetting('nostr_auto_syndicate') : false)
                 );
                 if ($autoSyndicate) {
                     $nostr = new \Indieinabox\Nostr\NostrSyndicationService($site);
@@ -205,7 +205,7 @@ class CreatePostCommandHandler
                 $kind,
                 $name,
                 $body,
-                $photos
+                $photos,
             ));
         }
 

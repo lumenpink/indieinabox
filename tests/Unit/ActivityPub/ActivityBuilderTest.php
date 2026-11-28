@@ -29,7 +29,7 @@ it('builds a default Note object without title', function () {
         'https://example.com/actor',
         'https://example.com',
         'Hello World!',
-        null
+        null,
     );
 
     expect($object['type'])->toBe('Note');
@@ -47,7 +47,7 @@ it('promotes Note to Article when title is present', function () {
         'https://example.com/actor',
         'https://example.com',
         '<p>Article body</p>',
-        'My Great Article'
+        'My Great Article',
     );
 
     expect($object['type'])->toBe('Article');
@@ -61,7 +61,7 @@ it('handles BookWyrm reading properties, reply, and syndication targets', functi
         'read_status' => 'finished',
         'reply' => 'https://mastodon.social/@user/123456',
         'syndicate_to' => ['https://lemmy.ml/c/technology', 'not-a-valid-url'],
-        'photo' => '/media/photo1.png'
+        'photo' => '/media/photo1.png',
     ];
 
     $object = ActivityBuilder::buildObjectForPageArray(
@@ -70,7 +70,7 @@ it('handles BookWyrm reading properties, reply, and syndication targets', functi
         'https://example.com',
         'Great read!',
         null,
-        $metadata
+        $metadata,
     );
 
     expect($object['type'])->toBe('Article');
@@ -98,7 +98,7 @@ it('extracts custom emojis when present in content and emoji files exist', funct
         'https://example.com/actor',
         'https://example.com',
         'Hello :blobcat: and :missing:',
-        null
+        null,
     );
 
     expect($object)->toHaveKey('tag');
@@ -113,13 +113,13 @@ it('builds a Create activity correctly', function () {
         'id' => 'https://example.com/notes/1',
         'type' => 'Note',
         'to' => ['https://www.w3.org/ns/activitystreams#Public'],
-        'cc' => ['https://example.com/followers']
+        'cc' => ['https://example.com/followers'],
     ];
 
     $activity = ActivityBuilder::buildCreateActivity(
         'https://example.com/notes/1#activity',
         'https://example.com/actor',
-        $innerObject
+        $innerObject,
     );
 
     expect($activity['@context'])->toBe('https://www.w3.org/ns/activitystreams');
@@ -136,13 +136,13 @@ it('builds an Accept activity correctly', function () {
         'id' => 'https://mastodon.social/follow/123',
         'type' => 'Follow',
         'actor' => 'https://mastodon.social/@user',
-        'object' => 'https://example.com/actor'
+        'object' => 'https://example.com/actor',
     ];
 
     $accept = ActivityBuilder::buildAcceptActivity(
         'https://example.com/activity/accept-1',
         'https://example.com/actor',
-        $followActivity
+        $followActivity,
     );
 
     expect($accept['type'])->toBe('Accept');
@@ -155,7 +155,7 @@ it('builds interaction activities (Like and Announce)', function () {
         'https://example.com/activity/like-1',
         'Like',
         'https://example.com/actor',
-        'https://remote.social/note/123'
+        'https://remote.social/note/123',
     );
     expect($like['type'])->toBe('Like');
     expect($like['object'])->toBe('https://remote.social/note/123');
@@ -164,7 +164,7 @@ it('builds interaction activities (Like and Announce)', function () {
         'https://example.com/activity/announce-1',
         'Announce',
         'https://example.com/actor',
-        'https://remote.social/note/123'
+        'https://remote.social/note/123',
     );
     expect($announce['type'])->toBe('Announce');
     expect($announce['object'])->toBe('https://remote.social/note/123');

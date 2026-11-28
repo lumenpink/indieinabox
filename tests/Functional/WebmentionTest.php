@@ -9,9 +9,7 @@ class MockWebmentionHandler
     public static array $mockResponses = [];
 }
 
-class TestWebRouter extends \Indieinabox\Http\WebRouter
-{
-}
+class TestWebRouter extends \Indieinabox\Http\WebRouter {}
 
 $funcTempDir = __DIR__ . '/tmp_functional_webmention';
 
@@ -24,10 +22,10 @@ beforeEach(function () use ($funcTempDir) {
     $_GET = [];
     $_POST = [];
     $_SERVER = [];
-    
+
     // Set up test database
     \Indieinabox\Core\Database::disconnect();
-    
+
     $testDbPath = $funcTempDir . '/test.sqlite';
     \Indieinabox\Core\Database::$dataDir = $funcTempDir . '/data';
     \Indieinabox\Core\Database::connect($testDbPath);
@@ -39,7 +37,7 @@ afterEach(function () use ($funcTempDir) {
     if (is_dir($funcTempDir)) {
         $files = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($funcTempDir, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($files as $fileinfo) {
             $todo = ($fileinfo->isDir() && !$fileinfo->isLink()) ? 'rmdir' : 'unlink';
@@ -113,7 +111,7 @@ it('rejects POST request with invalid URLs', function () use ($funcTempDir) {
     $_SERVER['REQUEST_URI'] = '/webmention';
     $_POST = [
         'source' => 'not-a-url',
-        'target' => 'https://mysite.com/about'
+        'target' => 'https://mysite.com/about',
     ];
 
     $router = new TestWebRouter($site);
@@ -135,7 +133,7 @@ it('rejects target URL mismatch with site FQDN', function () use ($funcTempDir) 
     $_SERVER['REQUEST_URI'] = '/webmention';
     $_POST = [
         'source' => 'https://external.com/post',
-        'target' => 'https://othersite.com/about' // FQDN mismatch
+        'target' => 'https://othersite.com/about', // FQDN mismatch
     ];
 
     $router = new TestWebRouter($site);
@@ -158,7 +156,7 @@ it('rejects target URL if target page does not exist on site', function () use (
     $_SERVER['REQUEST_URI'] = '/webmention';
     $_POST = [
         'source' => 'https://external.com/post',
-        'target' => 'https://mysite.com/about' // doesn't exist
+        'target' => 'https://mysite.com/about', // doesn't exist
     ];
 
     $router = new TestWebRouter($site);
@@ -186,7 +184,7 @@ it('rejects target URL if source page does not link to target', function () use 
     $_SERVER['REQUEST_URI'] = '/webmention';
     $_POST = [
         'source' => 'https://external.com/post',
-        'target' => 'https://mysite.com/about'
+        'target' => 'https://mysite.com/about',
     ];
 
     // Source does not contain target link
@@ -224,7 +222,7 @@ it('accepts and verifies valid webmention', function () use ($funcTempDir) {
     $_SERVER['REQUEST_URI'] = '/webmention';
     $_POST = [
         'source' => 'https://external.com/post',
-        'target' => 'https://mysite.com/about'
+        'target' => 'https://mysite.com/about',
     ];
 
     // Source DOES contain target link
@@ -258,14 +256,14 @@ HTML;
     $expectedHash = md5('about');
     $source = 'https://external.com/post';
     $mdFile = $funcTempDir . '/data/microsub/inbox/notifications/' . $expectedHash . '_' . md5($source) . '.md';
-    
+
     expect(file_exists($mdFile))->toBeTrue();
-    
+
     $content = file_get_contents($mdFile);
     preg_match('/^---\s*\n(.*?)\n---\s*\n(.*)$/s', $content, $matches);
     $yamlParser = new \Indieinabox\Support\Yaml();
     $data = $yamlParser->loadString($matches[1]);
-    
+
     expect($data['source'])->toBe($source);
     expect($data['author_name'])->toBe('External Post Title');
     expect(trim($matches[2]))->toContain('I read this great page');
@@ -289,7 +287,7 @@ function setupWebmentionTest(string $funcTempDir, string $sourceHtml): array
     $_SERVER['REQUEST_URI'] = '/webmention';
     $_POST = [
         'source' => 'https://external.com/styled-post',
-        'target' => 'https://mysite.com/about'
+        'target' => 'https://mysite.com/about',
     ];
 
     MockWebmentionHandler::$mockResponses['https://external.com/styled-post'] = $sourceHtml;

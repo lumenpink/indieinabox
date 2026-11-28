@@ -92,7 +92,7 @@ class VersionPublisher
                 '<span class="%s">(%s%d bytes)</span>',
                 $diffClass,
                 $diffSign,
-                $bytesDiff
+                $bytesDiff,
             );
 
             // Radio buttons for diff comparison
@@ -126,7 +126,7 @@ class VersionPublisher
                 (string) ($prev['content'] ?? ''),
                 (string) ($latest['content'] ?? ''),
                 (string) $prev['version'],
-                (string) $latest['version']
+                (string) $latest['version'],
             );
         } elseif ($latest !== null) {
             $preDiffHtml = '<div class="notice-info"><p>Esta é a primeira versão registrada deste documento. Não há revisões anteriores para comparação.</p></div>';
@@ -325,7 +325,7 @@ HTML;
 
         ThemeManager::loadView(
             $fullThemeDir . '/views/' . ($historyPage->metadata->layout ?? 'page') . '.php',
-            $viewVars
+            $viewVars,
         );
         $fullHtml = ob_get_clean();
 
@@ -400,7 +400,7 @@ HTML;
 
             ThemeManager::loadView(
                 $fullThemeDir . '/views/' . ($snapshotPage->metadata->layout ?? 'page') . '.php',
-                $viewVars
+                $viewVars,
             );
             $fullHtml = ob_get_clean();
 

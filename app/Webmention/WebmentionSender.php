@@ -27,7 +27,7 @@ class WebmentionSender
         string $sourceUrl,
         array $frontmatter,
         string $content,
-        ?PDO $db = null
+        ?PDO $db = null,
     ): void {
         $settings = Database::getAllSettings();
         if (empty($settings['webmention_enabled'])) {
@@ -41,14 +41,14 @@ class WebmentionSender
 
         $database = $db ?? Database::getDb();
         $stmt = $database->prepare(
-            'INSERT INTO outgoing_webmentions (source_url, target_url, created_at) VALUES (:source, :target, :time)'
+            'INSERT INTO outgoing_webmentions (source_url, target_url, created_at) VALUES (:source, :target, :time)',
         );
 
         $now = time();
         foreach ($links as $targetUrl) {
             // Check if we already queued this exact pair recently to prevent spam
             $check = $database->prepare(
-                'SELECT id FROM outgoing_webmentions WHERE source_url = ? AND target_url = ?'
+                'SELECT id FROM outgoing_webmentions WHERE source_url = ? AND target_url = ?',
             );
             $check->execute([$sourceUrl, $targetUrl]);
             if ($check->fetch()) {

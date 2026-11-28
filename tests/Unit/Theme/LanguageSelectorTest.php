@@ -166,5 +166,3 @@ test('header.php falls back gracefully to language root when a language link is 
     expect($output)->toContain('href="/en/articles/post-without-es/"')
         ->and($output)->toContain('href="/es/"');
 });
-
-

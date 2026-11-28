@@ -190,7 +190,7 @@ class VersionManager
             }
             file_put_contents(
                 $companionPath,
-                json_encode($history, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+                json_encode($history, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
             );
         }
 

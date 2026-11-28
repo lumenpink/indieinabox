@@ -24,7 +24,7 @@ class AtProtoCardBuilder
     public function __construct(
         ?string $geminiApiKey = null,
         string $geminiModel = 'gemini-3.5-flash',
-        ?callable $geminiTransport = null
+        ?callable $geminiTransport = null,
     ) {
         $this->geminiApiKey = $geminiApiKey ? trim($geminiApiKey) : null;
         $this->geminiModel = trim($geminiModel) ?: 'gemini-3.5-flash';
@@ -52,7 +52,7 @@ class AtProtoCardBuilder
         ?AtProtoClientInterface $client = null,
         ?string $accessJwt = null,
         ?string $pdsUrl = null,
-        ?string $customDescription = null
+        ?string $customDescription = null,
     ): array {
         $description = ($customDescription !== null && $customDescription !== '')
             ? $customDescription
@@ -111,21 +111,21 @@ class AtProtoCardBuilder
         $payload = [
             'system_instruction' => [
                 'parts' => [
-                    ['text' => $systemInstruction]
-                ]
+                    ['text' => $systemInstruction],
+                ],
             ],
             'contents' => [
                 [
                     'role' => 'user',
                     'parts' => [
-                        ['text' => $userPrompt]
-                    ]
-                ]
+                        ['text' => $userPrompt],
+                    ],
+                ],
             ],
             'generationConfig' => [
                 'temperature' => 0.4,
                 'maxOutputTokens' => 80,
-            ]
+            ],
         ];
 
         $jsonPayload = (string) json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
@@ -242,7 +242,7 @@ class AtProtoCardBuilder
         string $filePath,
         AtProtoClientInterface $client,
         string $accessJwt,
-        string $pdsUrl
+        string $pdsUrl,
     ): ?array {
         $data = @file_get_contents($filePath);
         if ($data === false || $data === '') {

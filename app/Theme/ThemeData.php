@@ -75,7 +75,7 @@ class ThemeData
 
         $html = '<meta name="description" content="' . htmlspecialchars($seo['description']) . '">' . "\n";
         $html .= '<link rel="canonical" href="' . htmlspecialchars($pageUrl) . '">' . "\n";
-        
+
         if (!empty($page->shortlink)) {
             $html .= '<link rel="shortlink" href="' . htmlspecialchars($page->shortlink) . '">' . "\n";
         }
@@ -95,7 +95,7 @@ class ThemeData
         $seo = KindHelper::getSeoMetadata($page);
         $baseUrl = rtrim($site->metadata->fqdn ?? '', '/');
         $pageUrl = $baseUrl . '/' . ltrim($page->relpath ?? '', '/');
-        
+
         $imageInfo = pathinfo($seo['image']);
         $ogImage = $imageInfo['dirname'] . '/' . $imageInfo['filename'] . '_1200x630.png';
 
@@ -163,30 +163,30 @@ class ThemeData
             "@type" => $seo['schema_type'],
             "mainEntityOfPage" => [
                 "@type" => "WebPage",
-                "@id" => $pageUrl
+                "@id" => $pageUrl,
             ],
             "headline" => empty($page->title) || $page->title === 'Untitled' ? ($site->metadata->sitename ?? '') : $page->title,
             "description" => $seo['description'],
             "image" => [
                 $img16x9,
                 $img4x3,
-                $img1x1
+                $img1x1,
             ],
             "datePublished" => $page->isodate ?? date('c'),
             "dateModified" => $page->isodate ?? date('c'),
             "author" => [
                 "@type" => "Person",
                 "name" => $site->metadata->author ?? 'Author',
-                "url" => $baseUrl
+                "url" => $baseUrl,
             ],
             "publisher" => [
                 "@type" => "Organization",
                 "name" => $site->metadata->author ?? 'Blog',
                 "logo" => [
                     "@type" => "ImageObject",
-                    "url" => $baseUrl . "/media/default.png"
-                ]
-            ]
+                    "url" => $baseUrl . "/media/default.png",
+                ],
+            ],
         ];
 
         $json = json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
@@ -240,9 +240,9 @@ class ThemeData
             }
         }
 
-        return '<nav class="lang-selector" aria-label="Language selector" style="text-align: center;">' . "\n" .
-               '    [ ' . implode(' &bull; ', $linksHTML) . ' ]' . "\n" .
-               '</nav>' . "\n";
+        return '<nav class="lang-selector" aria-label="Language selector" style="text-align: center;">' . "\n"
+               . '    [ ' . implode(' &bull; ', $linksHTML) . ' ]' . "\n"
+               . '</nav>' . "\n";
     }
 
     /**
@@ -272,14 +272,14 @@ class ThemeData
         $navItems = [];
         $navItems[] = '<a href="' . htmlspecialchars($homeLink) . '">' . Translator::translate('Home') . '</a>';
         $navItems[] = '<a href="' . htmlspecialchars($indexLink) . '">' . Translator::translate('Index') . '</a>';
-        
+
         foreach ($headerLinks as $item) {
             $navItems[] = '<a href="' . htmlspecialchars($item['url']) . '">' . htmlspecialchars($item['label']) . '</a>';
         }
 
-        return '<nav class="top-nav" aria-label="Main navigation" style="text-align: center;">' . "\n" .
-               '    [ ' . implode(' &bull; ', $navItems) . ' ]' . "\n" .
-               '</nav>' . "\n";
+        return '<nav class="top-nav" aria-label="Main navigation" style="text-align: center;">' . "\n"
+               . '    [ ' . implode(' &bull; ', $navItems) . ' ]' . "\n"
+               . '</nav>' . "\n";
     }
 
     /**
@@ -305,7 +305,7 @@ class ThemeData
         $iterable = $pageCollection instanceof Pages ? $pageCollection->all() : (is_iterable($pageCollection) ? $pageCollection : []);
         foreach ($iterable as $p) {
             if ($p instanceof Page && !empty($p->kind)) {
-                $kind = strtolower((string)$p->kind);
+                $kind = strtolower((string) $p->kind);
                 $kindCounts[$kind] = ($kindCounts[$kind] ?? 0) + 1;
             }
         }
@@ -325,7 +325,7 @@ class ThemeData
         $candidates = array_unique(array_merge(array_keys($configuredKinds), array_keys($kindCounts)));
 
         foreach ($candidates as $kind) {
-            $kind = strtolower((string)$kind);
+            $kind = strtolower((string) $kind);
             if (in_array($kind, $systemKinds, true)) {
                 continue;
             }
@@ -367,9 +367,9 @@ class ThemeData
             $linksHTML[] = '<a href="' . htmlspecialchars($relUrl, ENT_QUOTES | ENT_HTML5) . '" class="kind-link kind-link-' . htmlspecialchars($kind, ENT_QUOTES | ENT_HTML5) . '">' . htmlspecialchars($displayLabel, ENT_QUOTES | ENT_HTML5) . '</a>';
         }
 
-        return '<nav class="footer-kinds" aria-label="' . htmlspecialchars(Translator::translate('Post kinds', $lang), ENT_QUOTES | ENT_HTML5) . '" style="text-align: center; margin-bottom: 0.5rem;">' . "\n" .
-               '    [ ' . implode(' &bull; ', $linksHTML) . ' ]' . "\n" .
-               '</nav>' . "\n";
+        return '<nav class="footer-kinds" aria-label="' . htmlspecialchars(Translator::translate('Post kinds', $lang), ENT_QUOTES | ENT_HTML5) . '" style="text-align: center; margin-bottom: 0.5rem;">' . "\n"
+               . '    [ ' . implode(' &bull; ', $linksHTML) . ' ]' . "\n"
+               . '</nav>' . "\n";
     }
 
     /**
@@ -392,9 +392,9 @@ class ThemeData
         $linksHTML[] = '<a href="' . htmlspecialchars($page->relpath) . 'rss.xml">RSS</a>';
         $linksHTML[] = '<a href="' . htmlspecialchars($page->relpath) . 'atom.xml">ATOM</a>';
 
-        return '<nav class="footer-links" aria-label="Footer navigation" style="text-align: center;">' . "\n" .
-               '    ' . implode(' | ', $linksHTML) . "\n" .
-               '</nav>' . "\n";
+        return '<nav class="footer-links" aria-label="Footer navigation" style="text-align: center;">' . "\n"
+               . '    ' . implode(' | ', $linksHTML) . "\n"
+               . '</nav>' . "\n";
     }
 
     /**
@@ -414,7 +414,7 @@ class ThemeData
         ?string $version = null,
         ?string $timestamp = null,
         ?string $license = 'Apache-2.0',
-        ?string $licenseUrl = 'https://codeberg.org/indieinabox/indieinabox/src/branch/main/LICENSE'
+        ?string $licenseUrl = 'https://codeberg.org/indieinabox/indieinabox/src/branch/main/LICENSE',
     ): string {
         $appName = $appName ?? 'IndieInABox';
         $version = $version ?? \Indieinabox\Core\Version::get();
@@ -498,10 +498,10 @@ class ThemeData
 
         $dirAttr = ($lang === 'ar') ? ' dir="rtl"' : '';
 
-        return '<div class="footer-canonical"' . $dirAttr . ">\n" .
-               '    <div class="footer-line footer-line-identity">' . $line1 . "</div>\n" .
-               '    <div class="footer-line footer-line-metadata">' . $line2 . "</div>\n" .
-               '</div>';
+        return '<div class="footer-canonical"' . $dirAttr . ">\n"
+               . '    <div class="footer-line footer-line-identity">' . $line1 . "</div>\n"
+               . '    <div class="footer-line footer-line-metadata">' . $line2 . "</div>\n"
+               . '</div>';
     }
 
     /**
@@ -614,7 +614,7 @@ class ThemeData
         Site $site,
         ?string $currentLang = null,
         int $minFontSizePercent = 85,
-        int $maxFontSizePercent = 180
+        int $maxFontSizePercent = 180,
     ): string {
         $tagData = self::getTagCloudData($pages, $currentLang);
         if (empty($tagData)) {
@@ -639,7 +639,7 @@ class ThemeData
                 $size,
                 $count,
                 $count,
-                $tagLabel
+                $tagLabel,
             );
         }
 
@@ -648,4 +648,3 @@ class ThemeData
             . "\n</div>\n";
     }
 }
-

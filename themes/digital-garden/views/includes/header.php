@@ -2,6 +2,7 @@
 /** @var \Indieinabox\Page\Page $page */
 /** @var \Indieinabox\Site\Site $site */
 use Indieinabox\Theme\ThemeData;
+
 $activeLangLinks = $langLinks ?? ($GLOBALS['langLinks'] ?? null);
 $activeHeaderLinks = $headerLinks ?? ($GLOBALS['headerLinks'] ?? []);
 ?>

@@ -9,7 +9,6 @@ use Indieinabox\AtProto\BskySyndicationService;
 use Indieinabox\Console\Commands\BskyCommand;
 use Indieinabox\Core\Database;
 use Indieinabox\Http\WebRouter;
-use Indieinabox\Page\Page;
 use Indieinabox\Site\Paths;
 use Indieinabox\Site\Site;
 use Indieinabox\Support\FileUtils;
@@ -158,7 +157,7 @@ describe('AtProtoClient', function () {
             'app.bsky.feed.post',
             ['text' => 'Hello world!'],
             'mock-jwt',
-            'https://bsky.social'
+            'https://bsky.social',
         );
 
         expect($res['uri'])->toBe('at://did:plc:alice123/app.bsky.feed.post/3kabc123');
@@ -212,11 +211,11 @@ describe('AtProtoCardBuilder', function () {
                         [
                             'content' => [
                                 'parts' => [
-                                    ['text' => 'Um resumo cativante e conciso gerado pela Gemini para o card do Bluesky.']
-                                ]
-                            ]
-                        ]
-                    ]
+                                    ['text' => 'Um resumo cativante e conciso gerado pela Gemini para o card do Bluesky.'],
+                                ],
+                            ],
+                        ],
+                    ],
                 ]),
                 'error' => '',
             ];
@@ -233,7 +232,7 @@ describe('AtProtoCardBuilder', function () {
         $card = $builder->build(
             'https://lumen.pink/articles/federation.html',
             'Federation in IndieInABox',
-            'Full article text here detailing the AT Protocol architecture.'
+            'Full article text here detailing the AT Protocol architecture.',
         );
 
         expect($card['$type'])->toBe('app.bsky.embed.external');
@@ -390,4 +389,3 @@ describe('CreatePostCommandHandler auto-syndication', function () {
         expect(file_exists($res['file_path']))->toBeTrue();
     });
 });
-

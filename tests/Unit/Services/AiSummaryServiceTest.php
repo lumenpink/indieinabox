@@ -80,13 +80,13 @@ MD;
                     [
                         'content' => [
                             'parts' => [
-                                ['text' => 'Uma nota reflexiva sobre cultivar jardins digitais e descentralização.']
-                            ]
-                        ]
-                    ]
-                ]
+                                ['text' => 'Uma nota reflexiva sobre cultivar jardins digitais e descentralização.'],
+                            ],
+                        ],
+                    ],
+                ],
             ]),
-            'error' => ''
+            'error' => '',
         ];
     };
 

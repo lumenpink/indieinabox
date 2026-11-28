@@ -6,7 +6,6 @@ namespace Tests\Unit\Services;
 
 use Indieinabox\Core\Database;
 use Indieinabox\Services\FollowService;
-use PDO;
 
 beforeEach(function () {
     Database::disconnect();
@@ -40,7 +39,7 @@ test('FollowService manages followers and checks status', function () {
     $added = $service->addFollower(
         'https://mastodon.social/users/alice',
         'https://mastodon.social/users/alice/inbox',
-        'https://mastodon.social/inbox'
+        'https://mastodon.social/inbox',
     );
     expect($added)->toBeTrue();
     expect($service->isFollower('https://mastodon.social/users/alice'))->toBeTrue();
@@ -65,19 +64,19 @@ test('FollowService returns deduplicated distinct inboxes prioritizing shared in
     $service->addFollower(
         'https://mastodon.social/users/alice',
         'https://mastodon.social/users/alice/inbox',
-        'https://mastodon.social/inbox'
+        'https://mastodon.social/inbox',
     );
     $service->addFollower(
         'https://mastodon.social/users/bob',
         'https://mastodon.social/users/bob/inbox',
-        'https://mastodon.social/inbox'
+        'https://mastodon.social/inbox',
     );
 
     // User without shared inbox
     $service->addFollower(
         'https://other.example/users/carol',
         'https://other.example/users/carol/inbox',
-        null
+        null,
     );
 
     $distinctInboxes = $service->getDistinctInboxes();

@@ -37,7 +37,7 @@ class PagePublisher
         Site $site,
         Pages $pages,
         ?TaxonomyServiceInterface $taxonomyService = null,
-        ?InteractionRepositoryInterface $interactionRepo = null
+        ?InteractionRepositoryInterface $interactionRepo = null,
     ) {
         $this->site = $site;
         $this->pages = $pages;
@@ -134,7 +134,7 @@ class PagePublisher
             $destination = preg_replace(
                 '/^' . preg_quote($contentDirPrefix, '/') . '(\/|\\\\' . preg_quote(DIRECTORY_SEPARATOR, '/') . '|$)/',
                 '',
-                $destination
+                $destination,
             );
         }
         $destination = trim((string) $destination, DIRECTORY_SEPARATOR);
@@ -209,7 +209,7 @@ class PagePublisher
                 : ($base . DIRECTORY_SEPARATOR . $themeDir);
             ThemeManager::loadView(
                 $fullThemeDir . '/views/' . $page->metadata->layout . '.php',
-                $viewVars
+                $viewVars,
             );
             $fileContent = ob_get_clean();
 
@@ -239,7 +239,7 @@ class PagePublisher
                 $fqdn,
                 $page->content->content,
                 $title,
-                $metadataArray
+                $metadataArray,
             );
 
             $jsonDestination = dirname($destinationFile) . DIRECTORY_SEPARATOR . 'index.json';
@@ -262,7 +262,7 @@ class PagePublisher
                 $viewVars['page'] = $interactionsPage;
                 ThemeManager::loadView(
                     $base . DIRECTORY_SEPARATOR . $themeDir . '/views/interactions_page.php',
-                    $viewVars
+                    $viewVars,
                 );
                 $interactionsContent = ob_get_clean();
 
@@ -344,7 +344,7 @@ class PagePublisher
             $viewVars['page'] = $replyPage;
             ThemeManager::loadView(
                 $base . DIRECTORY_SEPARATOR . $themeDir . '/views/interaction_reply.php',
-                $viewVars
+                $viewVars,
             );
             $replyContent = ob_get_clean();
 
@@ -505,7 +505,7 @@ class PagePublisher
             $destination = preg_replace(
                 '/^' . preg_quote($contentDirPrefix, '/') . '(\/|\\\\' . preg_quote(DIRECTORY_SEPARATOR, '/') . '|$)/',
                 '',
-                $destination
+                $destination,
             );
         }
         $destination = trim((string) $destination, DIRECTORY_SEPARATOR);
@@ -592,7 +592,7 @@ class PagePublisher
             $destination = preg_replace(
                 '/^' . preg_quote($contentDirPrefix, '/') . '(\/|\\\\' . preg_quote(DIRECTORY_SEPARATOR, '/') . '|$)/',
                 '',
-                $destination
+                $destination,
             );
         }
         $destination = trim((string) $destination, DIRECTORY_SEPARATOR);
@@ -923,10 +923,10 @@ class PagePublisher
         }
 
         // 3. Sort links: numbered first, then alphabetically
-        $sortFn = /**
+        $sortFn /**
          * @psalm-return int<-1, 1>
          */
-        function ($a, $b): int {
+        = function ($a, $b): int {
             $orderA = $a['order'] ?? PHP_INT_MAX;
             $orderB = $b['order'] ?? PHP_INT_MAX;
 
@@ -950,7 +950,7 @@ class PagePublisher
 
         return [
             'header' => $headerLinks,
-            'footer' => $footerLinks
+            'footer' => $footerLinks,
         ];
     }
 

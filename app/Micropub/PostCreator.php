@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Indieinabox\Micropub;
 
-use Indieinabox\Commands\CreatePostCommand;
-use Indieinabox\Commands\Handlers\CreatePostCommandHandler;
-use Indieinabox\Repositories\Contracts\ContentRepositoryInterface;
 use Indieinabox\Site\Site;
 
 /**
@@ -44,7 +41,7 @@ class PostCreator
     public static function create(
         Site $site,
         array $input,
-        ?\Indieinabox\Repositories\Contracts\ContentRepositoryInterface $contentRepo = null
+        ?\Indieinabox\Repositories\Contracts\ContentRepositoryInterface $contentRepo = null,
     ): array {
         $handler = new \Indieinabox\Commands\Handlers\CreatePostCommandHandler($contentRepo);
         return $handler->handle(new \Indieinabox\Commands\CreatePostCommand($site, $input));

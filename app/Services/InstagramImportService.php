@@ -1,10 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Indieinabox\Services;
 
 use Indieinabox\Site\Site;
-use Throwable;
 
 class InstagramImportService
 {
@@ -16,7 +16,7 @@ class InstagramImportService
     public function __construct(Site $site)
     {
         $this->site = $site;
-        $configContentDir = (string)($site->config['contentdir'] ?? '../content');
+        $configContentDir = (string) ($site->config['contentdir'] ?? '../content');
         if (str_starts_with($configContentDir, '/')) {
             $this->contentDir = rtrim($configContentDir, '/');
         } else {
@@ -39,11 +39,13 @@ class InstagramImportService
 
         $state = [];
         if (file_exists($this->stateFile)) {
-            $state = json_decode((string)file_get_contents($this->stateFile), true) ?: [];
+            $state = json_decode((string) file_get_contents($this->stateFile), true) ?: [];
         }
 
         $folders = @scandir($this->metaInboxDir);
-        if (!$folders) return;
+        if (!$folders) {
+            return;
+        }
 
         $targetFotosDir = $this->contentDir . '/fotos';
         if (!is_dir($targetFotosDir) && is_dir($this->contentDir . '/97_floranda/fotos')) {
@@ -66,17 +68,21 @@ class InstagramImportService
             // Processa posts.json
             foreach (['your_instagram_activity/media/posts.json', 'your_instagram_activity/media/posts_1.json'] as $rel) {
                 $pPath = $folderPath . '/' . $rel;
-                if (!file_exists($pPath)) continue;
+                if (!file_exists($pPath)) {
+                    continue;
+                }
 
-                $data = json_decode((string)file_get_contents($pPath), true);
-                if (!is_array($data)) continue;
+                $data = json_decode((string) file_get_contents($pPath), true);
+                if (!is_array($data)) {
+                    continue;
+                }
 
                 $posts = isset($data['label_values']) ? [$data] : (isset($data[0]) ? $data : [$data]);
 
                 foreach ($posts as $post) {
                     $mediaList = $post['media'] ?? [];
                     $caption = $this->decodeMetaText($post['title'] ?? '');
-                    $ts = (int)($post['creation_timestamp'] ?? 0);
+                    $ts = (int) ($post['creation_timestamp'] ?? 0);
 
                     // Novo formato Meta: label_values
                     if (isset($post['label_values']) && is_array($post['label_values'])) {
@@ -89,27 +95,37 @@ class InstagramImportService
                                 $caption = $this->decodeMetaText($lv['value']);
                             }
                             if ($label === 'Creation time' && !empty($lv['timestamp_value'])) {
-                                if ($ts <= 0) $ts = (int)$lv['timestamp_value'];
+                                if ($ts <= 0) {
+                                    $ts = (int) $lv['timestamp_value'];
+                                }
                             }
                         }
                     }
 
-                    if (empty($mediaList)) continue;
+                    if (empty($mediaList)) {
+                        continue;
+                    }
                     if ($ts <= 0 && isset($mediaList[0]['creation_timestamp'])) {
-                        $ts = (int)$mediaList[0]['creation_timestamp'];
+                        $ts = (int) $mediaList[0]['creation_timestamp'];
                     }
                     if ($caption === '' && isset($mediaList[0]['title'])) {
                         $caption = $this->decodeMetaText($mediaList[0]['title']);
                     }
-                    if ($ts <= 0) continue;
+                    if ($ts <= 0) {
+                        continue;
+                    }
 
                     // URIs de mídia
                     $uris = [];
                     foreach ($mediaList as $m) {
                         $u = $m['uri'] ?? '';
-                        if ($u !== '') $uris[] = $u;
+                        if ($u !== '') {
+                            $uris[] = $u;
+                        }
                     }
-                    if (empty($uris)) continue;
+                    if (empty($uris)) {
+                        continue;
+                    }
 
                     // Ignorar se nenhum dos arquivos de mídia existir no disco
                     $availableSrcFiles = [];
@@ -182,7 +198,7 @@ class InstagramImportService
                     $state[$id] = [
                         'timestamp' => $ts,
                         'path' => $mdFile,
-                        'imported_at' => time()
+                        'imported_at' => time(),
                     ];
                 }
             }
@@ -194,7 +210,9 @@ class InstagramImportService
 
     private function decodeMetaText(?string $text): string
     {
-        if ($text === null || $text === '') return '';
+        if ($text === null || $text === '') {
+            return '';
+        }
         $converted = @mb_convert_encoding($text, 'ISO-8859-1', 'UTF-8');
         if ($converted !== false && mb_check_encoding($converted, 'UTF-8')) {
             return $converted;

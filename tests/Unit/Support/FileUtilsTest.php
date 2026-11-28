@@ -10,9 +10,9 @@ it('recursively sorts array keys case-insensitively', function () {
         'b' => [
             'delta' => 4,
             'Alpha' => 1,
-            'charlie' => 3
+            'charlie' => 3,
         ],
-        'A' => 2
+        'A' => 2,
     ];
 
     FileUtils::recursiveKsort($array);

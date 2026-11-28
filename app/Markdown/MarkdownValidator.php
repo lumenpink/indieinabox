@@ -14,9 +14,8 @@ class ValidationError implements \JsonSerializable
 {
     public function __construct(
         public int $line,
-        public string $message
-    ) {
-    }
+        public string $message,
+    ) {}
 
     /**
      * @return array<string, mixed>
@@ -36,9 +35,8 @@ class ValidationWarning implements \JsonSerializable
 {
     public function __construct(
         public int $line,
-        public string $message
-    ) {
-    }
+        public string $message,
+    ) {}
 
     /**
      * @return array<string, mixed>
@@ -64,9 +62,8 @@ class ValidationResult implements \JsonSerializable
     public function __construct(
         public bool $isValid,
         public array $errors,
-        public array $warnings
-    ) {
-    }
+        public array $warnings,
+    ) {}
 
     /**
      * @return array<string, mixed>
@@ -133,7 +130,7 @@ class MarkdownValidator
             if ($closingLineIndex === -1) {
                 $errors[] = new ValidationError(
                     1,
-                    "Front-matter block opened but not closed (missing closing '---')."
+                    "Front-matter block opened but not closed (missing closing '---').",
                 );
             } else {
                 // Verify YAML key-value syntax inside the block
@@ -155,7 +152,7 @@ class MarkdownValidator
                     if (strpos($contentOnly, ':') === false) {
                         $errors[] = new ValidationError(
                             $i + 1,
-                            "Invalid YAML key-value format inside front-matter."
+                            "Invalid YAML key-value format inside front-matter.",
                         );
                     }
                 }
@@ -176,7 +173,7 @@ class MarkdownValidator
             if (preg_match('/^(#{1,6})([^#\s\n].*)$/', $line)) {
                 $warnings[] = new ValidationWarning(
                     $i + 1,
-                    "Heading delimiter is glued to text (missing space after '#')."
+                    "Heading delimiter is glued to text (missing space after '#').",
                 );
             }
 
@@ -222,7 +219,7 @@ class MarkdownValidator
         string $text,
         int $startLine,
         array &$errors,
-        array &$warnings
+        array &$warnings,
     ): void {
         $len = strlen($text);
         $i = 0;
@@ -351,4 +348,3 @@ class MarkdownValidator
  * Test block (only runs when script is executed directly from CLI)
  * --------------------------------------------------------------------------
  */
-

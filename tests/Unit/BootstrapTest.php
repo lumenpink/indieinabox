@@ -30,7 +30,7 @@ it('handles checkVersion failure in CLI mode', function () {
         $exitHandler,
         null,
         null,
-        $outputHandler
+        $outputHandler,
     );
 
     expect($exitedWith)->toBe(1);
@@ -59,7 +59,7 @@ it('handles checkVersion failure in Web SAPI mode', function () {
         'fpm-fcgi',
         $exitHandler,
         $headerHandler,
-        $echoHandler
+        $echoHandler,
     );
 
     expect($exitedWith)->toBe(1);
@@ -148,7 +148,7 @@ it('loads valid configuration with data_dir', function () {
 
     file_put_contents(
         $tempDir . '/.config.php',
-        "<?php return ['data_dir' => '{$tempDir}/data', 'db_path' => '{$tempDir}/data/test.sqlite'];"
+        "<?php return ['data_dir' => '{$tempDir}/data', 'db_path' => '{$tempDir}/data/test.sqlite'];",
     );
 
     $config = Bootstrap::loadConfig($tempDir, 'cli');
@@ -166,7 +166,7 @@ it('falls back to dirname(db_path) when data_dir is missing in config', function
 
     file_put_contents(
         $tempDir . '/.config.php',
-        "<?php return ['db_path' => '{$tempDir}/legacy/db.sqlite'];"
+        "<?php return ['db_path' => '{$tempDir}/legacy/db.sqlite'];",
     );
 
     $config = Bootstrap::loadConfig($tempDir, 'cli');

@@ -26,7 +26,7 @@ class HttpSignature
         string $method,
         string $url,
         string $body = '',
-        array $additionalHeaders = []
+        array $additionalHeaders = [],
     ): array {
         $parsedUrl = parse_url($url);
         $host = $parsedUrl['host'];
@@ -36,7 +36,7 @@ class HttpSignature
         }
 
         $date = gmdate('D, d M Y H:i:s T');
-        
+
         $headers = [
             '(request-target)' => strtolower($method) . ' ' . $path,
             'host' => $host,
@@ -53,7 +53,7 @@ class HttpSignature
         }
 
         $signedHeaders = implode(' ', array_keys($headers));
-        
+
         $signatureString = '';
         foreach ($headers as $k => $v) {
             if ($signatureString !== '') {
@@ -69,15 +69,15 @@ class HttpSignature
             'keyId="%s",algorithm="rsa-sha256",headers="%s",signature="%s"',
             $keyId,
             $signedHeaders,
-            $signatureBase64
+            $signatureBase64,
         );
 
         $resultHeaders = [
             'Host' => $host,
             'Date' => $date,
-            'Signature' => $sigHeader
+            'Signature' => $sigHeader,
         ];
-        
+
         if (isset($headers['digest'])) {
             $resultHeaders['Digest'] = $headers['digest'];
         }

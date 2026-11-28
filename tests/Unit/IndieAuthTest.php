@@ -17,7 +17,7 @@ afterEach(function () use ($unitTempDir) {
     if (is_dir($unitTempDir)) {
         $files = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($unitTempDir, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($files as $fileinfo) {
             $todo = ($fileinfo->isDir() && !$fileinfo->isLink()) ? 'rmdir' : 'unlink';

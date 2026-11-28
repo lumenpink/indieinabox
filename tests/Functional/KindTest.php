@@ -16,7 +16,7 @@ beforeEach(function () {
         null,
         null,
         new Localization('en'),
-        null
+        null,
     );
 
     $backupKindspath = $kindspath ?? null;
@@ -24,7 +24,7 @@ beforeEach(function () {
         $kindspath = [
             "article" => ["artigos", "articles", "articulos"],
             "note" => ["notes", "notas"],
-            "photo" => ["fotos", "photos"]
+            "photo" => ["fotos", "photos"],
         ];
     }
 });

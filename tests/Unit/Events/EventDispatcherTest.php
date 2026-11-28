@@ -43,7 +43,7 @@ describe('EventDispatcher', function () {
             '/path/to/notes/2026-09-16.md',
             'note',
             null,
-            'Hello IndieWeb!'
+            'Hello IndieWeb!',
         );
 
         $returned = $dispatcher->dispatch($event);
@@ -72,7 +72,7 @@ describe('EventDispatcher', function () {
         $event = new FollowActivityReceivedEvent(
             'https://remote.social/users/alice',
             'https://remote.social/users/alice/inbox',
-            'Follow'
+            'Follow',
         );
 
         $dispatcher->dispatch($event);
@@ -91,7 +91,7 @@ describe('EventDispatcher', function () {
         $webmentionEvent = new WebmentionReceivedEvent(
             'https://example.com/mention',
             'https://myblog.com/post-1',
-            'like'
+            'like',
         );
 
         $dispatcher->dispatch($webmentionEvent);
@@ -117,7 +117,7 @@ describe('EventDispatcher', function () {
             '/path/to/test.md',
             'article',
             'Test Title',
-            'Body text'
+            'Body text',
         );
 
         $dispatcher->dispatch($event);
@@ -139,7 +139,7 @@ describe('EventDispatcher', function () {
             $tempDir . '/public_gopher',
             $tempDir . '/public_media',
             'content',
-            'resources'
+            'resources',
         );
         $site = new Site(null, $paths);
 

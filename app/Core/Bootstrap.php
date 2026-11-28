@@ -25,7 +25,7 @@ class Bootstrap
         ?callable $exitHandler = null,
         ?callable $headerHandler = null,
         ?callable $echoHandler = null,
-        ?callable $outputHandler = null
+        ?callable $outputHandler = null,
     ): bool {
         if ($versionId >= 80200) {
             return true;
@@ -198,7 +198,7 @@ class Bootstrap
         ?callable $exitHandler = null,
         ?callable $installHandler = null,
         ?callable $dieHandler = null,
-        ?callable $outputHandler = null
+        ?callable $outputHandler = null,
     ): array {
         $configFile = $baseDir . '/.config.php';
 
@@ -220,7 +220,7 @@ class Bootstrap
                     // @codeCoverageIgnoreStart
                     file_put_contents(
                         'php://stderr',
-                        "\033[31;1m" . $errorMsg . "\033[0m\n"
+                        "\033[31;1m" . $errorMsg . "\033[0m\n",
                     );
                     // @codeCoverageIgnoreEnd
                 }
@@ -253,7 +253,7 @@ class Bootstrap
         $dbConfig = require $configFile;
         if (!is_array($dbConfig) || !isset($dbConfig['data_dir'])) {
             if (is_array($dbConfig) && isset($dbConfig['db_path'])) {
-                $dbConfig['data_dir'] = dirname((string)$dbConfig['db_path']);
+                $dbConfig['data_dir'] = dirname((string) $dbConfig['db_path']);
             } else {
                 if ($dieHandler !== null) {
                     $dieHandler("Error: Invalid .config.php format. Missing 'data_dir'.");
@@ -282,11 +282,11 @@ class Bootstrap
         }
 
         try {
-            $dataDir = (string)($dbConfig['data_dir'] ?? '');
+            $dataDir = (string) ($dbConfig['data_dir'] ?? '');
             $dbPath = $dataDir . '/.indieinabox.sqlite';
 
-            if (isset($dbConfig['db_path']) && file_exists((string)$dbConfig['db_path'])) {
-                $dbPath = (string)$dbConfig['db_path'];
+            if (isset($dbConfig['db_path']) && file_exists((string) $dbConfig['db_path'])) {
+                $dbPath = (string) $dbConfig['db_path'];
             } elseif (file_exists($dataDir . '/indieinabox.sqlite')) {
                 $dbPath = $dataDir . '/indieinabox.sqlite';
             }

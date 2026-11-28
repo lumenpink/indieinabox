@@ -16,14 +16,14 @@ beforeEach(function () {
             'content_dir' => 'articles',
             'has_title' => true,
             'show_on_home' => true,
-            'title' => ['en' => 'Articles']
+            'title' => ['en' => 'Articles'],
         ],
         'note' => [
             'content_dir' => 'notes',
             'has_title' => false,
             'show_on_home' => true,
-            'title' => ['en' => 'Notes']
-        ]
+            'title' => ['en' => 'Notes'],
+        ],
     ];
     Container::getInstance()->instance(Site::class, $this->site);
 });
@@ -50,12 +50,12 @@ it('classifies page kinds correctly', function () {
         null,
         null,
         new Localization('en'),
-        null
+        null,
     );
     $kindspath = [
         "article" => ["artigos", "articles", "articulos"],
         "note" => ["notes", "notas"],
-        "photo" => ["fotos", "photos"]
+        "photo" => ["fotos", "photos"],
     ];
 
     $pageArray = ['kind' => 'recipe', 'slug' => 'recipes/cake', 'lang' => 'en'];
@@ -99,7 +99,7 @@ it('renders recent posts via listposts using container pages', function () {
         'title' => 'Test Note',
         'lang' => 'en',
         'date' => time(),
-        'content' => 'Hello test note'
+        'content' => 'Hello test note',
     ]);
     $pages->add($page1);
 

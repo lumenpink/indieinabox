@@ -21,7 +21,7 @@ class FlowerbedGroupService implements FlowerbedGroupInterface
     public function __construct(
         Site $site,
         ActivityPubRepositoryInterface $repository,
-        KeyManager $keyManager
+        KeyManager $keyManager,
     ) {
         $this->site = $site;
         $this->repository = $repository;
@@ -94,7 +94,7 @@ class FlowerbedGroupService implements FlowerbedGroupInterface
 
                 $this->repository->enqueueOutbox(
                     json_encode($accept, JSON_UNESCAPED_SLASHES),
-                    $sharedInbox ?? $inboxUrl
+                    $sharedInbox ?? $inboxUrl,
                 );
 
                 return ['status' => 202, 'body' => ['status' => 'accepted', 'group' => $groupUri]];

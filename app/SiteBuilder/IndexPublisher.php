@@ -29,7 +29,7 @@ class IndexPublisher
     public function __construct(
         Site $site,
         PagePublisher $pagePublisher,
-        ?TaxonomyServiceInterface $taxonomyService = null
+        ?TaxonomyServiceInterface $taxonomyService = null,
     ) {
         $this->site = $site;
         $this->pagePublisher = $pagePublisher;
@@ -85,7 +85,7 @@ class IndexPublisher
                 'content' => '',
                 'rawBody' => '',
                 'lang' => $lang,
-                'kind' => 'generic'
+                'kind' => 'generic',
             ]);
 
             $this->pagePublisher->publish($sitemapPage);
@@ -107,7 +107,7 @@ class IndexPublisher
 
         $allKinds = array_unique(array_merge(
             array_keys($this->site->config['kinds'] ?? []),
-            array_keys($pagesByKind)
+            array_keys($pagesByKind),
         ));
 
         foreach ($allKinds as $kind) {
@@ -167,7 +167,7 @@ class IndexPublisher
                 $this->site->twtxt->hubs,
                 $this->site->metadata->fqdn,
                 $cacheDir,
-                false
+                false,
             );
         }
 
@@ -178,7 +178,7 @@ class IndexPublisher
             'slug' => 'timeline/',
             'date' => time(),
             'content' => '',
-            'originalcontent' => ''
+            'originalcontent' => '',
         ]);
 
         $themeDir = $this->site->paths->themeDir ?? 'theme';
@@ -268,7 +268,7 @@ class IndexPublisher
                     'content' => '',
                     'rawBody' => '',
                     'lang' => $lang,
-                    'kind' => $targetKind
+                    'kind' => $targetKind,
                 ]);
 
                 $monthContent = '';
@@ -310,7 +310,7 @@ class IndexPublisher
                 'content' => '',
                 'rawBody' => '',
                 'lang' => $lang,
-                'kind' => $targetKind
+                'kind' => $targetKind,
             ]);
 
             $indexContent = '';
@@ -409,7 +409,7 @@ class IndexPublisher
                     'rawBody' => '',
                     'content' => '',
                     'lang'    => $lang,
-                    'kind'    => $targetKind
+                    'kind'    => $targetKind,
                 ]);
 
                 $content = '<ul style="list-style-type: none; padding-left: 0;">';
@@ -533,7 +533,7 @@ class IndexPublisher
                         'content' => '',
                         'rawBody' => '',
                         'lang' => $lang,
-                        'kind' => 'generic'
+                        'kind' => 'generic',
                     ]);
 
                     $termContent = '<ul style="list-style-type: none; padding-left: 0;">' . "\n";
@@ -588,7 +588,7 @@ class IndexPublisher
                 'content' => $globalContent,
                 'rawBody' => $globalRaw,
                 'lang' => $lang,
-                'kind' => 'generic'
+                'kind' => 'generic',
             ]);
 
             $this->pagePublisher->publish($globalPage);
@@ -797,8 +797,12 @@ class IndexPublisher
 
             // Sort sections: letters A-Z, then #
             uksort($sections, function ($a, $b) {
-                if ($a === '#') return 1;
-                if ($b === '#') return -1;
+                if ($a === '#') {
+                    return 1;
+                }
+                if ($b === '#') {
+                    return -1;
+                }
                 return strcmp($a, $b);
             });
 

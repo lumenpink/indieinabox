@@ -54,7 +54,7 @@ class Metadata
         string $author = "Me",
         string $defaultTitle = "Untitled",
         string $fqdn = "http://localhost:8080",
-        string $description = "My Site Description"
+        string $description = "My Site Description",
     ) {
         $this->sitename = $sitename;
         $this->author = $author;

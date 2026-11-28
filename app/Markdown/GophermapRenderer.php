@@ -109,7 +109,7 @@ class GophermapRenderer implements RendererInterface
         if ($node instanceof ParagraphNode) {
             $text = '';
             $currentTextGroup = '';
-            
+
             foreach ($node->children as $child) {
                 if ($child instanceof ImageNode) {
                     if ($currentTextGroup !== '') {
@@ -124,14 +124,14 @@ class GophermapRenderer implements RendererInterface
                     $currentTextGroup .= $this->renderNode($child);
                 }
             }
-            
+
             if ($currentTextGroup !== '') {
                 $wrapped = wordwrap($currentTextGroup, 70, "\n");
                 foreach (explode("\n", $wrapped) as $line) {
                     $text .= $this->formatLine('i', $line);
                 }
             }
-            
+
             return $text . $this->formatLine('i', '');
         }
 
@@ -175,7 +175,7 @@ class GophermapRenderer implements RendererInterface
             $this->links[] = [
                 'type' => '0',
                 'label' => $node->label,
-                'target' => $target
+                'target' => $target,
             ];
             return $node->label;
         }
@@ -196,7 +196,7 @@ class GophermapRenderer implements RendererInterface
             $this->links[] = [
                 'type' => $type,
                 'label' => $node->label,
-                'target' => $target
+                'target' => $target,
             ];
             return $node->label;
         }

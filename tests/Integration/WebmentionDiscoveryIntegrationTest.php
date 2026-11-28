@@ -18,7 +18,7 @@ class WebmentionDiscoveryIntegrationTest extends TestCase
         if (file_exists($this->dbPath)) {
             unlink($this->dbPath);
         }
-        
+
         // Connect to test database and run migrations automatically
         Database::connect($this->dbPath);
     }

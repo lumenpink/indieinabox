@@ -43,7 +43,7 @@ class Content
         string $content = "Hello World",
         string $originalcontent = "Hello World",
         array $images = [],
-        ?string $rawBody = null
+        ?string $rawBody = null,
     ) {
         $this->content = $content;
         $this->originalcontent = $originalcontent;

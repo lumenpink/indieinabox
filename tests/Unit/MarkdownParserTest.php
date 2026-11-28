@@ -31,7 +31,7 @@ beforeEach(function () {
         $fileProcessor,
         $contentProcessor,
         $languageProcessor,
-        $this->site
+        $this->site,
     );
 
     global $site;
@@ -39,8 +39,8 @@ beforeEach(function () {
     $this->site->config['kinds'] = [
         'article' => [
             'content_dir' => 'articles',
-            'folder' => ['en' => 'articles', 'pt' => 'artigos', 'es' => 'articulos']
-        ]
+            'folder' => ['en' => 'articles', 'pt' => 'artigos', 'es' => 'articulos'],
+        ],
     ];
 });
 

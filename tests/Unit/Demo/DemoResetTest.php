@@ -88,7 +88,7 @@ it('resets the demo environment, rolling back database and content changes', fun
 
 it('reports demo sandbox status and determines when rollback is due', function () {
     $service = new DemoService($this->site);
-    
+
     // Before seeding or demo mode
     expect($service->shouldReset())->toBeFalse();
 

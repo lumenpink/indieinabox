@@ -99,7 +99,7 @@ class ThemeStarterService
     public static function installOfficialTheme(
         string $slug,
         ?string $targetThemesDir = null,
-        ?string $baseDir = null
+        ?string $baseDir = null,
     ): array {
         $slug = strtolower(trim($slug));
         $sourceDir = self::getStartersSourceDir($baseDir) . DIRECTORY_SEPARATOR . $slug;
@@ -183,7 +183,7 @@ class ThemeStarterService
     public static function createZipPackage(
         string $slug,
         ?string $outputZipPath = null,
-        ?string $baseDir = null
+        ?string $baseDir = null,
     ): ?string {
         $slug = strtolower(trim($slug));
         $sourceDir = self::getStartersSourceDir($baseDir) . DIRECTORY_SEPARATOR . $slug;
@@ -206,7 +206,7 @@ class ThemeStarterService
                 if (is_dir($sourceDir)) {
                     $files = new \RecursiveIteratorIterator(
                         new \RecursiveDirectoryIterator($sourceDir, \RecursiveDirectoryIterator::SKIP_DOTS),
-                        \RecursiveIteratorIterator::SELF_FIRST
+                        \RecursiveIteratorIterator::SELF_FIRST,
                     );
 
                     foreach ($files as $file) {
@@ -236,7 +236,7 @@ class ThemeStarterService
                 'cd %s && zip -q -r %s %s 2>&1',
                 escapeshellarg($parentDir),
                 escapeshellarg($destZip),
-                escapeshellarg($slug)
+                escapeshellarg($slug),
             );
             exec($cmd, $out, $ret);
 
@@ -257,7 +257,7 @@ class ThemeStarterService
     {
         $iterator = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator($source, \RecursiveDirectoryIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::SELF_FIRST
+            \RecursiveIteratorIterator::SELF_FIRST,
         );
 
         foreach ($iterator as $item) {

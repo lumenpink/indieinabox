@@ -43,7 +43,7 @@ class ShortlinkService
     public function getShortlink(Page $page, string $fqdn, array $config, bool $isDev = false): string|false
     {
         $url = rtrim($fqdn, '/') . '/' . ltrim($page->slug, '/');
-        
+
         $localHash = rtrim($fqdn, '/') . '/s/' . substr(md5($url), 0, 8);
 
         if (empty($config['enabled']) || $isDev) {

@@ -18,7 +18,7 @@ class ConfigController extends AbstractController
     public function __construct(
         Site $site,
         ?AdminController $adminController = null,
-        ?ConfigurationService $configService = null
+        ?ConfigurationService $configService = null,
     ) {
         parent::__construct($site);
         $this->configService = $configService ?? new ConfigurationService();

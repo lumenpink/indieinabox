@@ -10,6 +10,4 @@ use Psr\Container\ContainerExceptionInterface;
 /**
  * Generic exception thrown when container encounters an internal error.
  */
-class ContainerException extends Exception implements ContainerExceptionInterface
-{
-}
+class ContainerException extends Exception implements ContainerExceptionInterface {}

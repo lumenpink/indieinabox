@@ -30,12 +30,12 @@ class ActivityBuilder
         string $fqdn,
         string $content,
         ?string $name,
-        array $metadata = []
+        array $metadata = [],
     ): array {
         $object = [
             '@context' => [
                 'https://www.w3.org/ns/activitystreams',
-                'https://w3id.org/security/v1'
+                'https://w3id.org/security/v1',
             ],
             'id' => $objectId,
             'type' => 'Note',
@@ -44,7 +44,7 @@ class ActivityBuilder
             'attributedTo' => $actorId,
             'content' => $content,
             'to' => ['https://www.w3.org/ns/activitystreams#Public'],
-            'cc' => [$fqdn . '/followers']
+            'cc' => [$fqdn . '/followers'],
         ];
 
         if ($name) {
@@ -73,7 +73,7 @@ class ActivityBuilder
 
         // Support Misskey Quote Renotes (_misskey_quote / quoteUrl)
         if (isset($metadata['quote']) || isset($metadata['repost_of']) || isset($metadata['_misskey_quote']) || isset($metadata['quoteUrl'])) {
-            $quoteTarget = (string)($metadata['quote'] ?? ($metadata['_misskey_quote'] ?? ($metadata['quoteUrl'] ?? ($metadata['repost_of'] ?? ''))));
+            $quoteTarget = (string) ($metadata['quote'] ?? ($metadata['_misskey_quote'] ?? ($metadata['quoteUrl'] ?? ($metadata['repost_of'] ?? ''))));
             if ($quoteTarget !== '') {
                 $object['_misskey_quote'] = $quoteTarget;
                 $object['quoteUrl'] = $quoteTarget;
@@ -98,14 +98,14 @@ class ActivityBuilder
             $height = null;
 
             if (is_array($photo)) {
-                $photoUrl = (string)($photo['url'] ?? $photo['value'] ?? '');
-                $altName = (string)($photo['alt'] ?? $photo['name'] ?? 'Image');
+                $photoUrl = (string) ($photo['url'] ?? $photo['value'] ?? '');
+                $altName = (string) ($photo['alt'] ?? $photo['name'] ?? 'Image');
                 $focalPoint = $photo['focal_point'] ?? $photo['focalPoint'] ?? null;
-                $blurhash = isset($photo['blurhash']) ? (string)$photo['blurhash'] : null;
-                $width = isset($photo['width']) ? (int)$photo['width'] : null;
-                $height = isset($photo['height']) ? (int)$photo['height'] : null;
+                $blurhash = isset($photo['blurhash']) ? (string) $photo['blurhash'] : null;
+                $width = isset($photo['width']) ? (int) $photo['width'] : null;
+                $height = isset($photo['height']) ? (int) $photo['height'] : null;
             } else {
-                $photoUrl = (string)$photo;
+                $photoUrl = (string) $photo;
             }
 
             if ($photoUrl === '') {
@@ -113,7 +113,7 @@ class ActivityBuilder
             }
 
             $resolvedUrl = filter_var($photoUrl, FILTER_VALIDATE_URL) ? $photoUrl : rtrim($fqdn, '/') . '/' . ltrim($photoUrl, '/');
-            $ext = strtolower(pathinfo((string)parse_url($resolvedUrl, PHP_URL_PATH), PATHINFO_EXTENSION));
+            $ext = strtolower(pathinfo((string) parse_url($resolvedUrl, PHP_URL_PATH), PATHINFO_EXTENSION));
             $mediaType = 'image/jpeg';
             if ($ext === 'png') {
                 $mediaType = 'image/png';
@@ -129,7 +129,7 @@ class ActivityBuilder
                 'type' => 'Image',
                 'mediaType' => $mediaType,
                 'url' => $resolvedUrl,
-                'name' => $altName
+                'name' => $altName,
             ];
 
             if ($blurhash !== null && $blurhash !== '') {
@@ -153,25 +153,25 @@ class ActivityBuilder
         if ($videoMedia) {
             $videos = is_array($videoMedia) && !isset($videoMedia['url']) ? $videoMedia : [$videoMedia];
             foreach ($videos as $vid) {
-                $vidUrl = is_array($vid) ? (string)($vid['url'] ?? '') : (string)$vid;
+                $vidUrl = is_array($vid) ? (string) ($vid['url'] ?? '') : (string) $vid;
                 if ($vidUrl === '') {
                     continue;
                 }
                 $resolvedVidUrl = filter_var($vidUrl, FILTER_VALIDATE_URL) ? $vidUrl : rtrim($fqdn, '/') . '/' . ltrim($vidUrl, '/');
-                $ext = strtolower(pathinfo((string)parse_url($resolvedVidUrl, PHP_URL_PATH), PATHINFO_EXTENSION));
+                $ext = strtolower(pathinfo((string) parse_url($resolvedVidUrl, PHP_URL_PATH), PATHINFO_EXTENSION));
                 $mediaType = $ext === 'webm' ? 'video/webm' : 'video/mp4';
                 $vidAttachment = [
                     'type' => 'Video',
-                    'mediaType' => is_array($vid) && !empty($vid['media_type']) ? (string)$vid['media_type'] : $mediaType,
+                    'mediaType' => is_array($vid) && !empty($vid['media_type']) ? (string) $vid['media_type'] : $mediaType,
                     'url' => $resolvedVidUrl,
-                    'name' => is_array($vid) ? (string)($vid['alt'] ?? 'Video') : 'Video'
+                    'name' => is_array($vid) ? (string) ($vid['alt'] ?? 'Video') : 'Video',
                 ];
                 if (is_array($vid) && !empty($vid['poster'])) {
-                    $posterUrl = (string)$vid['poster'];
+                    $posterUrl = (string) $vid['poster'];
                     $resolvedPoster = filter_var($posterUrl, FILTER_VALIDATE_URL) ? $posterUrl : rtrim($fqdn, '/') . '/' . ltrim($posterUrl, '/');
                     $vidAttachment['icon'] = [
                         'type' => 'Image',
-                        'url' => $resolvedPoster
+                        'url' => $resolvedPoster,
                     ];
                 }
                 $attachments[] = $vidAttachment;
@@ -202,8 +202,8 @@ class ActivityBuilder
                                 'icon' => [
                                     'type' => 'Image',
                                     'mediaType' => 'image/' . ($ext === 'jpg' ? 'jpeg' : $ext),
-                                    'url' => rtrim($fqdn, '/') . '/media/emojis/' . $shortcode . '.' . $ext
-                                ]
+                                    'url' => rtrim($fqdn, '/') . '/media/emojis/' . $shortcode . '.' . $ext,
+                                ],
                             ];
                             break;
                         }
@@ -249,7 +249,7 @@ class ActivityBuilder
             'published' => gmdate('Y-m-d\TH:i:s\Z'),
             'to' => $object['to'] ?? [],
             'cc' => $object['cc'] ?? [],
-            'object' => $object
+            'object' => $object,
         ];
     }
 
@@ -268,7 +268,7 @@ class ActivityBuilder
             'id' => $acceptId,
             'type' => 'Accept',
             'actor' => $actorId,
-            'object' => $followActivity
+            'object' => $followActivity,
         ];
     }
 
@@ -288,7 +288,7 @@ class ActivityBuilder
             'id' => $activityId,
             'type' => $type,
             'actor' => $actorId,
-            'object' => $targetUri
+            'object' => $targetUri,
         ];
     }
 }

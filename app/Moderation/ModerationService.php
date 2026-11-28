@@ -52,8 +52,8 @@ class ModerationService implements ModerationServiceInterface
         $cleanActor = !empty($actorUrl) ? trim($actorUrl) : null;
 
         $stmt = $this->getDb()->prepare(
-            'INSERT INTO federation_blocks (domain, actor_url, action, reason, created_at) ' .
-            'VALUES (?, ?, ?, ?, ?)'
+            'INSERT INTO federation_blocks (domain, actor_url, action, reason, created_at) '
+            . 'VALUES (?, ?, ?, ?, ?)',
         );
         $stmt->execute([$cleanDomain, $cleanActor, $action, trim($reason), time()]);
 

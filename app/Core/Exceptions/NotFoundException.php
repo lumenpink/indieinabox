@@ -10,6 +10,4 @@ use Psr\Container\NotFoundExceptionInterface;
 /**
  * Exception thrown when an entry or service is not found in the container.
  */
-class NotFoundException extends Exception implements NotFoundExceptionInterface
-{
-}
+class NotFoundException extends Exception implements NotFoundExceptionInterface {}

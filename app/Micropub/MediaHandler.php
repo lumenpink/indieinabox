@@ -18,7 +18,7 @@ class MediaHandler
      */
     public const ALLOWED_EXTENSIONS = [
         'jpg', 'jpeg', 'png', 'gif', 'webp',
-        'mp4', 'mp3', 'ogg', 'wav', 'webm', 'pdf'
+        'mp4', 'mp3', 'ogg', 'wav', 'webm', 'pdf',
     ];
 
     /**

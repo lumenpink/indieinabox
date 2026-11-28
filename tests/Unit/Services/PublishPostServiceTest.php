@@ -6,7 +6,6 @@ namespace Tests\Unit\Services;
 
 use Indieinabox\Core\Container;
 use Indieinabox\Core\Database;
-use Indieinabox\Federation\Contracts\FederationAdapter;
 use Indieinabox\Federation\FederationManager;
 use Indieinabox\Services\FollowService;
 use Indieinabox\Services\OutboxService;
@@ -101,7 +100,7 @@ test('PublishPostService handles articles with title and broadcasts to outbox', 
     // Add follower to receive broadcast
     $this->followService->addFollower(
         'https://mastodon.social/users/reader',
-        'https://mastodon.social/users/reader/inbox'
+        'https://mastodon.social/users/reader/inbox',
     );
 
     $service = new PublishPostService($this->site, $this->outboxService);
@@ -110,7 +109,7 @@ test('PublishPostService handles articles with title and broadcasts to outbox', 
         'Deep dive into ActivityPub architecture.',
         ['/media/photo1.jpg'],
         'article',
-        'Federated Publishing'
+        'Federated Publishing',
     );
 
     expect(file_exists($result['filepath']))->toBeTrue();

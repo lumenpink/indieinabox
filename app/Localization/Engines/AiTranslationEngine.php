@@ -23,7 +23,7 @@ class AiTranslationEngine implements TranslationEngineInterface
     public function __construct(
         AiTranslationProviderInterface $provider,
         ?TranslationCacheService $cache = null,
-        ?TranslationEngineInterface $fallbackEngine = null
+        ?TranslationEngineInterface $fallbackEngine = null,
     ) {
         $this->provider = $provider;
         $this->cache = $cache ?? new TranslationCacheService();

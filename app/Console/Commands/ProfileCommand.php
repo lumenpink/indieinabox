@@ -26,9 +26,9 @@ class ProfileCommand extends AbstractCommand
     #[\Override]
     public function getUsage(): string
     {
-        return "Usage:\n" .
-               "  php indieinabox.php profile edit --username <name> --name <display_name> --bio <bio>\n" .
-               "  php indieinabox.php profile media --avatar <path> --background <path>";
+        return "Usage:\n"
+               . "  php indieinabox.php profile edit --username <name> --name <display_name> --bio <bio>\n"
+               . "  php indieinabox.php profile media --avatar <path> --background <path>";
     }
 
     #[\Override]
@@ -102,8 +102,8 @@ class ProfileCommand extends AbstractCommand
             return;
         }
 
-        $newWidth = (int)((float)$width * $ratio);
-        $newHeight = (int)((float)$height * $ratio);
+        $newWidth = (int) ((float) $width * $ratio);
+        $newHeight = (int) ((float) $height * $ratio);
 
         $image = null;
         switch ($type) {

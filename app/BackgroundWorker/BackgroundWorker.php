@@ -4,12 +4,7 @@ declare(strict_types=1);
 
 namespace Indieinabox\BackgroundWorker;
 
-use Indieinabox\BackgroundWorker\ArchiveProcessor;
 use Indieinabox\BackgroundWorker\Contracts\BackgroundWorkerInterface;
-use Indieinabox\BackgroundWorker\InboxProcessor;
-use Indieinabox\BackgroundWorker\OutboxDispatcher;
-use Indieinabox\BackgroundWorker\OutgoingWebmentionDispatcher;
-use Indieinabox\BackgroundWorker\WebmentionDiscovery;
 use Indieinabox\Core\Container;
 use Indieinabox\Core\Database;
 use Indieinabox\Repositories\Contracts\SettingsRepositoryInterface;
@@ -47,7 +42,7 @@ class BackgroundWorker implements BackgroundWorkerInterface
         ?SettingsRepositoryInterface $settingsRepo = null,
         ?PDO $db = null,
         ?UpdateServiceInterface $updateService = null,
-        ?BackupServiceInterface $backupService = null
+        ?BackupServiceInterface $backupService = null,
     ) {
         $this->site = $site;
         $this->db = $db ?? Database::getDb();

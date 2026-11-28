@@ -75,7 +75,7 @@ class DialogueSystem
                 $content = trim($matches[2] ?? '');
                 return "\n\n" . self::renderComic($content, $title) . "\n\n";
             },
-            $text
+            $text,
         );
 
         // 2. Process [cowsay] ... [/cowsay] or [cowsay char="..."] ... [/cowsay]
@@ -86,7 +86,7 @@ class DialogueSystem
                 $content = trim($matches[2] ?? '');
                 return "\n\n" . self::renderCowsay($content, $char) . "\n\n";
             },
-            $text
+            $text,
         );
 
         // 3. Process [dialog char="..." emote="..."] ... [/dialog]
@@ -98,7 +98,7 @@ class DialogueSystem
                 $content = trim($matches[3] ?? '');
                 return "\n\n" . self::renderDialog($char, $emote, $content) . "\n\n";
             },
-            $text
+            $text,
         );
 
         // 4. Process [say:character:emotion] ... [/say]
@@ -110,7 +110,7 @@ class DialogueSystem
                 $content = trim($matches[3] ?? '');
                 return "\n\n" . self::renderDialog($char, $emote, $content) . "\n\n";
             },
-            $text
+            $text,
         );
 
         return $text;

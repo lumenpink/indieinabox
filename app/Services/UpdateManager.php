@@ -60,7 +60,7 @@ class UpdateManager implements UpdateServiceInterface
                     'method' => 'GET',
                     'header' => 'User-Agent: Indieinabox-Updater/' . Version::getBaseVersion(),
                     'timeout' => 10,
-                ]
+                ],
             ];
             $apiUrl = UpdateService::$customApiUrl ?? self::API_URL;
             $response = @file_get_contents($apiUrl, false, $context);
@@ -159,7 +159,7 @@ class UpdateManager implements UpdateServiceInterface
                 'method' => 'GET',
                 'header' => 'User-Agent: Indieinabox-Updater/' . Version::getBaseVersion(),
                 'timeout' => 30,
-            ]
+            ],
         ];
         $context = stream_context_create($options);
         $content = @file_get_contents($downloadUrl, false, $context);
@@ -361,7 +361,7 @@ class UpdateManager implements UpdateServiceInterface
                 $targetVersion,
                 Version::get(),
                 $targetDate,
-                Version::getBuildDate()
+                Version::getBuildDate(),
             );
 
             if (($target['id'] ?? null) !== $lastInstalled && $isNewer) {

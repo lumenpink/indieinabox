@@ -55,7 +55,7 @@ test('Version::extractVersionFromRelease extracts SemVer from tag, name, or body
     $rel3 = [
         'tag_name' => 'nightly',
         'name' => 'Nightly Build',
-        'body' => "Automatic build\n\nVersion: 0.1.0-dev.445+20260921.abcdef12\nCommit: 1234567"
+        'body' => "Automatic build\n\nVersion: 0.1.0-dev.445+20260921.abcdef12\nCommit: 1234567",
     ];
     expect(Version::extractVersionFromRelease($rel3))->toBe('0.1.0-dev.445+20260921.abcdef12');
 
@@ -80,7 +80,7 @@ test('Version::isNewerVersion accurately compares versions and dates', function 
     // Equal semver, differing build metadata (date/hash)
     expect(Version::isNewerVersion(
         '0.1.0-dev.442+20260921.abcdef',
-        '0.1.0-dev.442+20260920.123456'
+        '0.1.0-dev.442+20260920.123456',
     ))->toBeTrue();
 
     // Older remote build than newer local build (Ticket #1 core issue)
@@ -88,7 +88,7 @@ test('Version::isNewerVersion accurately compares versions and dates', function 
         '0.1.0-dev.440+20260914.758abab4',
         '0.1.0-dev.442+20260920.226203cb',
         '2026-09-14T10:42:44Z',
-        '2026-09-20T08:48:45Z'
+        '2026-09-20T08:48:45Z',
     ))->toBeFalse();
 
     // Non-semver release tag (legacy nightly) fallback to date comparison
@@ -96,13 +96,13 @@ test('Version::isNewerVersion accurately compares versions and dates', function 
         'nightly',
         '0.1.0-dev.442',
         '2026-09-25T10:00:00Z',
-        '2026-09-20T08:00:00Z'
+        '2026-09-20T08:00:00Z',
     ))->toBeTrue();
 
     expect(Version::isNewerVersion(
         'nightly',
         '0.1.0-dev.442',
         '2026-09-15T10:00:00Z',
-        '2026-09-20T08:00:00Z'
+        '2026-09-20T08:00:00Z',
     ))->toBeFalse();
 });

@@ -146,7 +146,7 @@ test('UpdateService::processScheduledUpdate does not upgrade if remote nightly i
             'prerelease' => true,
             'published_at' => '2020-01-01T00:00:00Z',
             'download_url' => 'http://example.com/fake.php',
-        ]
+        ],
     ];
     Database::saveSetting('available_updates', $oldNightly);
 

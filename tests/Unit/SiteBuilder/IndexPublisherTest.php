@@ -211,4 +211,3 @@ it('paginates taxonomy indexes when tag posts exceed per_page limit', function (
         ->and($p1Content)->toContain('class="pagination"')
         ->and($p1Content)->toContain('href="page/2/"');
 });
-

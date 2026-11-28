@@ -30,7 +30,7 @@ it('detects unclosed and malformed front-matter blocks', function () {
     $unclosed = "---\ntitle: Unclosed\ntags: [personal]";
     $validator1 = new MarkdownValidator($unclosed);
     $result1 = $validator1->validate();
-    
+
     expect($result1->isValid)->toBeFalse()
         ->and($result1->errors)->toHaveCount(1)
         ->and($result1->errors[0]->line)->toBe(1)
@@ -40,7 +40,7 @@ it('detects unclosed and malformed front-matter blocks', function () {
     $missingColon = "---\ntitle: Missing Colon\ntags personal\n---";
     $validator2 = new MarkdownValidator($missingColon);
     $result2 = $validator2->validate();
-    
+
     expect($result2->isValid)->toBeFalse()
         ->and($result2->errors)->toHaveCount(1)
         ->and($result2->errors[0]->line)->toBe(3)

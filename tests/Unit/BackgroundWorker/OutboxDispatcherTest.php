@@ -67,6 +67,6 @@ test('OutboxDispatcher prunes old messages and actors', function () {
     $outboxCount = $this->db->query("SELECT COUNT(*) FROM activitypub_outbox")->fetchColumn();
     $actorCount = $this->db->query("SELECT COUNT(*) FROM activitypub_actors")->fetchColumn();
 
-    expect((int)$outboxCount)->toBe(0);
-    expect((int)$actorCount)->toBe(0);
+    expect((int) $outboxCount)->toBe(0);
+    expect((int) $actorCount)->toBe(0);
 });

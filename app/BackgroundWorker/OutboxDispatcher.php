@@ -82,7 +82,7 @@ class OutboxDispatcher
                 'POST',
                 $targetUrl,
                 $payload,
-                ['Content-Type' => 'application/activity+json']
+                ['Content-Type' => 'application/activity+json'],
             );
 
             $ch = curl_init($targetUrl);

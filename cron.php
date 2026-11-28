@@ -31,4 +31,3 @@ $worker = new BackgroundWorker($site);
 echo "Starting Background Worker...\n";
 $worker->runAll();
 echo "Background Worker completed.\n";
-

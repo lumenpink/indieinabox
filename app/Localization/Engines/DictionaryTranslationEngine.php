@@ -46,14 +46,14 @@ class DictionaryTranslationEngine implements TranslationEngineInterface
 
         $ext = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
         if ($ext === 'json') {
-            $data = json_decode((string)file_get_contents($filePath), true);
+            $data = json_decode((string) file_get_contents($filePath), true);
             if (is_array($data)) {
                 $pairs = [];
                 // 1. Translations map
                 if (isset($data['translations']) && is_array($data['translations'])) {
                     foreach ($data['translations'] as $k => $v) {
                         if (is_string($v)) {
-                            $pairs[(string)$k] = $v;
+                            $pairs[(string) $k] = $v;
                         }
                     }
                 }
@@ -62,19 +62,19 @@ class DictionaryTranslationEngine implements TranslationEngineInterface
                     foreach ($data['kinds'] as $kindKey => $kindInfo) {
                         if (is_array($kindInfo)) {
                             if (!empty($kindInfo['title']) && is_string($kindInfo['title'])) {
-                                $pairs[(string)$kindKey] = $kindInfo['title'];
-                                $pairs[ucfirst((string)$kindKey)] = $kindInfo['title'];
+                                $pairs[(string) $kindKey] = $kindInfo['title'];
+                                $pairs[ucfirst((string) $kindKey)] = $kindInfo['title'];
                             }
                         } elseif (is_string($kindInfo)) {
-                            $pairs[(string)$kindKey] = $kindInfo;
-                            $pairs[ucfirst((string)$kindKey)] = ucfirst($kindInfo);
+                            $pairs[(string) $kindKey] = $kindInfo;
+                            $pairs[ucfirst((string) $kindKey)] = ucfirst($kindInfo);
                         }
                     }
                 }
                 // 3. Fallback for flat key-value pairs (excluding metadata like 'code' and 'name')
                 foreach ($data as $k => $v) {
                     if (is_string($v) && $k !== 'code' && $k !== 'name' && $k !== 'translations' && $k !== 'kinds') {
-                        $pairs[(string)$k] = $v;
+                        $pairs[(string) $k] = $v;
                     }
                 }
                 $this->dictionaries[$lang] = array_merge($this->dictionaries[$lang] ?? [], $pairs);
@@ -86,7 +86,7 @@ class DictionaryTranslationEngine implements TranslationEngineInterface
                 $pairs = [];
                 foreach ($data as $k => $v) {
                     if (is_string($v)) {
-                        $pairs[(string)$k] = $v;
+                        $pairs[(string) $k] = $v;
                     }
                 }
                 $this->dictionaries[$lang] = array_merge($this->dictionaries[$lang] ?? [], $pairs);
@@ -123,7 +123,7 @@ class DictionaryTranslationEngine implements TranslationEngineInterface
 
         // Case-insensitive lookup
         foreach ($catalog as $key => $val) {
-            if (is_string($val) && strcasecmp((string)$key, $trimmed) === 0) {
+            if (is_string($val) && strcasecmp((string) $key, $trimmed) === 0) {
                 return str_replace($trimmed, $val, $text);
             }
         }
@@ -157,7 +157,7 @@ class DictionaryTranslationEngine implements TranslationEngineInterface
             $tokens[$key] = $match[0];
             $tokenIndex++;
             return $key;
-        }, (string)$masked);
+        }, (string) $masked);
 
         // 3. Mask HTML tags
         $masked = preg_replace_callback('/<[^>]+>/u', function ($match) use (&$tokens, &$tokenIndex) {
@@ -165,20 +165,20 @@ class DictionaryTranslationEngine implements TranslationEngineInterface
             $tokens[$key] = $match[0];
             $tokenIndex++;
             return $key;
-        }, (string)$masked);
+        }, (string) $masked);
 
         // Translate recognized catalog keys
         $catalog = $this->dictionaries[$targetLang] ?? [];
         if (!empty($catalog)) {
             // Sort by descending string length to avoid partial replacements
             uksort($catalog, function ($a, $b) {
-                return strlen((string)$b) <=> strlen((string)$a);
+                return strlen((string) $b) <=> strlen((string) $a);
             });
 
             foreach ($catalog as $sourcePhrase => $transPhrase) {
                 if ($sourcePhrase !== '' && is_string($transPhrase)) {
-                    $pattern = '/(?<![a-zA-Z0-9_])' . preg_quote((string)$sourcePhrase, '/') . '(?![a-zA-Z0-9_])/ui';
-                    $masked = preg_replace($pattern, $transPhrase, (string)$masked);
+                    $pattern = '/(?<![a-zA-Z0-9_])' . preg_quote((string) $sourcePhrase, '/') . '(?![a-zA-Z0-9_])/ui';
+                    $masked = preg_replace($pattern, $transPhrase, (string) $masked);
                 }
             }
         }
@@ -190,9 +190,9 @@ class DictionaryTranslationEngine implements TranslationEngineInterface
 
         // Restore masked tokens
         foreach ($tokens as $tokenKey => $original) {
-            $masked = str_replace($tokenKey, $original, (string)$masked);
+            $masked = str_replace($tokenKey, $original, (string) $masked);
         }
 
-        return (string)$masked;
+        return (string) $masked;
     }
 }

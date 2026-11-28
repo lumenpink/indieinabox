@@ -90,7 +90,7 @@ beforeEach(function () {
         $this->federationManager,
         $this->followService,
         $this->outboxService,
-        Database::getDb()
+        Database::getDb(),
     );
     $this->publishService = new PublishPostService($this->site, $this->outboxService);
 });

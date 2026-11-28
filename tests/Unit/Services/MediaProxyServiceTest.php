@@ -15,7 +15,7 @@ beforeEach(function () {
         secretKey: $this->secret,
         settings: null,
         cacheDir: $this->tempDir,
-        fqdn: $this->fqdn
+        fqdn: $this->fqdn,
     );
 });
 
@@ -75,9 +75,9 @@ describe('MediaProxyService', function () {
     });
 
     it('rewrites HTML media elements to use signed proxy URLs', function () {
-        $html = '<p>Hello <img src="https://images.example/banner.jpg" alt="Banner"></p>' .
-                '<video src="https://videos.example/clip.mp4" poster="https://images.example/thumb.jpg"></video>' .
-                '<img src="/media/local_avatar.png" alt="Local">';
+        $html = '<p>Hello <img src="https://images.example/banner.jpg" alt="Banner"></p>'
+                . '<video src="https://videos.example/clip.mp4" poster="https://images.example/thumb.jpg"></video>'
+                . '<img src="/media/local_avatar.png" alt="Local">';
 
         $rewritten = $this->service->rewriteHtmlMedia($html);
 
@@ -99,7 +99,7 @@ describe('MediaProxyService', function () {
             settings: null,
             cacheDir: $this->tempDir,
             fqdn: $this->fqdn,
-            customFetcher: $mockFetcher
+            customFetcher: $mockFetcher,
         );
 
         $testUrl = 'https://8.8.8.8/test.png';
@@ -128,7 +128,7 @@ describe('MediaProxyService', function () {
             settings: null,
             cacheDir: $this->tempDir,
             fqdn: $this->fqdn,
-            customFetcher: $mockHtmlFetcher
+            customFetcher: $mockHtmlFetcher,
         );
 
         $result = $serviceWithFetcher->fetchAndCache('https://8.8.8.8/malicious.html');

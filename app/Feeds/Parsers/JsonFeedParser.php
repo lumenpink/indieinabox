@@ -28,7 +28,7 @@ class JsonFeedParser implements FeedParserInterface
         $json = json_decode($trimmed, true);
         return is_array($json)
             && isset($json['version'])
-            && str_starts_with((string)$json['version'], 'https://jsonfeed.org/version/');
+            && str_starts_with((string) $json['version'], 'https://jsonfeed.org/version/');
     }
 
     /**
@@ -54,11 +54,11 @@ class JsonFeedParser implements FeedParserInterface
         $items = [];
 
         foreach ($json['items'] as $item) {
-            $id = (string)($item['id'] ?? md5(json_encode($item)));
-            $url = (string)($item['url'] ?? $feedUrl);
-            $contentHtml = (string)($item['content_html'] ?? ($item['content_text'] ?? ''));
+            $id = (string) ($item['id'] ?? md5(json_encode($item)));
+            $url = (string) ($item['url'] ?? $feedUrl);
+            $contentHtml = (string) ($item['content_html'] ?? ($item['content_text'] ?? ''));
             $published = isset($item['date_published'])
-                ? (strtotime((string)$item['date_published']) ?: time())
+                ? (strtotime((string) $item['date_published']) ?: time())
                 : time();
 
             $itemAuthor = $item['author']['name'] ?? $feedAuthor;
@@ -67,7 +67,7 @@ class JsonFeedParser implements FeedParserInterface
             $items[] = [
                 'uid' => $id,
                 'url' => $url,
-                'title' => isset($item['title']) ? (string)$item['title'] : null,
+                'title' => isset($item['title']) ? (string) $item['title'] : null,
                 'content' => $contentHtml,
                 'published_at' => $published,
                 'author' => [

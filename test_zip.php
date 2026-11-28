@@ -1,10 +1,11 @@
 <?php
+
 require_once __DIR__ . '/bootstrap/app.php';
 
 $zip = new ZipArchive();
 $filename = "/tmp/my_test_theme.zip";
 
-if ($zip->open($filename, ZipArchive::CREATE)!==TRUE) {
+if ($zip->open($filename, ZipArchive::CREATE) !== true) {
     exit("cannot open <$filename>\n");
 }
 

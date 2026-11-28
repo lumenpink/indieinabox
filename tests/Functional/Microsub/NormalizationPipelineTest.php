@@ -13,7 +13,7 @@ use Opis\JsonSchema\Validator;
 /**
  * Functional tests that validate the full pipeline:
  *   Raw protocol data → NormalizationAdapter → ExtendedEntry → toJF2Array()
- * 
+ *
  * The JF2 output is validated against the formal JSON Schema to
  * guarantee that the live code always produces spec-compliant payloads.
  */
@@ -65,7 +65,7 @@ class NormalizationPipelineTest extends TestCase
             'oneOf' => [
                 ['name' => 'Cats', 'replies' => ['totalItems' => 42]],
                 ['name' => 'Dogs', 'replies' => ['totalItems' => 17]],
-            ]
+            ],
         ];
 
         $entry = NormalizationAdapter::fromActivityPub($json, '<p>Which do you prefer?</p>');
@@ -88,7 +88,7 @@ class NormalizationPipelineTest extends TestCase
             'https://bob.example.com/twtxt.txt',
             'Hello world! #twtxt https://example.com',
             time(),
-            'Bob'
+            'Bob',
         );
         $jf2 = $entry->toJF2Array();
 
@@ -112,7 +112,7 @@ class NormalizationPipelineTest extends TestCase
             '<h2>My Post</h2><p>About #indieweb.</p>',
             time(),
             'Carol',
-            'https://carol.blog/feed.xml'
+            'https://carol.blog/feed.xml',
         );
         $jf2 = $entry->toJF2Array();
 
@@ -135,7 +135,7 @@ class NormalizationPipelineTest extends TestCase
             '<p>Just a blog post.</p>',
             time(),
             'Dave',
-            'https://old-blog.example.com/rss.xml'
+            'https://old-blog.example.com/rss.xml',
         );
         $jf2 = $entry->toJF2Array();
 

@@ -31,7 +31,7 @@ interface SearchServiceInterface
         string $url = '',
         string $publishedAt = '',
         string $author = '',
-        string $lang = 'en'
+        string $lang = 'en',
     ): bool;
 
     /**

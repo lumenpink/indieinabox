@@ -317,7 +317,7 @@ class ModerationView
                                     <?php foreach ($pending as $item): ?>
                                         <tr>
                                             <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700;">
-                                                <?= date('d/m/Y H:i', is_numeric($item['created_at'] ?? null) ? (int)$item['created_at'] : time()) ?>
+                                                <?= date('d/m/Y H:i', is_numeric($item['created_at'] ?? null) ? (int) $item['created_at'] : time()) ?>
                                             </td>
                                             <td>
                                                 <strong style="font-size: 0.95rem;"><?= htmlspecialchars((string) ($item['author_name'] ?? 'Anônimo')) ?></strong>
@@ -392,7 +392,7 @@ class ModerationView
                                     <?php foreach ($spam as $item): ?>
                                         <tr>
                                             <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700;">
-                                                <?= date('d/m/Y H:i', is_numeric($item['created_at'] ?? null) ? (int)$item['created_at'] : time()) ?>
+                                                <?= date('d/m/Y H:i', is_numeric($item['created_at'] ?? null) ? (int) $item['created_at'] : time()) ?>
                                             </td>
                                             <td>
                                                 <strong style="font-size: 0.95rem;"><?= htmlspecialchars((string) ($item['author_name'] ?? 'Anônimo')) ?></strong>
@@ -501,12 +501,12 @@ class ModerationView
                                         <td>
                                             <?php
                                                 $action = strtolower((string) ($blk['action'] ?? 'block'));
-                                                $stampClass = match ($action) {
-                                                    'block', 'suspend' => 'stamp-suspend',
-                                                    'silence' => 'stamp-silence',
-                                                    default => 'stamp-filter',
-                                                };
-                                            ?>
+                                    $stampClass = match ($action) {
+                                        'block', 'suspend' => 'stamp-suspend',
+                                        'silence' => 'stamp-silence',
+                                        default => 'stamp-filter',
+                                    };
+                                    ?>
                                             <span class="stamp-badge <?= $stampClass ?>">
                                                 [<?= strtoupper(htmlspecialchars((string) $blk['action'])) ?>]
                                             </span>

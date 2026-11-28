@@ -27,7 +27,7 @@ beforeEach(function () {
         secretKey: $this->secret,
         settings: null,
         cacheDir: $this->tempDir . '/cache',
-        fqdn: 'https://myblog.example'
+        fqdn: 'https://myblog.example',
     );
 
     $_SERVER['REQUEST_METHOD'] = 'GET';

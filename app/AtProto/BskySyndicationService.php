@@ -29,7 +29,7 @@ class BskySyndicationService
     public function __construct(
         ?Site $site = null,
         ?AtProtoClientInterface $client = null,
-        ?AtProtoCardBuilder $cardBuilder = null
+        ?AtProtoCardBuilder $cardBuilder = null,
     ) {
         $this->site = $site;
         $this->client = $client ?? new AtProtoClient();
@@ -185,7 +185,7 @@ class BskySyndicationService
             $kind,
             $title,
             $canonicalUrl,
-            $images
+            $images,
         );
 
         // Record syndication back to frontmatter
@@ -277,7 +277,7 @@ class BskySyndicationService
         string $title = '',
         ?string $canonicalUrl = null,
         array $localImagePaths = [],
-        ?string $customSummary = null
+        ?string $customSummary = null,
     ): array {
         $session = $this->ensureSession();
         $cardBuilder = $this->getCardBuilder();
@@ -299,7 +299,7 @@ class BskySyndicationService
                 $this->client,
                 $session['accessJwt'],
                 $session['pdsUrl'],
-                $customSummary
+                $customSummary,
             );
 
             // Post text
@@ -370,7 +370,7 @@ class BskySyndicationService
             'app.bsky.feed.post',
             $record,
             $session['accessJwt'],
-            $session['pdsUrl']
+            $session['pdsUrl'],
         );
 
         $canonicalUrlBsky = AtProtoClient::canonicalPostUrl($res['uri'], $session['handle']);

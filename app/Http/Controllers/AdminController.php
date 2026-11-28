@@ -40,7 +40,7 @@ class AdminController extends AbstractController
         ?ModerationService $moderationService = null,
         ?MicrosubService $microsubService = null,
         ?PDO $db = null,
-        ?SettingsRepositoryInterface $settingsRepo = null
+        ?SettingsRepositoryInterface $settingsRepo = null,
     ) {
         parent::__construct($site);
         if ($db !== null) {
@@ -123,7 +123,7 @@ class AdminController extends AbstractController
                     $params["path"],
                     $params["domain"],
                     $params["secure"],
-                    $params["httponly"]
+                    $params["httponly"],
                 );
             }
             session_destroy();
@@ -206,7 +206,7 @@ class AdminController extends AbstractController
                     return;
                 }
                 if ($_POST['action'] === 'import_upload') {
-                    if (isset($_FILES['import_file']) && is_array($_FILES['import_file']) && (int)($_FILES['import_file']['error'] ?? -1) === UPLOAD_ERR_OK) {
+                    if (isset($_FILES['import_file']) && is_array($_FILES['import_file']) && (int) ($_FILES['import_file']['error'] ?? -1) === UPLOAD_ERR_OK) {
                         $tmpPath = (string) $_FILES['import_file']['tmp_name'];
                         if (is_uploaded_file($tmpPath) || is_file($tmpPath)) {
                             $importService = new ImportService($this->site);
@@ -571,7 +571,7 @@ class AdminController extends AbstractController
         $currentConfig['translation_parity'] = (string) ($_POST['translation_parity'] ?? 'full');
         $currentConfig['translation_auto'] = (string) ($_POST['translation_auto'] ?? 'pseudo');
         $currentConfig['ai_translation_provider'] = trim((string) ($_POST['ai_translation_provider'] ?? ''));
-        if (isset($_POST['ai_translation_api_key']) && trim((string)$_POST['ai_translation_api_key']) !== '') {
+        if (isset($_POST['ai_translation_api_key']) && trim((string) $_POST['ai_translation_api_key']) !== '') {
             $currentConfig['ai_translation_api_key'] = trim((string) $_POST['ai_translation_api_key']);
         }
         $currentConfig['ai_translation_model'] = trim((string) ($_POST['ai_translation_model'] ?? ''));
@@ -865,7 +865,7 @@ class AdminController extends AbstractController
                     'show_on_home' => true,
                     'show_in_menu' => true,
                     'display_mode' => 'default',
-                ]
+                ],
             ];
         }
 

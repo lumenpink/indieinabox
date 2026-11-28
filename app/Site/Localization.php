@@ -36,7 +36,7 @@ class Localization
     public function __construct(
         $lang = null,
         string $defaultLang = "en",
-        string $langDisplayMode = "native_short"
+        string $langDisplayMode = "native_short",
     ) {
         $lang = $this->createArrayFromValue($lang);
         if (empty($lang)) {

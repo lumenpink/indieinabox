@@ -35,7 +35,7 @@ class MediaProxyService implements MediaProxyServiceInterface
         ?SettingsRepositoryInterface $settings = null,
         ?string $cacheDir = null,
         ?string $fqdn = null,
-        ?callable $customFetcher = null
+        ?callable $customFetcher = null,
     ) {
         $container = class_exists(Container::class) ? Container::getInstance() : null;
         $this->settings = $settings ?? ($container && $container->has(SettingsRepositoryInterface::class)
@@ -150,13 +150,13 @@ class MediaProxyService implements MediaProxyServiceInterface
 
         // Block obvious local names
         if (
-            $host === 'localhost' ||
-            $host === '127.0.0.1' ||
-            $host === '::1' ||
-            $host === '0.0.0.0' ||
-            str_ends_with($host, '.local') ||
-            str_ends_with($host, '.localhost') ||
-            str_ends_with($host, '.internal')
+            $host === 'localhost'
+            || $host === '127.0.0.1'
+            || $host === '::1'
+            || $host === '0.0.0.0'
+            || str_ends_with($host, '.local')
+            || str_ends_with($host, '.localhost')
+            || str_ends_with($host, '.internal')
         ) {
             return false;
         }
@@ -197,7 +197,7 @@ class MediaProxyService implements MediaProxyServiceInterface
         $filtered = filter_var(
             $ip,
             FILTER_VALIDATE_IP,
-            FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
+            FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE,
         );
 
         if ($filtered === false) {
@@ -386,7 +386,7 @@ class MediaProxyService implements MediaProxyServiceInterface
                 $proxied = $this->generateProxiedUrl($src);
                 return "<{$tag}{$before}src={$quote}{$proxied}{$quote}{$after}>";
             },
-            $html
+            $html,
         );
 
         // Also rewrite video poster attributes
@@ -401,7 +401,7 @@ class MediaProxyService implements MediaProxyServiceInterface
                 $proxied = $this->generateProxiedUrl($poster);
                 return "<video{$before}poster={$quote}{$proxied}{$quote}{$after}>";
             },
-            $transformed
+            $transformed,
         );
     }
 

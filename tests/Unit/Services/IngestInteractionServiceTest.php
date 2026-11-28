@@ -39,7 +39,7 @@ test("InteractionDto builds from Webmention payload correctly", function () {
     $dto = InteractionDto::fromWebmention(
         "https://alice.example.com/post/1",
         "https://mysite.example.com/article/2026/09/ddd.html",
-        $verified
+        $verified,
     );
 
     expect($dto->getAuthorName())->toBe("Alice Dev");
@@ -121,7 +121,7 @@ test("InteractionDto supports fromArray and toArray roundtrip", function () {
         "Great job!",
         $now,
         "approved",
-        ["key" => "val"]
+        ["key" => "val"],
     );
 
     $array = $dto->toArray();
@@ -152,7 +152,7 @@ test("IngestInteractionService ingests Webmention and dispatches WebmentionRecei
             "text" => "Mentioning your post here.",
             "interaction_type" => "reply",
         ],
-        "approved"
+        "approved",
     );
 
     expect($eventDispatched)->toBeTrue();

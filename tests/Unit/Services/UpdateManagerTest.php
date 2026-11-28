@@ -64,18 +64,49 @@ describe('UpdateManager', function () {
             'auto_upgrade_stable' => false,
         ];
 
-        $mockRepo = new class($settingsStore) implements SettingsRepositoryInterface {
+        $mockRepo = new class ($settingsStore) implements SettingsRepositoryInterface {
             public array $store;
-            public function __construct(array &$store) { $this->store = &$store; }
-            public function get(string $key, mixed $default = null): mixed { return $this->store[$key] ?? $default; }
-            public function set(string $key, mixed $value): bool { $this->store[$key] = $value; return true; }
-            public function all(): array { return $this->store; }
-            public function getTranslations(): array { return []; }
-            public function saveTranslations(array $translations): bool { return true; }
-            public function getUrlTranslations(): array { return []; }
-            public function saveUrlTranslations(array $translations): bool { return true; }
-            public function getKinds(): array { return []; }
-            public function saveKinds(array $kinds): bool { return true; }
+            public function __construct(array &$store)
+            {
+                $this->store = &$store;
+            }
+            public function get(string $key, mixed $default = null): mixed
+            {
+                return $this->store[$key] ?? $default;
+            }
+            public function set(string $key, mixed $value): bool
+            {
+                $this->store[$key] = $value;
+                return true;
+            }
+            public function all(): array
+            {
+                return $this->store;
+            }
+            public function getTranslations(): array
+            {
+                return [];
+            }
+            public function saveTranslations(array $translations): bool
+            {
+                return true;
+            }
+            public function getUrlTranslations(): array
+            {
+                return [];
+            }
+            public function saveUrlTranslations(array $translations): bool
+            {
+                return true;
+            }
+            public function getKinds(): array
+            {
+                return [];
+            }
+            public function saveKinds(array $kinds): bool
+            {
+                return true;
+            }
         };
 
         $manager = new UpdateManager($mockRepo);

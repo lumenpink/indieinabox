@@ -41,7 +41,7 @@ class ContentScanner
                 $fileProcessor,
                 $contentProcessor,
                 $languageProcessor,
-                $this->site
+                $this->site,
             );
         }
     }
@@ -146,7 +146,7 @@ class ContentScanner
                     'lang' => $lang,
                     'layout' => 'home',
                     'content' => '',
-                    'relpath' => ($lang === $defaultLang) ? '' : '../'
+                    'relpath' => ($lang === $defaultLang) ? '' : '../',
                 ]);
                 $pages->add($page);
             }

@@ -22,7 +22,7 @@ beforeEach(function () use ($configTestTempDir) {
     if (!is_dir($configTestTempDir . '/content')) {
         mkdir($configTestTempDir . '/content', 0777, true);
     }
-    
+
     \Indieinabox\Core\Database::disconnect();
 
     \Indieinabox\Core\Database::connect(':memory:');
@@ -44,7 +44,7 @@ afterEach(function () use ($configTestTempDir) {
     if (is_dir($configTestTempDir)) {
         $files = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($configTestTempDir, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($files as $fileinfo) {
             $todo = ($fileinfo->isDir() && !$fileinfo->isLink()) ? 'rmdir' : 'unlink';
@@ -63,7 +63,7 @@ it('renders setup form if config file is missing (Bootstrap Mode)', function () 
     $_SERVER['REQUEST_URI'] = '/admin/config';
 
     $router = new WebRouter($site);
-    
+
     ob_start();
     $router->handleRequest();
     $output = ob_get_clean();
@@ -86,11 +86,11 @@ it('processes bootstrap password configuration and writes .config.yml', function
         'indieauth_password' => 'mysecurepwd123',
         'title' => 'Bootstrap Title',
         'sitename' => 'Bootstrap Site Name',
-        'fqdn' => 'https://bootstrapsite.com'
+        'fqdn' => 'https://bootstrapsite.com',
     ];
 
     $router = new WebRouter($site);
-    
+
     ob_start();
     try {
         $router->handleRequest();
@@ -102,7 +102,7 @@ it('processes bootstrap password configuration and writes .config.yml', function
     $db = \Indieinabox\Core\Database::getDb();
     $stmt = $db->query("SELECT value FROM settings WHERE key = 'sitename'");
     $sitename = trim($stmt->fetchColumn(), '"');
-    
+
     expect($sitename)->toBe('Bootstrap Site Name');
 });
 
@@ -121,13 +121,13 @@ it('redirects to auth if password is set but user is unauthenticated', function 
     $_SERVER['REQUEST_URI'] = '/admin/config';
 
     $router = new WebRouter($site);
-    
+
     // Simulate redirection headers
     $redirectHeader = null;
     if (!function_exists('header')) {
         // in PHPUnit environment, headers might output directly unless intercepted
     }
-    
+
     ob_start();
     try {
         $router->handleRequest();
@@ -161,7 +161,7 @@ it('authenticates user and sets session on valid authorization callback', functi
         'redirect_uri' => 'https://mysite.com/admin/config',
         'state' => 'state_xyz',
         'expires_at' => time() + 600,
-        'me' => 'https://mysite.com/'
+        'me' => 'https://mysite.com/',
     ];
 
     $db = \Indieinabox\Core\Database::getDb();
@@ -181,11 +181,11 @@ it('authenticates user and sets session on valid authorization callback', functi
     $_SERVER['REQUEST_URI'] = '/admin/config';
     $_GET = [
         'code' => $code,
-        'state' => 'state_xyz'
+        'state' => 'state_xyz',
     ];
 
     $router = new WebRouter($site);
-    
+
     ob_start();
     try {
         $router->handleRequest();
@@ -196,7 +196,7 @@ it('authenticates user and sets session on valid authorization callback', functi
 
     $db = \Indieinabox\Core\Database::getDb();
     $stmt = $db->query("SELECT COUNT(*) FROM indieauth_codes WHERE code_hash = '" . hash('sha256', $code) . "'");
-    $count = (int)$stmt->fetchColumn();
+    $count = (int) $stmt->fetchColumn();
 
     expect($_SESSION['admin_authenticated'])->toBeTrue()
         ->and($count)->toBe(0);
@@ -248,13 +248,13 @@ it('saves config and processes lang/kind removals and fallbacks', function () us
         'kinds' => [
             'photo' => [
                 'content_dir' => 'fotos',
-                'display_mode' => 'thumbnail_snippet'
+                'display_mode' => 'thumbnail_snippet',
             ],
             'note' => [
                 'content_dir' => 'notas',
-                'display_mode' => 'full_content'
-            ]
-        ]
+                'display_mode' => 'full_content',
+            ],
+        ],
     ];
     file_put_contents($configTestTempDir . '/.config.yml', $yaml->dump($initialConfig));
 
@@ -273,13 +273,13 @@ it('saves config and processes lang/kind removals and fallbacks', function () us
         'kinds' => [
             'photo' => [
                 'content_dir' => 'fotos',
-                'display_mode' => 'thumbnail_snippet'
+                'display_mode' => 'thumbnail_snippet',
             ],
             'note' => [
                 'content_dir' => 'notas',
-                'display_mode' => 'full_content'
-            ]
-        ]
+                'display_mode' => 'full_content',
+            ],
+        ],
     ];
 
     $router = new WebRouter($site);
@@ -306,15 +306,16 @@ it('saves config and processes lang/kind removals and fallbacks', function () us
         'kinds' => [
             'photo' => [
                 'content_dir' => 'fotos',
-                'display_mode' => 'thumbnail_snippet'
-            ]
-        ]
+                'display_mode' => 'thumbnail_snippet',
+            ],
+        ],
     ];
 
     ob_start();
     try {
         $router->handleRequest();
-    } catch (\Exception $e) {}
+    } catch (\Exception $e) {
+    }
     ob_get_clean();
 
     $db = \Indieinabox\Core\Database::getDb();
@@ -332,15 +333,16 @@ it('saves config and processes lang/kind removals and fallbacks', function () us
         'kinds' => [
             'photo' => [
                 'content_dir' => 'fotos',
-                'display_mode' => 'thumbnail_snippet'
-            ]
-        ]
+                'display_mode' => 'thumbnail_snippet',
+            ],
+        ],
     ];
 
     ob_start();
     try {
         $router->handleRequest();
-    } catch (\Exception $e) {}
+    } catch (\Exception $e) {
+    }
     ob_get_clean();
 
     $stmt = $db->query("SELECT config_json FROM kinds");
@@ -351,7 +353,7 @@ it('saves config and processes lang/kind removals and fallbacks', function () us
             $kindsData[] = $kind;
         }
     }
-    
+
     // There should only be 'article' left in the DB, though they are stored with their keys.
     // Wait, the test checks array_keys. We should SELECT kind_key, config_json
     $stmt = $db->query("SELECT kind_key, config_json FROM kinds");
@@ -359,7 +361,7 @@ it('saves config and processes lang/kind removals and fallbacks', function () us
     while ($row = $stmt->fetch(\PDO::FETCH_ASSOC)) {
         $kinds[$row['kind_key']] = json_decode($row['config_json'], true);
     }
-    
+
     expect(array_keys($kinds))->toBe(['article']);
     expect($kinds['article']['content_dir'])->toBe(['en' => 'articles']);
 });

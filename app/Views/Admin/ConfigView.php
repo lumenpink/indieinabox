@@ -307,7 +307,7 @@ class ConfigView
             'RSVPs' => 'RSVPs kind title',
             'Listens' => 'Listens kind title',
             'Watches' => 'Watches kind title',
-            'Reads' => 'Reads kind title'
+            'Reads' => 'Reads kind title',
         ];
 
         $stringCategories = [
@@ -316,7 +316,7 @@ class ConfigView
                 'icon' => '🧭',
                 'keys' => [
                     'Home', 'Index', 'Now', 'About', 'Recent posts',
-                    'Browse the sections of the site in Gopher style:', 'Read more', 'Tag', 'Tags'
+                    'Browse the sections of the site in Gopher style:', 'Read more', 'Tag', 'Tags',
                 ],
             ],
             'interactions' => [
@@ -325,7 +325,7 @@ class ConfigView
                 'keys' => [
                     'Like', 'Likes', 'Repost', 'Reposts', 'Reply', 'Replies',
                     'Interactions on', 'Permalink', 'Shortlink', 'Also on',
-                    'In reply to', 'Liked', 'Reposted', 'Bookmarked', 'Watched', 'Read', 'Listened to'
+                    'In reply to', 'Liked', 'Reposted', 'Bookmarked', 'Watched', 'Read', 'Listened to',
                 ],
             ],
             'taxonomy' => [
@@ -335,7 +335,7 @@ class ConfigView
                     'Maturity', 'Reliability', 'Confidence', 'Importance', 'Flowerbed', 'Flowerbeds',
                     'general', 'certain', 'likely', 'possible', 'unlikely', 'impossible',
                     'sprout', 'seedling', 'tree', 'wilted', 'stone',
-                    'trivial', 'minor', 'moderate', 'major', 'critical'
+                    'trivial', 'minor', 'moderate', 'major', 'critical',
                 ],
             ],
             'notices' => [
@@ -344,7 +344,7 @@ class ConfigView
                 'keys' => [
                     'This page was automatically translated by AI.',
                     'This page was automatically translated by AI and revised by a human.',
-                    'unknown'
+                    'unknown',
                 ],
             ],
             'kinds' => [
@@ -352,7 +352,7 @@ class ConfigView
                 'icon' => '📑',
                 'keys' => [
                     'Articles', 'Notes', 'Digital Garden', 'Replies', 'Likes', 'Reposts',
-                    'Bookmarks', 'Photos', 'Videos', 'Checkins', 'RSVPs', 'Listens', 'Watches', 'Reads'
+                    'Bookmarks', 'Photos', 'Videos', 'Checkins', 'RSVPs', 'Listens', 'Watches', 'Reads',
                 ],
             ],
         ];
@@ -918,7 +918,7 @@ class ConfigView
                         </div>
                         <div class="form-group">
                             <label for="feed_limit">RSS/Atom Feed Limit</label>
-                            <input type="number" name="feed_limit" id="feed_limit" value="<?= (int)($config['feed_limit'] ?? 20) ?>" min="0">
+                            <input type="number" name="feed_limit" id="feed_limit" value="<?= (int) ($config['feed_limit'] ?? 20) ?>" min="0">
                             <small>Number of latest posts to include in the RSS and Atom feeds. Set to 0 for unlimited.</small>
                         </div>
                         <div class="form-group">
@@ -1042,12 +1042,12 @@ class ConfigView
 
                         <?php
                         $curDisplayMode = (string) ($config['lang_display_mode'] ?? 'native_short');
-                        if ($curDisplayMode === 'native') {
-                            $curDisplayMode = 'native_short';
-                        } elseif ($curDisplayMode === 'short') {
-                            $curDisplayMode = 'code_short';
-                        }
-                        ?>
+        if ($curDisplayMode === 'native') {
+            $curDisplayMode = 'native_short';
+        } elseif ($curDisplayMode === 'short') {
+            $curDisplayMode = 'code_short';
+        }
+        ?>
                         <div class="form-group" style="margin-bottom: 1.5rem; border-bottom: 1px solid rgba(0, 240, 255, 0.15); padding-bottom: 1.25rem;">
                             <label for="lang_display_mode">Language Menu Display Format</label>
                             <select name="lang_display_mode" id="lang_display_mode" style="max-width: 480px;">
@@ -1201,7 +1201,7 @@ class ConfigView
                             Mostrando todos os termos.
                         </div>
 
-                        <?php foreach ($globalStrings as $origText => $desc): 
+                        <?php foreach ($globalStrings as $origText => $desc):
                             $catKey = 'other';
                             foreach ($stringCategories as $k => $cData) {
                                 if (in_array($origText, $cData['keys'], true)) {
@@ -1209,7 +1209,7 @@ class ConfigView
                                     break;
                                 }
                             }
-                        ?>
+                            ?>
                             <div class="i18n-term-card" data-category="<?= $catKey ?>" data-key="<?= htmlspecialchars(strtolower($origText)) ?>" style="margin-bottom: 1.25rem; border-bottom: 1px dashed rgba(0, 0, 0, 0.25); padding-bottom: 1rem;">
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
                                     <div>
@@ -1276,11 +1276,11 @@ class ConfigView
                         <div class="form-group">
                             <label>Subscribed Feeds (Format: `nickname feed_url` one per line)</label>
                             <?php
-                            $followLines = [];
-                            foreach (($config['twtxt']['following'] ?? []) as $f) {
-                                $followLines[] = "{$f['nick']} {$f['url']}";
-                            }
-                            ?>
+                                $followLines = [];
+        foreach (($config['twtxt']['following'] ?? []) as $f) {
+            $followLines[] = "{$f['nick']} {$f['url']}";
+        }
+        ?>
                             <textarea name="twtxt_following" placeholder="bob https://bob.com/twtxt.txt"><?= htmlspecialchars(implode("\n", $followLines)) ?></textarea>
                         </div>
                         <div class="form-group">
@@ -1380,11 +1380,11 @@ class ConfigView
                             <label>Configured Nostr Relays</label>
                             <small style="display: block; margin-bottom: 0.5em;">Relays receive signed Kind 1 notes upon publication. Activate, deactivate, or add custom relays.</small>
                             <?php
-                            $relaysList = $config['nostr_relays'] ?? null;
-                            if (empty($relaysList) || !is_array($relaysList)) {
-                                $relaysList = \Indieinabox\Nostr\NostrRelayClient::getDefaultRelays();
-                            }
-                            ?>
+        $relaysList = $config['nostr_relays'] ?? null;
+        if (empty($relaysList) || !is_array($relaysList)) {
+            $relaysList = \Indieinabox\Nostr\NostrRelayClient::getDefaultRelays();
+        }
+        ?>
                             <table style="width: 100%; border-collapse: collapse; margin-top: 0.5em;" id="nostr-relays-table">
                                 <thead>
                                     <tr style="text-align: left; border-bottom: 1px solid var(--border-color, #e5e7eb);">
@@ -1394,10 +1394,10 @@ class ConfigView
                                     </tr>
                                 </thead>
                                 <tbody id="nostr-relays-body">
-                                    <?php foreach ($relaysList as $rIdx => $rItem): 
-                                        $rUrl = is_array($rItem) ? ($rItem['url'] ?? '') : (string)$rItem;
+                                    <?php foreach ($relaysList as $rIdx => $rItem):
+                                        $rUrl = is_array($rItem) ? ($rItem['url'] ?? '') : (string) $rItem;
                                         $rActive = is_array($rItem) ? !empty($rItem['active']) : true;
-                                    ?>
+                                        ?>
                                     <tr style="border-bottom: 1px solid var(--border-color, #f3f4f6);">
                                         <td style="padding: 0.5em; text-align: center;">
                                             <input type="checkbox" name="nostr_relays[<?= $rIdx ?>][active]" value="1" <?= $rActive ? 'checked' : '' ?>>
@@ -1434,7 +1434,7 @@ class ConfigView
                         </div>
                         <div class="form-group" style="margin-top: 1em;">
                             <label>Max Download Size (MB)</label>
-                            <input type="number" name="download_media_max_size_mb" value="<?= htmlspecialchars((string)($config['download_media_max_size_mb'] ?? 10)) ?>" step="0.1" min="0">
+                            <input type="number" name="download_media_max_size_mb" value="<?= htmlspecialchars((string) ($config['download_media_max_size_mb'] ?? 10)) ?>" step="0.1" min="0">
                             <small>Files larger than this limit will not be downloaded. Set to 0 to disable size limit.</small>
                         </div>
                     </fieldset>
@@ -1487,7 +1487,7 @@ class ConfigView
                         <legend>Spam Protection (Akismet)</legend>
                         <div class="form-group">
                             <label>Akismet API Key (Leave blank to disable)</label>
-                            <input type="text" name="akismet_api_key" value="<?= htmlspecialchars((string)($config['akismet_api_key'] ?? '')) ?>" placeholder="Enter API Key">
+                            <input type="text" name="akismet_api_key" value="<?= htmlspecialchars((string) ($config['akismet_api_key'] ?? '')) ?>" placeholder="Enter API Key">
                         </div>
                     </fieldset>
 
@@ -1497,12 +1497,12 @@ class ConfigView
                         <div class="grid-2">
                             <div class="form-group">
                                 <label for="cron_token">Cron Webhook Token (<code>/cron</code>)</label>
-                                <input type="text" name="cron_token" id="cron_token" value="<?= htmlspecialchars((string)($config['cron_token'] ?? '')) ?>" placeholder="Leave blank for local-only, or enter secret token">
+                                <input type="text" name="cron_token" id="cron_token" value="<?= htmlspecialchars((string) ($config['cron_token'] ?? '')) ?>" placeholder="Leave blank for local-only, or enter secret token">
                                 <p class="help">Required to trigger <code>GET /cron?token=...</code> externally.</p>
                             </div>
                             <div class="form-group">
                                 <label for="build_token">Build Webhook Token (<code>/build</code>)</label>
-                                <input type="text" name="build_token" id="build_token" value="<?= htmlspecialchars((string)($config['build_token'] ?? '')) ?>" placeholder="Leave blank for local-only, or enter secret token">
+                                <input type="text" name="build_token" id="build_token" value="<?= htmlspecialchars((string) ($config['build_token'] ?? '')) ?>" placeholder="Leave blank for local-only, or enter secret token">
                                 <p class="help">Required to trigger <code>POST /build?token=...</code> from Git/Sync watchers.</p>
                             </div>
                         </div>
@@ -1543,38 +1543,38 @@ class ConfigView
 
                         <?php
                         $availableUpdates = \Indieinabox\Core\Database::getSetting('available_updates', []);
-                        $lastCheck = \Indieinabox\Core\Database::getSetting('last_update_check', 0);
-                        if (empty($availableUpdates)) {
-                            echo '<p style="color: var(--text-muted); font-size: 0.9rem;">No updates available or checking hasn\'t run yet. (Last check: ' . ($lastCheck ? date('Y-m-d H:i:s', $lastCheck) : 'Never') . ')</p>';
-                        } else {
-                            echo '<h4 style="color: var(--tint-yellow); font-family: \'Archivo Black\', sans-serif; text-transform: uppercase; margin: 1.5rem 0 0.75rem;">VERSÕES DISPONÍVEIS // AVAILABLE VERSIONS</h4><ul style="list-style: none; padding: 0;">';
-                            foreach (array_slice($availableUpdates, 0, 5) as $update) {
-                                $badge = $update['prerelease'] ? '<span class="badge-stamp badge-yellow">Nightly</span>' : '<span class="badge-stamp badge-cyan">Stable</span>';
-                                echo '<li style="margin-bottom: 12px; background: var(--lambe-paper, #f4efe6); border: 2px solid #000; box-shadow: 2px 2px 0 #000; padding: 14px;">';
-                                echo '<strong style="font-family: \'JetBrains Mono\', monospace; color: #000;">' . htmlspecialchars($update['name']) . '</strong> ' . $badge;
-                                echo '<br><small style="color: #555555; font-family: \'JetBrains Mono\';">Publicado: ' . htmlspecialchars($update['published_at']) . '</small>';
-                                echo '<div style="margin-top: 10px;">';
-                                echo '<button type="button" class="btn-stamp btn-stamp-cyan" style="font-size: 0.78rem; padding: 6px 14px;" onclick="submitActionForm(\'manual_update\', \'download_url\', \'' . htmlspecialchars($update['download_url']) . '\')">Atualizar para esta versão</button>';
-                                echo '</div>';
-                                echo '</li>';
-                            }
-                            echo '</ul>';
-                        }
-                        ?>
+        $lastCheck = \Indieinabox\Core\Database::getSetting('last_update_check', 0);
+        if (empty($availableUpdates)) {
+            echo '<p style="color: var(--text-muted); font-size: 0.9rem;">No updates available or checking hasn\'t run yet. (Last check: ' . ($lastCheck ? date('Y-m-d H:i:s', $lastCheck) : 'Never') . ')</p>';
+        } else {
+            echo '<h4 style="color: var(--tint-yellow); font-family: \'Archivo Black\', sans-serif; text-transform: uppercase; margin: 1.5rem 0 0.75rem;">VERSÕES DISPONÍVEIS // AVAILABLE VERSIONS</h4><ul style="list-style: none; padding: 0;">';
+            foreach (array_slice($availableUpdates, 0, 5) as $update) {
+                $badge = $update['prerelease'] ? '<span class="badge-stamp badge-yellow">Nightly</span>' : '<span class="badge-stamp badge-cyan">Stable</span>';
+                echo '<li style="margin-bottom: 12px; background: var(--lambe-paper, #f4efe6); border: 2px solid #000; box-shadow: 2px 2px 0 #000; padding: 14px;">';
+                echo '<strong style="font-family: \'JetBrains Mono\', monospace; color: #000;">' . htmlspecialchars($update['name']) . '</strong> ' . $badge;
+                echo '<br><small style="color: #555555; font-family: \'JetBrains Mono\';">Publicado: ' . htmlspecialchars($update['published_at']) . '</small>';
+                echo '<div style="margin-top: 10px;">';
+                echo '<button type="button" class="btn-stamp btn-stamp-cyan" style="font-size: 0.78rem; padding: 6px 14px;" onclick="submitActionForm(\'manual_update\', \'download_url\', \'' . htmlspecialchars($update['download_url']) . '\')">Atualizar para esta versão</button>';
+                echo '</div>';
+                echo '</li>';
+            }
+            echo '</ul>';
+        }
+        ?>
 
                         <?php
-                        $backups = \Indieinabox\Services\UpdateService::getLocalBackups();
-                        if (!empty($backups)) {
-                            echo '<h4 style="color: #000000; font-family: \'Archivo Black\', sans-serif; text-transform: uppercase; margin: 1.5rem 0 0.75rem;">BACKUPS LOCAIS (ROLLBACK)</h4><ul style="list-style: none; padding: 0;">';
-                            foreach ($backups as $bkp) {
-                                echo '<li style="margin-bottom: 10px; background: var(--lambe-paper, #f4efe6); border: 2px solid #000; box-shadow: 2px 2px 0 #000; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">';
-                                echo '<div><strong style="font-family: \'JetBrains Mono\', monospace; color: #000;">' . htmlspecialchars($bkp['filename']) . '</strong> <small style="color: #555555; font-family: \'JetBrains Mono\';">(' . date('Y-m-d H:i:s', $bkp['date']) . ', ' . (string) round($bkp['size'] / 1024, 2) . ' KB)</small></div>';
-                                echo '<button type="button" class="btn-stamp btn-stamp-yellow" style="font-size: 0.78rem; padding: 6px 14px;" onclick="submitActionForm(\'rollback_update\', \'backup_filename\', \'' . htmlspecialchars($bkp['filename']) . '\')">ROLLBACK</button>';
-                                echo '</li>';
-                            }
-                            echo '</ul>';
-                        }
-                        ?>
+        $backups = \Indieinabox\Services\UpdateService::getLocalBackups();
+        if (!empty($backups)) {
+            echo '<h4 style="color: #000000; font-family: \'Archivo Black\', sans-serif; text-transform: uppercase; margin: 1.5rem 0 0.75rem;">BACKUPS LOCAIS (ROLLBACK)</h4><ul style="list-style: none; padding: 0;">';
+            foreach ($backups as $bkp) {
+                echo '<li style="margin-bottom: 10px; background: var(--lambe-paper, #f4efe6); border: 2px solid #000; box-shadow: 2px 2px 0 #000; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">';
+                echo '<div><strong style="font-family: \'JetBrains Mono\', monospace; color: #000;">' . htmlspecialchars($bkp['filename']) . '</strong> <small style="color: #555555; font-family: \'JetBrains Mono\';">(' . date('Y-m-d H:i:s', $bkp['date']) . ', ' . (string) round($bkp['size'] / 1024, 2) . ' KB)</small></div>';
+                echo '<button type="button" class="btn-stamp btn-stamp-yellow" style="font-size: 0.78rem; padding: 6px 14px;" onclick="submitActionForm(\'rollback_update\', \'backup_filename\', \'' . htmlspecialchars($bkp['filename']) . '\')">ROLLBACK</button>';
+                echo '</li>';
+            }
+            echo '</ul>';
+        }
+        ?>
                     </fieldset>
                 </div>
 
@@ -1592,7 +1592,7 @@ class ConfigView
 
                         <div class="form-group">
                             <label for="backup_limit">Keep Last N Backups</label>
-                            <input type="number" name="backup_limit" id="backup_limit" value="<?= htmlspecialchars((string)($config['backup_limit'] ?? 5)) ?>" min="1">
+                            <input type="number" name="backup_limit" id="backup_limit" value="<?= htmlspecialchars((string) ($config['backup_limit'] ?? 5)) ?>" min="1">
                         </div>
 
                         <div class="checkbox-group">

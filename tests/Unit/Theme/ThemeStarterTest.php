@@ -97,4 +97,3 @@ it('fails gracefully when packaging non-existent theme', function () {
     expect($result)->toBeNull();
     expect(file_exists($zipFile))->toBeFalse();
 });
-

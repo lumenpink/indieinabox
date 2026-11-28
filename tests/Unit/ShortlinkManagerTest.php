@@ -26,7 +26,7 @@ it('returns shortlink from cache if it exists', function () use (&$cacheDir) {
 
     $fqdn = 'https://lumen.pink';
     $url = rtrim($fqdn, '/') . '/' . ltrim($page->slug, '/');
-    
+
     // Create cache file
     $cacheFile = $cacheDir . DIRECTORY_SEPARATOR . md5($url) . '.txt';
     file_put_contents($cacheFile, 'https://0x0.st/cached');
@@ -41,7 +41,7 @@ it('returns null if shortlink config is disabled', function () use (&$cacheDir) 
     $page = new Page(null, null, null);
     $page->slug = 'test-post';
     $config = ['enabled' => false];
-    
+
     $manager = new ShortlinkService($cacheDir);
     $shortlink = $manager->getShortlink($page, 'https://lumen.pink', $config);
 
@@ -52,7 +52,7 @@ it('fetches shortlink from server on cache miss and writes cache', function () u
     $page = new Page(null, null, null);
     $page->slug = 'test-post';
     $config = ['enabled' => true, 'server' => 'http://localhost:9999/down', 'parameter' => 'shorten'];
-    
+
     $manager = new ShortlinkService($cacheDir);
     $shortlink = @$manager->getShortlink($page, 'https://lumen.pink', $config);
 

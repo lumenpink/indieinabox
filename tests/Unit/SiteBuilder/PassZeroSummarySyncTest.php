@@ -46,15 +46,36 @@ MD);
 
     // Mock AI provider for translation and summary
     $mockProvider = new class implements AiTranslationProviderInterface {
-        public function getName(): string { return 'gemini'; }
-        public function getLabel(): string { return 'Google Gemini'; }
-        public function isAvailable(): bool { return true; }
-        public function getModelName(): string { return 'gemini-3.5-flash'; }
-        public function translate(string $text, string $targetLang, string $sourceLang = 'en'): string {
-            if ($text === 'Quantum Gardening') return 'Jardinagem Quântica';
-            if ($text === 'Canteiro Central') return 'Central Flowerbed';
-            if (str_contains($text, 'Quantum computing applied')) return 'Computação quântica aplicada a ecossistemas.';
-            if (str_contains($text, 'Reflexões sobre')) return 'Reflections on the central flowerbed.';
+        public function getName(): string
+        {
+            return 'gemini';
+        }
+        public function getLabel(): string
+        {
+            return 'Google Gemini';
+        }
+        public function isAvailable(): bool
+        {
+            return true;
+        }
+        public function getModelName(): string
+        {
+            return 'gemini-3.5-flash';
+        }
+        public function translate(string $text, string $targetLang, string $sourceLang = 'en'): string
+        {
+            if ($text === 'Quantum Gardening') {
+                return 'Jardinagem Quântica';
+            }
+            if ($text === 'Canteiro Central') {
+                return 'Central Flowerbed';
+            }
+            if (str_contains($text, 'Quantum computing applied')) {
+                return 'Computação quântica aplicada a ecossistemas.';
+            }
+            if (str_contains($text, 'Reflexões sobre')) {
+                return 'Reflections on the central flowerbed.';
+            }
             return $text;
         }
     };
@@ -122,7 +143,7 @@ MD);
     expect($ptVirtualized->metadata->translation_source)->toBe('en/articles/quantum/');
     expect($ptVirtualized->metadata->translation_source_lang)->toBe('en');
     expect($ptVirtualized->metadata->translation_source_hash)->toBe(
-        AiSummaryService::computeBodyHash('Quantum computing applied to ecosystem modeling in gardens.')
+        AiSummaryService::computeBodyHash('Quantum computing applied to ecosystem modeling in gardens.'),
     );
 
     // Cleanup

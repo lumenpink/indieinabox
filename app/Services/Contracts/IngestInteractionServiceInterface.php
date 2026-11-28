@@ -34,7 +34,7 @@ interface IngestInteractionServiceInterface
         string $source,
         string $target,
         array $verifiedContent,
-        string $status = "pending"
+        string $status = "pending",
     ): InteractionDto;
 
     /**
@@ -48,6 +48,6 @@ interface IngestInteractionServiceInterface
     public function ingestActivity(
         array $activity,
         ?array $actorData = null,
-        string $status = "pending"
+        string $status = "pending",
     ): ?InteractionDto;
 }

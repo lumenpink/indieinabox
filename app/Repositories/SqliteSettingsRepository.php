@@ -228,7 +228,7 @@ class SqliteSettingsRepository implements SettingsRepositoryInterface
 
             foreach ($kinds as $key => $config) {
                 $json = is_string($config) ? $config : json_encode($config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-                $stmt->execute([':key' => (string)$key, ':json' => $json]);
+                $stmt->execute([':key' => (string) $key, ':json' => $json]);
             }
             return true;
         } catch (Exception $e) {
@@ -248,16 +248,16 @@ class SqliteSettingsRepository implements SettingsRepositoryInterface
             foreach ($translations as $firstKey => $subArray) {
                 if (is_array($subArray)) {
                     foreach ($subArray as $secondKey => $val) {
-                        if (strlen((string)$firstKey) === 2) {
-                            $lang = (string)$firstKey;
-                            $phraseKey = (string)$secondKey;
+                        if (strlen((string) $firstKey) === 2) {
+                            $lang = (string) $firstKey;
+                            $phraseKey = (string) $secondKey;
                         } else {
-                            $phraseKey = (string)$firstKey;
-                            $lang = (string)$secondKey;
+                            $phraseKey = (string) $firstKey;
+                            $lang = (string) $secondKey;
                         }
 
                         $stmtDel->execute([':lang' => $lang, ':key' => $phraseKey]);
-                        $stmtIns->execute([':key' => $phraseKey, ':lang' => $lang, ':val' => (string)$val]);
+                        $stmtIns->execute([':key' => $phraseKey, ':lang' => $lang, ':val' => (string) $val]);
                     }
                 }
             }
@@ -279,16 +279,16 @@ class SqliteSettingsRepository implements SettingsRepositoryInterface
             foreach ($urlTranslations as $firstKey => $subArray) {
                 if (is_array($subArray)) {
                     foreach ($subArray as $secondKey => $val) {
-                        if (strlen((string)$firstKey) === 2) {
-                            $lang = (string)$firstKey;
-                            $slugKey = (string)$secondKey;
+                        if (strlen((string) $firstKey) === 2) {
+                            $lang = (string) $firstKey;
+                            $slugKey = (string) $secondKey;
                         } else {
-                            $slugKey = (string)$firstKey;
-                            $lang = (string)$secondKey;
+                            $slugKey = (string) $firstKey;
+                            $lang = (string) $secondKey;
                         }
 
                         $stmtDel->execute([':lang' => $lang, ':key' => $slugKey]);
-                        $stmtIns->execute([':key' => $slugKey, ':lang' => $lang, ':val' => (string)$val]);
+                        $stmtIns->execute([':key' => $slugKey, ':lang' => $lang, ':val' => (string) $val]);
                     }
                 }
             }

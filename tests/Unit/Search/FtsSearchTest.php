@@ -250,4 +250,3 @@ it('handles search requests via SearchController for HTML and JSON', function ()
     expect($htmlOutput)->toContain('Manifesto Hacker');
     expect($htmlOutput)->toContain('<mark>');
 });
-

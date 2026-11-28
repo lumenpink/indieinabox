@@ -128,7 +128,7 @@ it('fans out Announce activity to all group followers when post is published', f
     $sentCount = $this->service->fanOutPost(
         'gardening-tips',
         'https://example.com/post/pruning-tomatoes/',
-        'Pruning Tomatoes in Spring'
+        'Pruning Tomatoes in Spring',
     );
 
     expect($sentCount)->toBe(2);

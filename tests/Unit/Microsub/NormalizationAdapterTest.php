@@ -19,8 +19,8 @@ class NormalizationAdapterTest extends TestCase
             'summary' => 'Spoiler Alert',
             'oneOf' => [
                 ['name' => 'Option A', 'replies' => ['totalItems' => 5]],
-                ['name' => 'Option B', 'replies' => ['totalItems' => 10]]
-            ]
+                ['name' => 'Option B', 'replies' => ['totalItems' => 10]],
+            ],
         ];
 
         $entry = NormalizationAdapter::fromActivityPub($json, '<p>Pick one.</p>');
@@ -47,8 +47,8 @@ class NormalizationAdapterTest extends TestCase
             'url' => 'https://mastodon.social/@test/456',
             'anyOf' => [ // anyOf = multiple choice
                 ['name' => 'Cat', 'replies' => ['totalItems' => 3]],
-                ['name' => 'Dog', 'replies' => ['totalItems' => 7]]
-            ]
+                ['name' => 'Dog', 'replies' => ['totalItems' => 7]],
+            ],
         ];
 
         $entry = NormalizationAdapter::fromActivityPub($json, '<p>Pick all you like.</p>');

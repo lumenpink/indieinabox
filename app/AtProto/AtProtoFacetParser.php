@@ -28,7 +28,7 @@ class AtProtoFacetParser
             foreach ($matches[0] as $match) {
                 $rawUrl = (string) $match[0];
                 $byteStart = (int) $match[1];
-                
+
                 // Strip trailing punctuation if accidentally captured
                 $cleanUrl = rtrim($rawUrl, '.,;:!?');
                 $trailingBytes = strlen($rawUrl) - strlen($cleanUrl);
@@ -43,8 +43,8 @@ class AtProtoFacetParser
                         [
                             '$type' => 'app.bsky.richtext.facet#link',
                             'uri' => $cleanUrl,
-                        ]
-                    ]
+                        ],
+                    ],
                 ];
             }
         }
@@ -65,8 +65,8 @@ class AtProtoFacetParser
                         [
                             '$type' => 'app.bsky.richtext.facet#tag',
                             'tag' => $tagText,
-                        ]
-                    ]
+                        ],
+                    ],
                 ];
             }
         }
@@ -88,8 +88,8 @@ class AtProtoFacetParser
                             [
                                 '$type' => 'app.bsky.richtext.facet#mention',
                                 'did' => $mentionDids[$handle],
-                            ]
-                        ]
+                            ],
+                        ],
                     ];
                 }
             }

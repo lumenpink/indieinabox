@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Indieinabox\Commands\Handlers;
 
-use Indieinabox\ActivityPub\ActivityBuilder;
 use Indieinabox\Commands\DeletePostCommand;
 use Indieinabox\Core\Container;
 use Indieinabox\Core\Database;
@@ -23,7 +22,7 @@ class DeletePostCommandHandler
 
     public function __construct(
         ?ContentRepositoryInterface $contentRepo = null,
-        ?OutboxService $outboxService = null
+        ?OutboxService $outboxService = null,
     ) {
         $this->contentRepo = $contentRepo;
 

@@ -13,9 +13,9 @@ beforeEach(function () {
     $this->tempDir = sys_get_temp_dir() . '/indieinabox_interactions_test_' . uniqid();
     mkdir($this->tempDir);
     mkdir($this->tempDir . '/content/post', 0777, true);
-    
+
     file_put_contents($this->tempDir . '/content/post/test-interactions.md', "---\ntitle: Test Interactions\nslug: test-interactions\n---\nContent here.");
-    
+
     $this->paths = new Paths(
         $this->tempDir,
         'public_html',
@@ -23,16 +23,16 @@ beforeEach(function () {
         'public_gopher',
         'public_media',
         'content',
-        'resources'
+        'resources',
     );
     $this->site = new Site(null, $this->paths);
-    
+
     // Set absolute paths for view loading (since views are loaded from actual app dir)
     $this->appViewsDir = __DIR__ . '/../../resources/views';
-    
+
     // Set up test database
     \Indieinabox\Core\Database::disconnect();
-    
+
     $testDbPath = $this->tempDir . '/test.sqlite';
     \Indieinabox\Core\Database::$dataDir = $this->tempDir . '/data';
     \Indieinabox\Core\Database::connect($testDbPath);
@@ -47,22 +47,22 @@ afterEach(function () {
 
 it('displays distinct interaction links on index and post pages', function () {
     /** @var \Tests\TestCase|mixed $this */
-    
+
     // Mock interactions in files
     $hash = md5('post/test-interactions/');
     $notificationsDir = $this->tempDir . '/data/microsub/inbox/notifications';
     if (!is_dir($notificationsDir)) {
         mkdir($notificationsDir, 0777, true);
     }
-    
+
     // Add an approved like
     $likeYaml = "---\ninteraction_type: like\nurl: https://example.com/like\nauthor_name: Test Liker\nstatus: approved\n---\n";
     file_put_contents($notificationsDir . '/' . $hash . '_like1.md', $likeYaml);
-    
+
     // Add an approved reply
     $replyYaml = "---\ninteraction_type: reply\nurl: https://example.com/reply\nauthor_name: Test Replier\nstatus: approved\n---\nThis is a test reply";
     file_put_contents($notificationsDir . '/' . $hash . '_reply1.md', $replyYaml);
-    
+
     // Add a pending reply
     $pendingYaml = "---\ninteraction_type: reply\nurl: https://example.com/pending\nauthor_name: Test Pending\nstatus: pending\n---\nThis is a pending reply that should not be visible";
     file_put_contents($notificationsDir . '/' . $hash . '_pending1.md', $pendingYaml);
@@ -70,21 +70,21 @@ it('displays distinct interaction links on index and post pages', function () {
     // Build the page
     $builder = new SiteBuilder($this->site);
     $builder->scan($this->tempDir . '/content');
-    
+
     $pages = iterator_to_array($builder->getPages(), false);
     $page = $pages[0];
-    
+
     Assert::assertEquals('post/test-interactions/', $page->slug);
-    
+
     $site = clone clone $this->site; // Mock site context
-    
+
     // Test the summary output (index page)
     global $site;
     $site = $this->site;
     ob_start();
     include $this->appViewsDir . '/includes/summary.php';
     $summaryHtml = ob_get_clean();
-    
+
     // Check distinct links
     Assert::assertStringContainsString('interactions#likes', $summaryHtml);
     Assert::assertStringContainsString('#interactions', $summaryHtml);
@@ -93,18 +93,18 @@ it('displays distinct interaction links on index and post pages', function () {
     ob_start();
     include $this->appViewsDir . '/page.php';
     $pageHtml = ob_get_clean();
-    
+
     // Check top metadata
     Assert::assertStringContainsString('interactions#likes', $pageHtml);
-    
+
     // Check interactions block at the bottom
     Assert::assertStringContainsString('interactions#likes', $pageHtml);
-    
+
     // Check reply wrapping anchor
     $replyHash = md5('https://example.com/reply');
     Assert::assertStringContainsString('reply/' . $replyHash . '/', $pageHtml);
     Assert::assertStringContainsString('This is a test reply', $pageHtml);
-    
+
     // Check pending reply is NOT visible
     Assert::assertStringNotContainsString('This is a pending reply', $pageHtml);
     Assert::assertStringNotContainsString('Test Pending', $pageHtml);

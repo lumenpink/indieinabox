@@ -25,7 +25,7 @@ class IngestInteractionService implements IngestInteractionServiceInterface
     public function __construct(
         ?InteractionRepositoryInterface $interactionRepo = null,
         ?EventDispatcherInterface $eventDispatcher = null,
-        ?WebPushServiceInterface $webPush = null
+        ?WebPushServiceInterface $webPush = null,
     ) {
         $container = class_exists(Container::class) ? Container::getInstance() : null;
 
@@ -97,7 +97,7 @@ class IngestInteractionService implements IngestInteractionServiceInterface
             $interaction->getId(),
             $metadata,
             $interaction->getContent(),
-            $channel
+            $channel,
         );
 
         if ($saved && $channel === "notifications" && $this->webPush !== null) {
@@ -109,7 +109,7 @@ class IngestInteractionService implements IngestInteractionServiceInterface
                 "{$type} from {$author}",
                 $body,
                 "/microsub/reader?channel=notifications",
-                "interaction-" . $interaction->getId()
+                "interaction-" . $interaction->getId(),
             );
         }
 
@@ -124,7 +124,7 @@ class IngestInteractionService implements IngestInteractionServiceInterface
                 $interaction->getTarget(),
                 $interaction->getType(),
                 $author,
-                $interaction->getContent()
+                $interaction->getContent(),
             ));
         }
 
@@ -145,7 +145,7 @@ class IngestInteractionService implements IngestInteractionServiceInterface
         string $source,
         string $target,
         array $verifiedContent,
-        string $status = "pending"
+        string $status = "pending",
     ): InteractionDto {
         $dto = InteractionDto::fromWebmention($source, $target, $verifiedContent, $status);
         $this->ingest($dto);
@@ -164,7 +164,7 @@ class IngestInteractionService implements IngestInteractionServiceInterface
     public function ingestActivity(
         array $activity,
         ?array $actorData = null,
-        string $status = "pending"
+        string $status = "pending",
     ): ?InteractionDto {
         $dto = InteractionDto::fromActivityPub($activity, $actorData, $status);
         if ($dto !== null) {

@@ -9,7 +9,7 @@ it('provides high contrast and distinct default palettes for all post kinds comp
     $kinds = [
         'article', 'note', 'garden', 'reply', 'like', 'repost',
         'bookmark', 'photo', 'video', 'checkin', 'rsvp', 'listen',
-        'watch', 'read'
+        'watch', 'read',
     ];
 
     $seenBgs = [];

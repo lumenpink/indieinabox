@@ -51,9 +51,9 @@ class SearchController
         $results['type'] = $type;
 
         $isJson = (
-            (isset($_GET['format']) && $_GET['format'] === 'json') ||
-            (isset($_SERVER['HTTP_ACCEPT']) && str_contains($_SERVER['HTTP_ACCEPT'], 'application/json')) ||
-            (str_starts_with((string) ($_SERVER['REQUEST_URI'] ?? ''), '/api/search'))
+            (isset($_GET['format']) && $_GET['format'] === 'json')
+            || (isset($_SERVER['HTTP_ACCEPT']) && str_contains($_SERVER['HTTP_ACCEPT'], 'application/json'))
+            || (str_starts_with((string) ($_SERVER['REQUEST_URI'] ?? ''), '/api/search'))
         );
 
         if ($isJson) {

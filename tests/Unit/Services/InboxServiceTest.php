@@ -53,7 +53,7 @@ beforeEach(function () {
         $this->federationManager,
         $this->followService,
         $this->outboxService,
-        Database::getDb()
+        Database::getDb(),
     );
 });
 
@@ -111,7 +111,7 @@ test('InboxService handles Follow activity and queues Accept in outbox', functio
 test('InboxService handles Undo Follow activity', function () {
     $this->followService->addFollower(
         'https://remote.example/@bob',
-        'https://remote.example/@bob/inbox'
+        'https://remote.example/@bob/inbox',
     );
     expect($this->followService->isFollower('https://remote.example/@bob'))->toBeTrue();
 

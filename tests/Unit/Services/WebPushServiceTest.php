@@ -55,8 +55,8 @@ describe('WebPushService VAPID key lifecycle and JWT creation', function () {
         $parts = explode('.', $jwt);
         expect($parts)->toHaveCount(3);
 
-        $header = json_decode(base64_decode(str_pad(strtr($parts[0], '-_', '+/'), 4 * (int)ceil(strlen($parts[0])/4), '=')), true);
-        $payload = json_decode(base64_decode(str_pad(strtr($parts[1], '-_', '+/'), 4 * (int)ceil(strlen($parts[1])/4), '=')), true);
+        $header = json_decode(base64_decode(str_pad(strtr($parts[0], '-_', '+/'), 4 * (int) ceil(strlen($parts[0]) / 4), '=')), true);
+        $payload = json_decode(base64_decode(str_pad(strtr($parts[1], '-_', '+/'), 4 * (int) ceil(strlen($parts[1]) / 4), '=')), true);
 
         expect($header['alg'])->toBe('ES256');
         expect($header['typ'])->toBe('JWT');
@@ -65,7 +65,7 @@ describe('WebPushService VAPID key lifecycle and JWT creation', function () {
         expect($payload['exp'])->toBeGreaterThan(time());
 
         // Raw IEEE P1363 signature in part 3 must be 64 bytes
-        $rawSig = base64_decode(str_pad(strtr($parts[2], '-_', '+/'), 4 * (int)ceil(strlen($parts[2])/4), '='));
+        $rawSig = base64_decode(str_pad(strtr($parts[2], '-_', '+/'), 4 * (int) ceil(strlen($parts[2]) / 4), '='));
         expect(strlen($rawSig))->toBe(64);
     });
 });
@@ -79,7 +79,7 @@ describe('WebPushService subscriptions persistence', function () {
             'https://fcm.googleapis.com/fcm/send/sample-client-1',
             'BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QT9P04MgPyGZ9IzVnR6beGe8enivgv',
             'tBHItJI5svbpez7KI4CCXg',
-            'Mozilla/5.0 (X11; Linux x86_64)'
+            'Mozilla/5.0 (X11; Linux x86_64)',
         );
         expect($res)->toBeTrue();
 
@@ -92,7 +92,7 @@ describe('WebPushService subscriptions persistence', function () {
         $this->service->subscribe(
             'https://fcm.googleapis.com/fcm/send/sample-client-1',
             'updated-key',
-            'updated-auth'
+            'updated-auth',
         );
         $subsAfterUpdate = $this->service->getSubscriptions();
         expect($subsAfterUpdate)->toHaveCount(1);

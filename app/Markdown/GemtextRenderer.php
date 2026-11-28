@@ -121,7 +121,7 @@ class GemtextRenderer implements RendererInterface
         if ($node instanceof WikilinkNode) {
             $this->links[] = [
                 'target' => $node->target,
-                'label' => $node->label
+                'label' => $node->label,
             ];
             return $node->label;
         }
@@ -129,7 +129,7 @@ class GemtextRenderer implements RendererInterface
         if ($node instanceof LinkNode) {
             $this->links[] = [
                 'target' => $node->target,
-                'label' => $node->label
+                'label' => $node->label,
             ];
             return $node->label;
         }

@@ -40,7 +40,7 @@ final class InteractionDto
         string $content,
         DateTimeImmutable $publishedAt,
         string $status = "pending",
-        array $metadata = []
+        array $metadata = [],
     ) {
         $this->id = $id;
         $this->target = $target;
@@ -132,7 +132,7 @@ final class InteractionDto
         string $source,
         string $target,
         array $verifiedContent,
-        string $status = "pending"
+        string $status = "pending",
     ): self {
         $targetSlug = trim(parse_url($target, PHP_URL_PATH) ?? $target, "/");
         if ($targetSlug === "") {
@@ -178,7 +178,7 @@ final class InteractionDto
             $content,
             new DateTimeImmutable(),
             $status,
-            $metadata
+            $metadata,
         );
     }
 
@@ -193,7 +193,7 @@ final class InteractionDto
     public static function fromActivityPub(
         array $activity,
         ?array $actorData = null,
-        string $status = "pending"
+        string $status = "pending",
     ): ?self {
         $activityType = (string) ($activity["type"] ?? "");
         $actorUri = (string) (is_array($activity["actor"] ?? null) ? ($activity["actor"]["id"] ?? "") : ($activity["actor"] ?? ""));
@@ -222,7 +222,7 @@ final class InteractionDto
             $target = is_string($object) ? $object : (string) ($object["id"] ?? "");
             $type = "like";
             // Misskey reaction: content or _misskey_reaction
-            $reaction = (string)($activity["content"] ?? ($activity["_misskey_reaction"] ?? ""));
+            $reaction = (string) ($activity["content"] ?? ($activity["_misskey_reaction"] ?? ""));
             if ($reaction !== "") {
                 $meta["reaction"] = $reaction;
             }
@@ -247,14 +247,14 @@ final class InteractionDto
                 $mediaItems = [];
                 foreach ($attachments as $att) {
                     if (is_array($att) && isset($att["url"])) {
-                        $url = is_array($att["url"]) ? ($att["url"]["href"] ?? ($att["url"]["url"] ?? "")) : (string)$att["url"];
+                        $url = is_array($att["url"]) ? ($att["url"]["href"] ?? ($att["url"]["url"] ?? "")) : (string) $att["url"];
                         if ($url !== "") {
                             $mediaItems[] = [
                                 "url" => $url,
-                                "type" => (string)($att["type"] ?? "Image"),
-                                "alt" => (string)($att["name"] ?? ($att["summary"] ?? "")),
-                                "blurhash" => (string)($att["blurhash"] ?? ""),
-                                "focal_point" => $att["focalPoint"] ?? ($att["focal_point"] ?? null)
+                                "type" => (string) ($att["type"] ?? "Image"),
+                                "alt" => (string) ($att["name"] ?? ($att["summary"] ?? "")),
+                                "blurhash" => (string) ($att["blurhash"] ?? ""),
+                                "focal_point" => $att["focalPoint"] ?? ($att["focal_point"] ?? null),
                             ];
                         }
                     }
@@ -304,7 +304,7 @@ final class InteractionDto
             $content,
             $published,
             $status,
-            $meta
+            $meta,
         );
     }
 
@@ -334,7 +334,7 @@ final class InteractionDto
             (string) ($data["content"] ?? ""),
             $published,
             (string) ($data["status"] ?? "pending"),
-            isset($data["metadata"]) && is_array($data["metadata"]) ? $data["metadata"] : []
+            isset($data["metadata"]) && is_array($data["metadata"]) ? $data["metadata"] : [],
         );
     }
 

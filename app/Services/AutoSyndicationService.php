@@ -1,10 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Indieinabox\Services;
 
 use Indieinabox\Site\Site;
-use Indieinabox\Core\Database;
 use Indieinabox\AtProto\BskySyndicationService;
 use Indieinabox\Nostr\NostrSyndicationService;
 use Indieinabox\Nostr\NostrService;
@@ -18,7 +18,7 @@ class AutoSyndicationService
     public function __construct(Site $site)
     {
         $this->site = $site;
-        $configContentDir = (string)($site->config['contentdir'] ?? '../content');
+        $configContentDir = (string) ($site->config['contentdir'] ?? '../content');
         if (str_starts_with($configContentDir, '/')) {
             $this->contentDir = rtrim($configContentDir, '/');
         } else {
@@ -51,7 +51,7 @@ class AutoSyndicationService
     private function scanDirectory(string $dir, string $kind, int $cutoff): void
     {
         $iterator = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS | \FilesystemIterator::FOLLOW_SYMLINKS)
+            new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS | \FilesystemIterator::FOLLOW_SYMLINKS),
         );
 
         foreach ($iterator as $fileInfo) {
@@ -66,8 +66,10 @@ class AutoSyndicationService
 
     private function processFile(string $filePath, string $kind, int $cutoff): void
     {
-        $raw = (string)@file_get_contents($filePath);
-        if ($raw === '') return;
+        $raw = (string) @file_get_contents($filePath);
+        if ($raw === '') {
+            return;
+        }
 
         if (!preg_match('/^---\r?\n(.*?)\r?\n---\r?\n(.*)$/s', $raw, $matches)) {
             return;
@@ -77,9 +79,9 @@ class AutoSyndicationService
         $body = $matches[2];
 
         // 1. Regra no-syndicate: Se existir como campo ou tag, aborta imediatamente
-        if (preg_match('/(^|\n)no-syndicate\s*:/i', $frontmatterStr) || 
-            preg_match('/tags:.*?[-\s]+no-syndicate/is', $frontmatterStr) ||
-            stripos($raw, '#no-syndicate') !== false) {
+        if (preg_match('/(^|\n)no-syndicate\s*:/i', $frontmatterStr)
+            || preg_match('/tags:.*?[-\s]+no-syndicate/is', $frontmatterStr)
+            || stripos($raw, '#no-syndicate') !== false) {
             return;
         }
 
@@ -92,7 +94,7 @@ class AutoSyndicationService
             }
         }
         if ($dateTimestamp <= 0) {
-            $dateTimestamp = (int)@filemtime($filePath);
+            $dateTimestamp = (int) @filemtime($filePath);
         }
 
         if ($dateTimestamp < $cutoff) {

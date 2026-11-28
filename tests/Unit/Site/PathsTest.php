@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Indieinabox\Site\Paths;
 
-
 it(
     'Create Paths class with default values',
     function () {
@@ -16,7 +15,7 @@ it(
         expect($paths->outputDirGopher)->toBe('public_gopher');
         expect($paths->outputDirMedia)->toBe('public_html/media');
         expect($paths->contentDir)->toBe('content');
-    }
+    },
 );
 
 it(
@@ -30,7 +29,7 @@ it(
         expect($paths->outputDirGopher)->toBe('custom_gopher');
         expect($paths->outputDirMedia)->toBe('custom_media');
         expect($paths->contentDir)->toBe('custom_content');
-    }
+    },
 );
 
 it('resolves relative content path', function () {

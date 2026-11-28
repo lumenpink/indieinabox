@@ -122,4 +122,3 @@ it('queries Pages collection using SpecificationInterface and composite specific
     expect($phpPosts)->toHaveCount(2)
         ->and(array_keys($phpPosts))->toEqualCanonicalizing(['art-en', 'art-pt']);
 });
-

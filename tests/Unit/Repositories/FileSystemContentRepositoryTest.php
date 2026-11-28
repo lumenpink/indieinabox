@@ -18,7 +18,7 @@ beforeEach(function () {
         $this->tempDir . '/public_gopher',
         $this->tempDir . '/public_media',
         'content',
-        'resources'
+        'resources',
     );
     $this->site = new Site(null, $paths);
     $this->repo = new FileSystemContentRepository($this->tempDir . '/content', $this->site);
@@ -67,7 +67,7 @@ describe('FileSystemContentRepository', function () {
             ['title' => 'My First Post'],
             null,
             '2026',
-            '09'
+            '09',
         );
 
         expect(file_exists($filepath))->toBeTrue();
@@ -96,7 +96,7 @@ describe('FileSystemContentRepository', function () {
             [],
             null,
             '2026',
-            '09'
+            '09',
         );
 
         // Next slug should have suffix -1

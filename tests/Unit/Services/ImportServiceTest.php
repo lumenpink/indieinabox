@@ -9,7 +9,6 @@ use Indieinabox\Services\ExportService;
 use Indieinabox\Services\ImportService;
 use Indieinabox\Site\Paths;
 use Indieinabox\Site\Site;
-use PDO;
 
 beforeEach(function () {
     $this->tempDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'iiab_test_import_' . bin2hex(random_bytes(6));
@@ -39,7 +38,7 @@ afterEach(function () {
     if (isset($this->tempDir) && is_dir($this->tempDir)) {
         $items = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator($this->tempDir, \RecursiveDirectoryIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::CHILD_FIRST
+            \RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($items as $item) {
             if ($item->isDir()) {
@@ -77,8 +76,8 @@ test('ImportService inspect detects missing or invalid files in bundle', functio
     file_put_contents($badDir . '/manifest.json', json_encode([
         'format_version' => '1.0',
         'files' => [
-            ['path' => 'nonexistent.txt', 'sha256' => 'invalidhash']
-        ]
+            ['path' => 'nonexistent.txt', 'sha256' => 'invalidhash'],
+        ],
     ]));
 
     $badTar = $this->tempDir . '/bad_bundle.tar';
@@ -132,8 +131,8 @@ test('ImportService throws exception if checksum validation fails during import'
     file_put_contents($badDir . '/manifest.json', json_encode([
         'format_version' => '1.0',
         'files' => [
-            ['path' => 'dummy.txt', 'sha256' => 'deadbeefcafebabe']
-        ]
+            ['path' => 'dummy.txt', 'sha256' => 'deadbeefcafebabe'],
+        ],
     ]));
 
     $badTar = $this->tempDir . '/tampered.tar';

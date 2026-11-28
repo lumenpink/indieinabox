@@ -58,7 +58,7 @@ class Paths
         string $outputDirGopher = "public_gopher",
         string $outputDirMedia = "public_html/media",
         string $contentDir = "content",
-        string $themeDir = "resources"
+        string $themeDir = "resources",
     ) {
         $this->baseDir = $baseDir;
         $this->outputDirHtml = $outputDirHtml;
@@ -71,7 +71,7 @@ class Paths
 
     /**
      * Retrieves the absolute path to the content directory.
-     * 
+     *
      * @return string
      */
     public function getContentPath(): string
@@ -80,7 +80,7 @@ class Paths
         if (str_starts_with($this->contentDir, DIRECTORY_SEPARATOR) || preg_match('#^[a-zA-Z]:\\\\#', $this->contentDir)) {
             return rtrim($this->contentDir, DIRECTORY_SEPARATOR);
         }
-        
+
         return rtrim($this->baseDir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . trim($this->contentDir, DIRECTORY_SEPARATOR);
     }
 }

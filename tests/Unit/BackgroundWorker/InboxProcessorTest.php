@@ -42,16 +42,16 @@ test('InboxProcessor exits cleanly when inbox queue is empty', function () {
 test('InboxProcessor processes Follow ActivityPub activity and enqueues Accept', function () {
     $followPayload = [
         'headers' => [
-            'signature' => 'keyId="https://remote.social/actor#main-key",headers="(request-target) host date",signature="dummy"'
+            'signature' => 'keyId="https://remote.social/actor#main-key",headers="(request-target) host date",signature="dummy"',
         ],
         'body' => json_encode([
             '@context' => 'https://www.w3.org/ns/activitystreams',
             'type' => 'Follow',
             'actor' => 'https://remote.social/actor',
-            'object' => 'https://example.com/actor'
+            'object' => 'https://example.com/actor',
         ]),
         'method' => 'POST',
-        'path' => '/inbox'
+        'path' => '/inbox',
     ];
 
     $this->db->prepare("INSERT INTO inbox_queue (type, payload_json, created_at) VALUES ('activitypub', ?, ?)")
@@ -61,8 +61,8 @@ test('InboxProcessor processes Follow ActivityPub activity and enqueues Accept',
         return [
             'publicKey' => [
                 'id' => 'https://remote.social/actor#main-key',
-                'publicKeyPem' => 'dummy-pem'
-            ]
+                'publicKeyPem' => 'dummy-pem',
+            ],
         ];
     };
 
@@ -192,4 +192,3 @@ test('InboxProcessor delegates activitypub create ingestion to IngestInteraction
         ->and($spy->activityCalled['activity']['actor'])->toBe('https://remote.social/actor')
         ->and($spy->activityCalled['status'])->toBe('pending');
 });
-

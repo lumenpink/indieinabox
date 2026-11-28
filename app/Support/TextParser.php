@@ -58,7 +58,7 @@ class TextParser
 
         $custom = [
             'Ä' => 'Ae', 'ä' => 'ae', 'Ö' => 'Oe', 'ö' => 'oe',
-            'Ü' => 'Ue', 'ü' => 'ue', 'ß' => 'ss', 'Æ' => 'Ae', 'æ' => 'ae'
+            'Ü' => 'Ue', 'ü' => 'ue', 'ß' => 'ss', 'Æ' => 'Ae', 'æ' => 'ae',
         ];
         $string = str_replace(array_keys($custom), array_values($custom), $string);
 

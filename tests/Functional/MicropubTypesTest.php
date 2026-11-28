@@ -52,10 +52,10 @@ beforeEach(function () use ($funcTypesTempDir) {
     $_POST = [];
     $_SERVER = [];
     $_FILES = [];
-    
+
     // Set up test database
     \Indieinabox\Core\Database::disconnect();
-    
+
     $testDbPath = $funcTypesTempDir . '/test.sqlite';
     \Indieinabox\Core\Database::$dataDir = $funcTypesTempDir;
     \Indieinabox\Core\Database::connect($testDbPath);
@@ -64,14 +64,14 @@ beforeEach(function () use ($funcTypesTempDir) {
 
     // Insert a valid token
     $db->exec("INSERT INTO indieauth_tokens (token_hash, client_id, scope, me, created_at) VALUES ('" . hash('sha256', 'valid-token-123') . "', 'https://client.example.com', 'create update delete media', 'https://example.com/', " . time() . ")");
-    
+
     // Set Site configuration
     $paths = new \Indieinabox\Site\Paths($funcTypesTempDir, $funcTypesTempDir . '/public_html', $funcTypesTempDir . '/public_gemini', $funcTypesTempDir . '/public_gopher', $funcTypesTempDir . '/public_media', $funcTypesTempDir . '/content', $funcTypesTempDir . '/resources');
     $this->site = new Site(null, $paths);
     if (!is_dir($this->site->paths->contentDir)) {
         mkdir($this->site->paths->contentDir, 0777, true);
     }
-    
+
     $this->micropubMock = new MockMicropubTypesHandler($this->site);
 });
 
@@ -79,7 +79,7 @@ afterEach(function () use ($funcTypesTempDir) {
     if (is_dir($funcTypesTempDir)) {
         $files = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($funcTypesTempDir, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($files as $fileinfo) {
             $todo = ($fileinfo->isDir() && !$fileinfo->isLink()) ? 'rmdir' : 'unlink';
@@ -89,7 +89,8 @@ afterEach(function () use ($funcTypesTempDir) {
     }
 });
 
-function helperFindLastCreatedPost(string $contentDir): ?string {
+function helperFindLastCreatedPost(string $contentDir): ?string
+{
     $files = [];
     $iter = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($contentDir));
     foreach ($iter as $file) {
@@ -106,23 +107,23 @@ it('discovers reply type correctly', function () {
     $_SERVER['REQUEST_METHOD'] = 'POST';
     $_SERVER['HTTP_AUTHORIZATION'] = 'Bearer valid-token-123';
     $_SERVER['CONTENT_TYPE'] = 'application/json';
-    
+
     $payload = [
         'type' => ['h-entry'],
         'properties' => [
             'content' => ['This is a reply.'],
-            'in-reply-to' => ['https://example.com/post/123']
-        ]
+            'in-reply-to' => ['https://example.com/post/123'],
+        ],
     ];
     $this->micropubMock->mockJsonInput = json_encode($payload);
     $this->micropubMock->handle();
-    
+
     $lastPostPath = helperFindLastCreatedPost($this->site->paths->contentDir);
     expect($lastPostPath)->not->toBeNull();
-    
+
     // Check if it's saved in the reply directory
     expect(strpos($lastPostPath, '/content/reply/'))->not->toBeFalse();
-    
+
     $content = file_get_contents($lastPostPath);
     expect($content)->toContain('in_reply_to: "https://example.com/post/123"');
 });
@@ -132,20 +133,20 @@ it('discovers like type correctly', function () {
     $_SERVER['REQUEST_METHOD'] = 'POST';
     $_SERVER['HTTP_AUTHORIZATION'] = 'Bearer valid-token-123';
     $_SERVER['CONTENT_TYPE'] = 'application/json';
-    
+
     $payload = [
         'type' => ['h-entry'],
         'properties' => [
-            'like-of' => ['https://example.com/post/123']
-        ]
+            'like-of' => ['https://example.com/post/123'],
+        ],
     ];
     $this->micropubMock->mockJsonInput = json_encode($payload);
     $this->micropubMock->handle();
-    
+
     $lastPostPath = helperFindLastCreatedPost($this->site->paths->contentDir);
     expect($lastPostPath)->not->toBeNull();
     expect(strpos($lastPostPath, '/content/like/'))->not->toBeFalse();
-    
+
     $content = file_get_contents($lastPostPath);
     expect($content)->toContain('like_of: "https://example.com/post/123"');
 });
@@ -155,23 +156,23 @@ it('discovers rsvp type correctly', function () {
     $_SERVER['REQUEST_METHOD'] = 'POST';
     $_SERVER['HTTP_AUTHORIZATION'] = 'Bearer valid-token-123';
     $_SERVER['CONTENT_TYPE'] = 'application/json';
-    
+
     $payload = [
         'type' => ['h-entry'],
         'properties' => [
             'in-reply-to' => ['https://example.com/event/123'],
-            'rsvp' => ['yes']
-        ]
+            'rsvp' => ['yes'],
+        ],
     ];
     $this->micropubMock->mockJsonInput = json_encode($payload);
     $this->micropubMock->handle();
-    
+
     $lastPostPath = helperFindLastCreatedPost($this->site->paths->contentDir);
     expect($lastPostPath)->not->toBeNull();
-    
+
     // According to W3C, rsvp > in-reply-to
     expect(strpos($lastPostPath, '/content/rsvp/'))->not->toBeFalse();
-    
+
     $content = file_get_contents($lastPostPath);
     expect($content)->toContain('rsvp: "yes"');
     expect($content)->toContain('in_reply_to: "https://example.com/event/123"');
@@ -182,16 +183,16 @@ it('discovers bookmark type correctly', function () {
     $_SERVER['REQUEST_METHOD'] = 'POST';
     $_SERVER['HTTP_AUTHORIZATION'] = 'Bearer valid-token-123';
     $_SERVER['CONTENT_TYPE'] = 'application/json';
-    
+
     $payload = [
         'type' => ['h-entry'],
         'properties' => [
-            'bookmark-of' => ['https://example.com/article/123']
-        ]
+            'bookmark-of' => ['https://example.com/article/123'],
+        ],
     ];
     $this->micropubMock->mockJsonInput = json_encode($payload);
     $this->micropubMock->handle();
-    
+
     $lastPostPath = helperFindLastCreatedPost($this->site->paths->contentDir);
     expect($lastPostPath)->not->toBeNull();
     expect(strpos($lastPostPath, '/content/bookmark/'))->not->toBeFalse();

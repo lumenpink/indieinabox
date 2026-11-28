@@ -11,7 +11,7 @@ use Opis\JsonSchema\Errors\ErrorFormatter;
 /**
  * Integration tests that validate the canonical JSON example files
  * against the formal ExtendedEntry JSON Schema.
- * 
+ *
  * This ensures that any change to the schema or the examples
  * keeps both in sync and valid.
  */
@@ -76,8 +76,8 @@ class ExtendedEntrySchemaTest extends TestCase
             '_indieinabox' => [
                 'network' => 'activitypub',
                 'origin_server' => 'example.com',
-                'capabilities' => ['INVALID_CAPABILITY']
-            ]
+                'capabilities' => ['INVALID_CAPABILITY'],
+            ],
         ]));
 
         $result = $this->validator->validate($data, $schema);
@@ -96,8 +96,8 @@ class ExtendedEntrySchemaTest extends TestCase
             '_indieinabox' => [
                 'network' => 'bluesky', // not in enum
                 'origin_server' => 'bsky.social',
-                'capabilities' => ['reply']
-            ]
+                'capabilities' => ['reply'],
+            ],
         ]));
 
         $result = $this->validator->validate($data, $schema);

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Functional;
 
 use PHPUnit\Framework\TestCase;
-use Indieinabox\BackgroundWorker\BackgroundWorker;
 use Indieinabox\Site\Site;
 use Indieinabox\Core\Database;
 
@@ -20,7 +19,7 @@ class WebmentionDiscoveryFunctionalTest extends TestCase
         if (file_exists($this->dbPath)) {
             unlink($this->dbPath);
         }
-        
+
         Database::connect($this->dbPath);
     }
 
@@ -35,7 +34,7 @@ class WebmentionDiscoveryFunctionalTest extends TestCase
     public function testProcessWebmentionDiscoveryUpdatesQueue(): void
     {
         $db = Database::getDb();
-        
+
         // Insert a dummy domain that needs checking
         $stmt = $db->prepare("INSERT INTO webmention_discovery_cache (domain, supports_webmention, last_checked) VALUES ('localhost', 0, 0)");
         $stmt->execute();
@@ -44,7 +43,7 @@ class WebmentionDiscoveryFunctionalTest extends TestCase
         $site = new Site();
 
         $discovery = new \Indieinabox\BackgroundWorker\WebmentionDiscovery($site, $db, fn(string $url) => false);
-        
+
         // Capture output to prevent clutter
         ob_start();
         $discovery->process();
@@ -58,7 +57,7 @@ class WebmentionDiscoveryFunctionalTest extends TestCase
         $row = $stmt->fetch(\PDO::FETCH_ASSOC);
 
         $this->assertGreaterThan(0, $row['last_checked']);
-        // Since localhost doesn't actually have webmention headers here, it should be 0, 
+        // Since localhost doesn't actually have webmention headers here, it should be 0,
         // but the fact that last_checked updated proves the worker ran.
         $this->assertEquals(0, $row['supports_webmention']);
     }

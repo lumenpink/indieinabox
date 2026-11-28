@@ -185,7 +185,7 @@ class DateFormatter
                 $dateB = $b instanceof Page ? $b->date : ($b["date"] ?? -1);
 
                 return $dateB <=> $dateA;
-            }
+            },
         );
 
         return $pages;

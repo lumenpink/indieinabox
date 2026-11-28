@@ -110,7 +110,7 @@ class TwtxtManager
             function ($matches) {
                 return "{$matches[1]} ({$matches[2]})";
             },
-            $text
+            $text,
         );
 
         // 2. Convert Obsidian wikilinks with alias: [[Target|Label]] -> Label
@@ -119,7 +119,7 @@ class TwtxtManager
             function ($matches) {
                 return trim($matches[2]);
             },
-            $text
+            $text,
         );
 
         // 3. Convert simple Obsidian wikilinks: [[Target]] -> Target
@@ -128,7 +128,7 @@ class TwtxtManager
             function ($matches) {
                 return trim($matches[1]);
             },
-            $text
+            $text,
         );
 
         // 4. Remove bold/italics markers: **, *, _, `
@@ -236,7 +236,7 @@ class TwtxtManager
                 $url = htmlspecialchars_decode($matches[2]);
                 return '<a href="' . htmlspecialchars($url, ENT_QUOTES) . '" class="mention">@' . $nick . '</a>';
             },
-            $html
+            $html,
         ) ?? $html;
 
         // 3. Parse Markdown media embeds: ![alt](url)
@@ -260,7 +260,7 @@ class TwtxtManager
                 $mediaPlaceholders[$key] = $tag;
                 return $key;
             },
-            $html
+            $html,
         ) ?? $html;
 
         // 4. Parse Markdown links: [Label](https://url)
@@ -271,7 +271,7 @@ class TwtxtManager
                 $url = htmlspecialchars_decode($matches[2]);
                 return '<a href="' . htmlspecialchars($url, ENT_QUOTES) . '" target="_blank" rel="noopener">' . $label . '</a>';
             },
-            $html
+            $html,
         ) ?? $html;
 
         // 5. Parse Yarns subject tags: (#hash_or_subject)
@@ -283,7 +283,7 @@ class TwtxtManager
                 $subjectPlaceholders[$key] = '<span class="twtxt-subject">(#' . $m[1] . ')</span>';
                 return $key;
             },
-            $html
+            $html,
         ) ?? $html;
 
         // 6. Parse Yarns inline markdown:
@@ -303,7 +303,7 @@ class TwtxtManager
         $html = preg_replace(
             '/(?<![="])(https?:\/\/[^\s\)\>]+)/i',
             '<a href="$1" target="_blank" rel="noopener">$1</a>',
-            $html
+            $html,
         ) ?? $html;
 
         // 8. Parse hashtags: #tag
@@ -312,7 +312,7 @@ class TwtxtManager
             function ($m) {
                 return '<a href="https://hub.twtxt.org/search?tag=' . $m[1] . '" class="hashtag">#' . $m[1] . '</a>';
             },
-            $html
+            $html,
         ) ?? $html;
 
         // 9. Restore placeholders (subjects, media, inline code)
@@ -553,8 +553,8 @@ class TwtxtManager
         $options = [
             'http' => [
                 'timeout' => 2.0, // Low timeout to prevent build blocking
-                'header' => "User-Agent: Indieinabox/1.0 (Twtxt Fetcher)\r\n"
-            ]
+                'header' => "User-Agent: Indieinabox/1.0 (Twtxt Fetcher)\r\n",
+            ],
         ];
         $context = stream_context_create($options);
         return @file_get_contents($url, false, $context);

@@ -56,9 +56,11 @@
                                     <strong><a class="p-author h-card" href="<?= htmlspecialchars($reply['url']) ?>" rel="nofollow"><?= htmlspecialchars($reply['author_name'] ?? $reply['url']) ?></a></strong>
                                     <?php
                                     $baseDir = str_ends_with($page->slug, '.html') ? dirname($page->slug) : rtrim($page->slug, '/');
-                                    if ($baseDir === '.' || $baseDir === '\\') $baseDir = '';
-                                    $replyUrl = $page->relpath . ltrim($baseDir ? $baseDir . '/' : '', '/') . 'reply/' . md5($reply['url']) . '/';
-                                    ?>
+                            if ($baseDir === '.' || $baseDir === '\\') {
+                                $baseDir = '';
+                            }
+                            $replyUrl = $page->relpath . ltrim($baseDir ? $baseDir . '/' : '', '/') . 'reply/' . md5($reply['url']) . '/';
+                            ?>
                                     <a href="<?= $replyUrl ?>" style="margin-left: 10px; font-size: 0.85em; opacity: 0.7;">
                                         <?= \Indieinabox\Localization\Translator::translate('Permalink') ?>
                                     </a>

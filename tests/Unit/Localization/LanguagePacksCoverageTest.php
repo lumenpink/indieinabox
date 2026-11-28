@@ -41,8 +41,8 @@ it('applies locale presets to configuration array cleanly without overriding unl
     $config = [
         'lang' => ['pt-BR', 'en'],
         'translations' => [
-            'Home' => ['pt-BR' => 'Meu Início']
-        ]
+            'Home' => ['pt-BR' => 'Meu Início'],
+        ],
     ];
 
     $applied = LocaleManager::applyLocale($config, 'pt-BR', false);

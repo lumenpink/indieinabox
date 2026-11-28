@@ -78,15 +78,15 @@ class ActivityPubC2SService implements ActivityPubC2SInterface
         $targetInboxes = [];
         $recipients = array_merge(
             is_array($payload['to'] ?? null) ? $payload['to'] : (isset($payload['to']) ? [$payload['to']] : []),
-            is_array($payload['cc'] ?? null) ? $payload['cc'] : (isset($payload['cc']) ? [$payload['cc']] : [])
+            is_array($payload['cc'] ?? null) ? $payload['cc'] : (isset($payload['cc']) ? [$payload['cc']] : []),
         );
 
         $hasPublicOrFollowers = false;
         foreach ($recipients as $recipient) {
             if (is_string($recipient)) {
-                if ($recipient === 'https://www.w3.org/ns/activitystreams#Public' ||
-                    $recipient === 'as:Public' ||
-                    str_ends_with($recipient, '/followers')) {
+                if ($recipient === 'https://www.w3.org/ns/activitystreams#Public'
+                    || $recipient === 'as:Public'
+                    || str_ends_with($recipient, '/followers')) {
                     $hasPublicOrFollowers = true;
                 }
             }

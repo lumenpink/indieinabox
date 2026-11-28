@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use PHPUnit\Framework\TestCase;
 use Indieinabox\Site\Site;
 use Indieinabox\Site\Paths;
 use Indieinabox\SiteBuilder\SiteBuilder;
@@ -23,7 +22,7 @@ beforeEach(function () {
     // Create dummy content
     file_put_contents($this->tempDir . '/content/test.md', "# Test Page\nThis is a test.");
     file_put_contents($this->tempDir . '/content/media/image.jpg', "dummy image data");
-    
+
     // Create minimal view templates
     file_put_contents($this->tempDir . '/resources/views/page.php', "<html><body><?= \$p->content ?></body></html>");
     file_put_contents($this->tempDir . '/resources/views/index.php', "<html><body>Index: <?= \$p->content ?></body></html>");
@@ -36,7 +35,7 @@ beforeEach(function () {
         'public_gopher',
         'public_media',
         'content',
-        'resources'
+        'resources',
     );
     $this->site = new Site(null, $paths);
     $this->builder = new SiteBuilder($this->site);
@@ -79,8 +78,7 @@ test('SiteBuilder generates output for html, gemini, gopher, and copies media', 
 });
 
 test('SiteBuilder accepts and injects custom TaxonomyServiceInterface into publishers', function () {
-    $customTaxonomy = new class($this->site) extends \Indieinabox\Taxonomy\TaxonomyService {
-    };
+    $customTaxonomy = new class ($this->site) extends \Indieinabox\Taxonomy\TaxonomyService {};
 
     $builder = new SiteBuilder(
         $this->site,
@@ -92,7 +90,7 @@ test('SiteBuilder accepts and injects custom TaxonomyServiceInterface into publi
         null,
         null,
         null,
-        $customTaxonomy
+        $customTaxonomy,
     );
 
     expect($builder->getTaxonomyService())->toBe($customTaxonomy)

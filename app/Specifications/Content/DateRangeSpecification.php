@@ -18,7 +18,7 @@ class DateRangeSpecification extends CompositeSpecification
 
     public function __construct(
         DateTimeInterface|string|null $from = null,
-        DateTimeInterface|string|null $to = null
+        DateTimeInterface|string|null $to = null,
     ) {
         $this->from = $this->parseDate($from);
         $this->to = $this->parseDate($to);

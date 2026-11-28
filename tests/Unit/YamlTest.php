@@ -13,7 +13,7 @@ it('loads YAML configuration from a string', function () {
     expect($parsed)->toBe([
         'title' => 'Indie Site',
         'author' => '~lumen',
-        'buildall' => true
+        'buildall' => true,
     ]);
 });
 
@@ -22,8 +22,8 @@ it('dumps PHP array to YAML string representation', function () {
         'name' => 'Indieinabox',
         'version' => '1.0.0',
         'options' => [
-            'minify' => true
-        ]
+            'minify' => true,
+        ],
     ];
 
     $yaml = new Yaml();

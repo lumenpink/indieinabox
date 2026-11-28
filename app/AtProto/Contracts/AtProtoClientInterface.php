@@ -45,7 +45,7 @@ interface AtProtoClientInterface
         string $collection,
         array $record,
         string $accessJwt,
-        string $pdsUrl
+        string $pdsUrl,
     ): array;
 
     /**

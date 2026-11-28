@@ -12,7 +12,6 @@ use Indieinabox\Repositories\Contracts\ContentRepositoryInterface;
 use Indieinabox\Repositories\FileSystemContentRepository;
 use Indieinabox\Services\Contracts\MediaProxyServiceInterface;
 use Indieinabox\Services\Contracts\MicrosubFilterServiceInterface;
-use Indieinabox\Services\MicrosubFilterService;
 use Indieinabox\Site\Site;
 use Indieinabox\Support\Yaml;
 
@@ -37,7 +36,7 @@ class DiscoveryService implements DiscoveryServiceInterface
         ?ContentRepositoryInterface $contentRepo = null,
         ?MediaProxyServiceInterface $mediaProxy = null,
         ?MicrosubFilterServiceInterface $filterService = null,
-        int $cacheTtl = 60
+        int $cacheTtl = 60,
     ) {
         $this->db = $db ?? Database::getDb();
         $this->site = $site;
@@ -62,10 +61,10 @@ class DiscoveryService implements DiscoveryServiceInterface
     private function ensureCacheTable(): void
     {
         $this->db->exec(
-            'CREATE TABLE IF NOT EXISTS discovery_cache (' .
-            'cache_key TEXT PRIMARY KEY, ' .
-            'payload TEXT NOT NULL, ' .
-            'expires_at INTEGER NOT NULL)'
+            'CREATE TABLE IF NOT EXISTS discovery_cache ('
+            . 'cache_key TEXT PRIMARY KEY, '
+            . 'payload TEXT NOT NULL, '
+            . 'expires_at INTEGER NOT NULL)',
         );
     }
 
@@ -93,7 +92,7 @@ class DiscoveryService implements DiscoveryServiceInterface
 
             if (!empty($item['tags']) && is_array($item['tags'])) {
                 foreach ($item['tags'] as $t) {
-                    $cleanTag = strtolower(ltrim((string)$t, '#'));
+                    $cleanTag = strtolower(ltrim((string) $t, '#'));
                     if ($cleanTag !== '') {
                         $tagsCount[$cleanTag] = ($tagsCount[$cleanTag] ?? 0) + 1;
                     }
@@ -119,7 +118,7 @@ class DiscoveryService implements DiscoveryServiceInterface
             // Tag filter
             if (!empty($filters['tag'])) {
                 $targetTag = strtolower(ltrim(trim((string) $filters['tag']), '#'));
-                $itemTags = array_map(fn ($t) => strtolower(ltrim((string) $t, '#')), $item['tags'] ?? []);
+                $itemTags = array_map(fn($t) => strtolower(ltrim((string) $t, '#')), $item['tags'] ?? []);
                 if (!in_array($targetTag, $itemTags, true)) {
                     // Check if present in content
                     if (!str_contains(strtolower($item['content']['text'] ?? ''), '#' . $targetTag)) {
@@ -141,7 +140,7 @@ class DiscoveryService implements DiscoveryServiceInterface
         }));
 
         // Sort descending by publication timestamp
-        usort($filtered, fn (array $a, array $b) => ($b['published_ts'] ?? 0) <=> ($a['published_ts'] ?? 0));
+        usort($filtered, fn(array $a, array $b) => ($b['published_ts'] ?? 0) <=> ($a['published_ts'] ?? 0));
 
         $total = count($filtered);
         $paginatedItems = array_slice($filtered, $offset, $limit);
@@ -345,7 +344,7 @@ class DiscoveryService implements DiscoveryServiceInterface
     {
         $files = [];
         $iterator = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
+            new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
         );
 
         /** @var \SplFileInfo $fileInfo */
@@ -387,9 +386,9 @@ class DiscoveryService implements DiscoveryServiceInterface
     {
         try {
             $stmt = $this->db->prepare(
-                'INSERT INTO discovery_cache (cache_key, payload, expires_at) ' .
-                'VALUES (:key, :payload, :expires) ' .
-                'ON CONFLICT(cache_key) DO UPDATE SET payload = excluded.payload, expires_at = excluded.expires_at'
+                'INSERT INTO discovery_cache (cache_key, payload, expires_at) '
+                . 'VALUES (:key, :payload, :expires) '
+                . 'ON CONFLICT(cache_key) DO UPDATE SET payload = excluded.payload, expires_at = excluded.expires_at',
             );
             $stmt->bindValue(':key', $key, PDO::PARAM_STR);
             $stmt->bindValue(':payload', json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), PDO::PARAM_STR);

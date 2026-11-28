@@ -49,44 +49,44 @@ class AtomParser implements FeedParserInterface
             return [];
         }
 
-        $authorName = (string)($xml->title ?? 'Unknown');
+        $authorName = (string) ($xml->title ?? 'Unknown');
         $authorPhoto = '';
         if (isset($xml->icon)) {
-            $authorPhoto = (string)$xml->icon;
+            $authorPhoto = (string) $xml->icon;
         } elseif (isset($xml->logo)) {
-            $authorPhoto = (string)$xml->logo;
+            $authorPhoto = (string) $xml->logo;
         }
 
         $items = [];
         if (isset($xml->entry)) {
             foreach ($xml->entry as $entry) {
-                $id = (string)($entry->id ?? '');
+                $id = (string) ($entry->id ?? '');
                 $url = '';
                 if (isset($entry->link)) {
                     foreach ($entry->link as $link) {
-                        if ((string)$link['rel'] === 'alternate' || empty($link['rel'])) {
-                            $url = (string)$link['href'];
+                        if ((string) $link['rel'] === 'alternate' || empty($link['rel'])) {
+                            $url = (string) $link['href'];
                             break;
                         }
                     }
                     if (!$url && isset($entry->link['href'])) {
-                        $url = (string)$entry->link['href'];
+                        $url = (string) $entry->link['href'];
                     }
                 }
 
                 $contentStr = '';
                 if (isset($entry->content)) {
-                    $contentStr = (string)$entry->content;
+                    $contentStr = (string) $entry->content;
                 } elseif (isset($entry->summary)) {
-                    $contentStr = (string)$entry->summary;
+                    $contentStr = (string) $entry->summary;
                 }
 
                 $published = isset($entry->published)
-                    ? (strtotime((string)$entry->published) ?: time())
-                    : (isset($entry->updated) ? (strtotime((string)$entry->updated) ?: time()) : time());
+                    ? (strtotime((string) $entry->published) ?: time())
+                    : (isset($entry->updated) ? (strtotime((string) $entry->updated) ?: time()) : time());
 
-                $entryAuthor = isset($entry->author->name) ? (string)$entry->author->name : $authorName;
-                $title = isset($entry->title) ? (string)$entry->title : null;
+                $entryAuthor = isset($entry->author->name) ? (string) $entry->author->name : $authorName;
+                $title = isset($entry->title) ? (string) $entry->title : null;
 
                 $items[] = [
                     'uid' => $id ?: md5($feedUrl . $url . $published),

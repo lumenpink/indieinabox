@@ -42,7 +42,7 @@ class StaticFileServer
         $proxy = $proxyService ?? new MediaProxyService(
             settings: null,
             cacheDir: null,
-            fqdn: rtrim((string) ($this->site->metadata->fqdn ?? ''), '/')
+            fqdn: rtrim((string) ($this->site->metadata->fqdn ?? ''), '/'),
         );
 
         if (!$proxy->verifySignature($url, $sig)) {
@@ -121,8 +121,8 @@ class StaticFileServer
 
         $acceptHeader = $_SERVER['HTTP_ACCEPT'] ?? '';
         $acceptsAP = (
-            str_contains($acceptHeader, 'application/activity+json') ||
-            str_contains($acceptHeader, 'application/ld+json')
+            str_contains($acceptHeader, 'application/activity+json')
+            || str_contains($acceptHeader, 'application/ld+json')
         );
 
         if ($acceptsAP) {

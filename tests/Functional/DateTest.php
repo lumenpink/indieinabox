@@ -14,7 +14,7 @@ it('formats localized dates correctly for english (en)', function () {
     // Array page representation
     $pageArray = [
         'date' => $timestamp,
-        'lang' => 'en'
+        'lang' => 'en',
     ];
     $result = localizeddate($pageArray);
 

@@ -26,7 +26,7 @@ class InboxService
         FederationManager $federationManager,
         FollowService $followService,
         OutboxService $outboxService,
-        ?PDO $db = null
+        ?PDO $db = null,
     ) {
         $this->site = $site;
         $this->federationManager = $federationManager;
@@ -49,7 +49,7 @@ class InboxService
             : $payload;
 
         $stmt = $this->db->prepare(
-            'INSERT INTO inbox_queue (type, payload_json, created_at) VALUES (?, ?, ?)'
+            'INSERT INTO inbox_queue (type, payload_json, created_at) VALUES (?, ?, ?)',
         );
         $stmt->execute([$type, $payloadJson, time()]);
         return (int) $this->db->lastInsertId();

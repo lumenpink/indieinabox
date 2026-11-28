@@ -28,12 +28,12 @@ class UpdateCommand extends AbstractCommand
     #[\Override]
     public function getUsage(): string
     {
-        return "Usage: php indieinabox.php update [command]\n" .
-               "Commands:\n" .
-               "  --check       Check for available updates (default)\n" .
-               "  --apply       Download and install the latest stable update\n" .
-               "  --backups     List local backup archives\n" .
-               "  --rollback    Rollback to the latest backup or --file <filename>";
+        return "Usage: php indieinabox.php update [command]\n"
+               . "Commands:\n"
+               . "  --check       Check for available updates (default)\n"
+               . "  --apply       Download and install the latest stable update\n"
+               . "  --backups     List local backup archives\n"
+               . "  --rollback    Rollback to the latest backup or --file <filename>";
     }
 
     #[\Override]
@@ -64,7 +64,7 @@ class UpdateCommand extends AbstractCommand
                 $targetVersion,
                 $current,
                 $targetDate,
-                Version::getBuildDate()
+                Version::getBuildDate(),
             );
 
             if ($isNewer) {

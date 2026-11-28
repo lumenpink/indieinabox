@@ -6,7 +6,7 @@ namespace Indieinabox\Site;
 
 /**
  * Class Site
- * 
+ *
  * Represents the global site configuration and state for the Indieinabox application.
  * It acts as a central registry for all configuration components such as metadata,
  * paths, localization, and feature flags, providing a unified interface to access them.
@@ -67,7 +67,7 @@ class Site
         ?Options $options = null,
         ?Localization $localization = null,
         ?Support $support = null,
-        ?Twtxt $twtxt = null
+        ?Twtxt $twtxt = null,
     ) {
         $this->metadata = $metadata ?? new Metadata();
         $this->paths = $paths ?? new Paths();

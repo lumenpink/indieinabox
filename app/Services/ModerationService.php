@@ -22,7 +22,7 @@ class ModerationService
         ?string $dataDir = null,
         ?Yaml $yaml = null,
         ?InteractionRepositoryInterface $interactions = null,
-        ?WebPushServiceInterface $webPush = null
+        ?WebPushServiceInterface $webPush = null,
     ) {
         if ($interactions !== null) {
             $this->interactions = $interactions;
@@ -56,7 +56,7 @@ class ModerationService
                 'Interaction Approved',
                 'A pending interaction has been approved and moved to notifications.',
                 '/microsub/reader?channel=notifications',
-                'approved-' . $id
+                'approved-' . $id,
             );
         }
         return $updated;

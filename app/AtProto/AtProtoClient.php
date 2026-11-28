@@ -131,7 +131,7 @@ class AtProtoClient implements AtProtoClientInterface
         string $collection,
         array $record,
         string $accessJwt,
-        string $pdsUrl
+        string $pdsUrl,
     ): array {
         $pds = rtrim($pdsUrl ?: self::DEFAULT_PDS_URL, '/');
         $endpoint = "{$pds}/xrpc/com.atproto.repo.createRecord";

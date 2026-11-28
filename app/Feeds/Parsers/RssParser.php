@@ -49,21 +49,21 @@ class RssParser implements FeedParserInterface
             return [];
         }
 
-        $authorName = (string)($xml->channel->title ?? 'Unknown');
+        $authorName = (string) ($xml->channel->title ?? 'Unknown');
         $items = [];
 
         if (isset($xml->channel->item)) {
             foreach ($xml->channel->item as $item) {
-                $url = (string)($item->link ?? '');
-                $id = (string)($item->guid ?? $url);
+                $url = (string) ($item->link ?? '');
+                $id = (string) ($item->guid ?? $url);
                 if (!$id) {
-                    $id = md5((string)($item->title ?? $url));
+                    $id = md5((string) ($item->title ?? $url));
                 }
 
-                $title = isset($item->title) ? (string)$item->title : null;
-                $description = (string)($item->description ?? '');
-                $published = isset($item->pubDate) ? (strtotime((string)$item->pubDate) ?: time()) : time();
-                $itemAuthor = isset($item->author) ? (string)$item->author : $authorName;
+                $title = isset($item->title) ? (string) $item->title : null;
+                $description = (string) ($item->description ?? '');
+                $published = isset($item->pubDate) ? (strtotime((string) $item->pubDate) ?: time()) : time();
+                $itemAuthor = isset($item->author) ? (string) $item->author : $authorName;
 
                 $items[] = [
                     'uid' => $id,

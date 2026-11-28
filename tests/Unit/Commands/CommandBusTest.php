@@ -82,7 +82,7 @@ test('CommandBus dispatches UpdatePostCommand successfully', function () {
         $postUrl,
         ['title' => 'Updated Title', 'content' => 'Updated content body'],
         ['tags' => ['appended_tag']],
-        ['tags' => ['initial']]
+        ['tags' => ['initial']],
     );
 
     $updateResult = $this->bus->dispatch($updateCommand);
@@ -100,7 +100,7 @@ test('CommandBus returns 404 when UpdatePostCommand target is not found', functi
     $updateCommand = new UpdatePostCommand(
         $this->site,
         'https://example.com/article/2026/09/nonexistent.html',
-        ['content' => 'new']
+        ['content' => 'new'],
     );
 
     $result = $this->bus->dispatch($updateCommand);
@@ -147,5 +147,5 @@ test('CommandBus supports custom command registration and throws on unknown comm
     expect($this->bus->dispatch($customCommand))->toBe('handled: custom');
 
     $unregistered = new class {};
-    expect(fn () => $this->bus->dispatch($unregistered))->toThrow(InvalidArgumentException::class);
+    expect(fn() => $this->bus->dispatch($unregistered))->toThrow(InvalidArgumentException::class);
 });

@@ -37,7 +37,7 @@ it('does not queue webmentions when webmention_enabled is not set', function () 
         'https://myblog.com/post/1',
         ['in-reply-to' => 'https://remote.com/note/1'],
         'Check out https://another.com/story',
-        $this->db
+        $this->db,
     );
 
     $stmt = $this->db->query("SELECT * FROM outgoing_webmentions");
@@ -51,7 +51,7 @@ it('queues outgoing webmentions and avoids duplicate entries', function () {
         'https://myblog.com/post/1',
         ['in-reply-to' => 'https://remote.com/note/1'],
         'Check out https://another.com/story and again https://remote.com/note/1',
-        $this->db
+        $this->db,
     );
 
     $stmt = $this->db->query("SELECT * FROM outgoing_webmentions ORDER BY target_url ASC");
@@ -67,7 +67,7 @@ it('queues outgoing webmentions and avoids duplicate entries', function () {
         'https://myblog.com/post/1',
         ['in-reply-to' => 'https://remote.com/note/1'],
         'Check out https://another.com/story',
-        $this->db
+        $this->db,
     );
 
     $stmt2 = $this->db->query("SELECT * FROM outgoing_webmentions");

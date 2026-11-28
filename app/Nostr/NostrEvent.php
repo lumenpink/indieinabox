@@ -39,7 +39,7 @@ class NostrEvent
         array $tags = [],
         string $content = '',
         ?string $id = null,
-        ?string $sig = null
+        ?string $sig = null,
     ) {
         $cleanPub = trim($pubkey);
         if (str_starts_with($cleanPub, 'npub1')) {

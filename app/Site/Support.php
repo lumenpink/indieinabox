@@ -26,7 +26,7 @@ class Support
      */
     public function __construct(
         array $support = ["md", "txt", "html", "htm"],
-        string $defaultCategory = "General"
+        string $defaultCategory = "General",
     ) {
         $this->support = $support;
         $this->defaultCategory = $defaultCategory;

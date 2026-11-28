@@ -18,7 +18,7 @@ final class FollowActivityReceivedEvent extends DomainEvent
         string $actorUrl,
         string $inboxUrl,
         string $activityType = 'Follow',
-        ?string $sharedInboxUrl = null
+        ?string $sharedInboxUrl = null,
     ) {
         parent::__construct();
         $this->actorUrl = $actorUrl;

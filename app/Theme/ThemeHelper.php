@@ -7,7 +7,6 @@ namespace Indieinabox\Theme;
 use Indieinabox\Core\Database;
 use Indieinabox\Localization\Translator;
 use Indieinabox\Page\Page;
-use Indieinabox\Site\Site;
 use Indieinabox\Support\TextParser;
 use Indieinabox\Taxonomy\KindHelper;
 
@@ -110,17 +109,17 @@ class ThemeHelper
                 if (!in_array($confidence, ['certain', 'likely', 'possible', 'unlikely', 'impossible'])) {
                     $confidence = 'unknown';
                 }
-                
+
                 $maturity = $page->metadata->maturity ?? 'sprout';
                 if (!in_array($maturity, ['sprout', 'seedling', 'tree', 'wilted', 'stone'])) {
                     $maturity = 'unknown';
                 }
-                
+
                 $importance = $page->metadata->importance ?? 'trivial';
                 if (!in_array($importance, ['trivial', 'minor', 'moderate', 'major', 'critical'])) {
                     $importance = 'unknown';
                 }
-                
+
                 $flowerbedLinks = [];
                 foreach ($rawFlowerbed as $fb) {
                     if (is_array($fb)) {
@@ -191,7 +190,7 @@ class ThemeHelper
             'bookmark_of' => ['class' => 'u-bookmark-of', 'label' => 'Bookmarked'],
             'watch_of' => ['class' => 'u-watch-of', 'label' => 'Watched'],
             'read_of' => ['class' => 'u-read-of', 'label' => 'Read'],
-            'listen_of' => ['class' => 'u-listen-of', 'label' => 'Listened to']
+            'listen_of' => ['class' => 'u-listen-of', 'label' => 'Listened to'],
         ];
 
         $html = '<div class="indieweb-context" style="margin-bottom: 1em; font-size: 0.9em; opacity: 0.8;">';
@@ -315,11 +314,13 @@ class ThemeHelper
                 $html .= '<div class="p-comment h-cite" id="reply-' . md5($reply['url']) . '" style="margin-bottom: 1.5em; padding-left: 10px; border-left: 2px solid var(--accent);">';
                 $html .= '<div style="margin-bottom: 0.3em;">';
                 $html .= '<strong><a class="p-author h-card" href="' . htmlspecialchars($reply['url']) . '" rel="nofollow">' . htmlspecialchars($reply['author_name']) . '</a></strong>';
-                
+
                 $baseDir = str_ends_with($page->slug, '.html') ? dirname($page->slug) : rtrim($page->slug, '/');
-                if ($baseDir === '.' || $baseDir === '\\') $baseDir = '';
+                if ($baseDir === '.' || $baseDir === '\\') {
+                    $baseDir = '';
+                }
                 $replyUrl = $page->relpath . ltrim($baseDir ? $baseDir . '/' : '', '/') . 'reply/' . md5($reply['url']) . '/';
-                
+
                 $html .= ' <a href="' . $replyUrl . '" style="margin-left: 10px; font-size: 0.85em; opacity: 0.7;">' . Translator::translate('Permalink') . '</a>';
                 $html .= '</div>';
                 $html .= '<a href="' . $replyUrl . '" style="color: inherit; text-decoration: none; display: block;">';
@@ -362,37 +363,37 @@ class ThemeHelper
             $html .= '<div style="margin-bottom: 1em;">';
             $html .= '<div style="font-size:0.85em; opacity:0.75; margin-bottom: 0.5em;">=&gt; <a href="' . $contextPage->relpath . ltrim($post->slug, '/') . '">' . $formattedDate . '</a></div>';
             $html .= '<div style="border-left: 2px solid var(--fg); padding-left: 10px; margin-left: 10px;">';
-            $content = preg_replace('/src="([^"]+)\.gif"/', 'src="$1_global.gif"', (string)$post->content);
+            $content = preg_replace('/src="([^"]+)\.gif"/', 'src="$1_global.gif"', (string) $post->content);
             $html .= $content;
             $html .= '</div>';
             $html .= self::getInteractionsHtml($post);
             $html .= '</div>';
         } elseif ($displayMode === 'thumbnail_snippet') {
             $thumbSrc = '';
-            if (preg_match('/src="([^"]+)\.gif"/', (string)$post->content, $matches)) {
+            if (preg_match('/src="([^"]+)\.gif"/', (string) $post->content, $matches)) {
                 $thumbSrc = $matches[1] . '_thumb.gif';
             }
-            $cleanContent = preg_replace('/<a[^>]*class="[^"]*dithered-image-link[^"]*"[^>]*>.*?<\/a>/is', '', (string)$post->content);
+            $cleanContent = preg_replace('/<a[^>]*class="[^"]*dithered-image-link[^"]*"[^>]*>.*?<\/a>/is', '', (string) $post->content);
             $snippet = strip_tags($cleanContent);
             $snippet = html_entity_decode($snippet, ENT_QUOTES | ENT_HTML5, 'UTF-8');
             $snippet = trim(preg_replace('/\s+/', ' ', $snippet));
             if (mb_strlen($snippet) > 160) {
                 $snippet = mb_substr($snippet, 0, 157) . '...';
             }
-            
+
             $formattedDate = $post->kind === 'photo' ? date('Y-m-d', strtotime($post->isodate)) : $post->localizeddate;
-            
+
             $html .= '<div style="display: flex; align-items: flex-start;">';
             $html .= '<div style="flex-shrink: 0; margin-right: 0.5em;">';
             $html .= '<span style="font-size:0.85em; opacity:0.75; margin-right: 0.5em;">' . $formattedDate . '</span> =&gt;';
             $html .= '</div>';
-            
+
             if ($thumbSrc) {
                 $html .= '<a href="' . $contextPage->relpath . ltrim($post->slug, '/') . '" style="flex-shrink: 0; margin-right: 0.5em; display: block;">';
                 $html .= '<img src="' . htmlspecialchars($thumbSrc) . '" alt="Thumbnail" style="width: 4.5em; height: 4.5em; object-fit: cover; border-radius: 4px; margin: 0;">';
                 $html .= '</a>';
             }
-            
+
             $html .= '<a href="' . $contextPage->relpath . ltrim($post->slug, '/') . '" style="flex: 1; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;">';
             $html .= htmlspecialchars($snippet);
             $html .= '</a>';
@@ -403,12 +404,12 @@ class ThemeHelper
 
             // Detect thumbnail if post has images
             $thumbSrc = '';
-            if (preg_match('/src="([^"]+)\.(gif|jpg|png|webp)"/i', (string)$post->content, $imgMatches)) {
+            if (preg_match('/src="([^"]+)\.(gif|jpg|png|webp)"/i', (string) $post->content, $imgMatches)) {
                 $baseImg = preg_replace('/(_\d+|_global|_thumb)$/', '', $imgMatches[1]);
                 $thumbSrc = $baseImg . '_thumb.gif';
             }
 
-            $cleanContent = preg_replace('/<figure[^>]*class="[^"]*content-media[^"]*"[^>]*>.*?<\/figure>/is', '', (string)$post->content);
+            $cleanContent = preg_replace('/<figure[^>]*class="[^"]*content-media[^"]*"[^>]*>.*?<\/figure>/is', '', (string) $post->content);
             $cleanContent = preg_replace('/<a[^>]*class="[^"]*dithered-image-link[^"]*"[^>]*>.*?<\/a>/is', '', $cleanContent);
             $cleanContent = preg_replace('/<img[^>]*>/i', '', $cleanContent);
             $snippet = strip_tags($cleanContent);
@@ -430,7 +431,7 @@ class ThemeHelper
 
                 $displayText = '';
                 if (!empty($post->title) && $post->title !== 'Untitled') {
-                    $displayText = html_entity_decode((string)$post->title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                    $displayText = html_entity_decode((string) $post->title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
                 } elseif ($snippet !== '') {
                     $displayText = $snippet;
                 } else {
@@ -451,7 +452,7 @@ class ThemeHelper
                     }
                     $html .= '=&gt; <a href="' . $postLink . '">' . htmlspecialchars($snippet) . '</a>';
                 } else {
-                    $title = html_entity_decode((string)$post->title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                    $title = html_entity_decode((string) $post->title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
                     if (mb_strlen($title) > 45) {
                         $title = mb_substr($title, 0, 42) . '...';
                     }

@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Indieinabox\Support\Yaml;
 
 // Setup directories
 $sandbox = dirname(__DIR__) . '/Integration/tmp_sandbox';
@@ -15,7 +14,7 @@ function cleanSandbox(string $dir): void
     }
     $files = new RecursiveIteratorIterator(
         new RecursiveDirectoryIterator($dir, RecursiveDirectoryIterator::SKIP_DOTS),
-        RecursiveIteratorIterator::CHILD_FIRST
+        RecursiveIteratorIterator::CHILD_FIRST,
     );
     foreach ($files as $fileinfo) {
         $todo = ($fileinfo->isDir() && !$fileinfo->isLink()) ? 'rmdir' : 'unlink';
@@ -35,7 +34,7 @@ function writeSandboxConfig(string $sandbox): void
     $db = new \PDO('sqlite:' . $sandbox . '/.indieinabox.sqlite');
     $db->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
     $db->exec(file_get_contents(dirname(__DIR__, 2) . '/database.sql'));
-    
+
     // Configure settings for the test
     $stmt = $db->prepare('UPDATE settings SET value = :value WHERE key = :key');
     $stmt->execute([':key' => 'base', ':value' => 'testbase']);
@@ -56,7 +55,9 @@ function writeSandboxConfig(string $sandbox): void
  */
 function writeBasePageView(string $sandbox): void
 {
-    file_put_contents($sandbox . '/resources/views/page.php', <<<PHP
+    file_put_contents(
+        $sandbox . '/resources/views/page.php',
+        <<<PHP
 <!DOCTYPE html>
 <html>
 <head>
@@ -67,9 +68,11 @@ function writeBasePageView(string $sandbox): void
     <article><?= \$page->content ?></article>
 </body>
 </html>
-PHP
+PHP,
     );
-    file_put_contents($sandbox . '/resources/views/index_page.php', <<<PHP
+    file_put_contents(
+        $sandbox . '/resources/views/index_page.php',
+        <<<PHP
 <!DOCTYPE html>
 <html>
 <head>
@@ -80,9 +83,11 @@ PHP
     <article><?= \$page->content ?></article>
 </body>
 </html>
-PHP
+PHP,
     );
-    file_put_contents($sandbox . '/resources/views/home.php', <<<PHP
+    file_put_contents(
+        $sandbox . '/resources/views/home.php',
+        <<<PHP
 <!DOCTYPE html>
 <html>
 <head>
@@ -93,7 +98,7 @@ PHP
     <article><?= \$page->content ?></article>
 </body>
 </html>
-PHP
+PHP,
     );
 }
 
@@ -176,7 +181,7 @@ echo '<?xml version="1.0" encoding="utf-8"?>';
 <?php
 \$feedContent = ob_get_clean();
 file_put_contents(\$base . DIRECTORY_SEPARATOR . \$site->paths->outputDirHtml . DIRECTORY_SEPARATOR . 'feed.xml', \$feedContent);
-PHP
+PHP,
     );
 
     file_put_contents($sandbox . '/resources/static/app.css', 'body { color: red; }');
@@ -219,5 +224,3 @@ PHP
     $cssContent = file_get_contents($outputDir . '/app.css');
     expect($cssContent)->toContain('body { color: red; }');
 });
-
-

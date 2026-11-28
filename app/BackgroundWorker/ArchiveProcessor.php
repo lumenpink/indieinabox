@@ -49,7 +49,7 @@ class ArchiveProcessor
         ?callable $urlResolver = null,
         ?callable $archiveOrgSender = null,
         ?callable $pdfFetcher = null,
-        ?callable $fetcher = null
+        ?callable $fetcher = null,
     ) {
         $this->site = $site;
         $this->db = $db;
@@ -137,13 +137,13 @@ class ArchiveProcessor
 
             // Insert into archived_links
             $stmtInsert = $this->db->prepare(
-                "INSERT INTO archived_links (url, timestamp, local_pdf_path, archive_org_url) VALUES (?, ?, ?, ?)"
+                "INSERT INTO archived_links (url, timestamp, local_pdf_path, archive_org_url) VALUES (?, ?, ?, ?)",
             );
             $stmtInsert->execute([
                 $normUrl,
                 time(),
                 $localPdfPath,
-                $archiveOrgUrl
+                $archiveOrgUrl,
             ]);
 
             // Mark as done

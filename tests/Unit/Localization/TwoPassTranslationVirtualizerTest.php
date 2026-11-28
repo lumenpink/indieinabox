@@ -26,11 +26,24 @@ it('executes two-pass AI translation architecture end-to-end', function () {
 
     // Create a mock provider that mimics translation with conversational filler
     $mockProvider = new class implements AiTranslationProviderInterface {
-        public function getName(): string { return 'gemini'; }
-        public function getLabel(): string { return 'Google Gemini'; }
-        public function isAvailable(): bool { return true; }
-        public function getModelName(): string { return 'gemini-2.5-flash'; }
-        public function translate(string $text, string $targetLang, string $sourceLang = 'en'): string {
+        public function getName(): string
+        {
+            return 'gemini';
+        }
+        public function getLabel(): string
+        {
+            return 'Google Gemini';
+        }
+        public function isAvailable(): bool
+        {
+            return true;
+        }
+        public function getModelName(): string
+        {
+            return 'gemini-2.5-flash';
+        }
+        public function translate(string $text, string $targetLang, string $sourceLang = 'en'): string
+        {
             if ($text === 'Welcome Guide') {
                 return 'Guia de Boas-Vindas';
             }

@@ -31,7 +31,7 @@ final class PostPublishedEvent extends DomainEvent
         string $kind,
         ?string $title,
         string $content,
-        array $mediaPaths = []
+        array $mediaPaths = [],
     ) {
         parent::__construct();
         $this->slug = $slug;

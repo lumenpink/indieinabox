@@ -80,8 +80,8 @@ class ExtendedEntryTest extends TestCase
         $entry->poll = [
             'options' => [
                 ['title' => 'Yes', 'votes' => 10],
-                ['title' => 'No', 'votes' => 5]
-            ]
+                ['title' => 'No', 'votes' => 5],
+            ],
         ];
 
         $arr = $entry->toJF2Array();

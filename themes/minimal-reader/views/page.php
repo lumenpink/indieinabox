@@ -29,8 +29,8 @@
 
             <?php
             $p = $page;
-            \Indieinabox\Theme\ThemeManager::includeView('includes/interactions.php', get_defined_vars());
-            ?>
+\Indieinabox\Theme\ThemeManager::includeView('includes/interactions.php', get_defined_vars());
+?>
         </article>
     </main>
     

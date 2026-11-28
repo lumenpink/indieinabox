@@ -216,7 +216,7 @@ class AttachmentResolver
 
         $iterator = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator($vaultRoot, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::SELF_FIRST
+            \RecursiveIteratorIterator::SELF_FIRST,
         );
 
         foreach ($iterator as $item) {
@@ -320,7 +320,7 @@ class AttachmentResolver
             $focalWidth,
             $colors['bg'],
             $colors['fg'],
-            true
+            true,
         );
 
         // 2. Global GIF & Thumbnail
@@ -335,7 +335,7 @@ class AttachmentResolver
             $focalWidth,
             $globalColors['bg'],
             $globalColors['fg'],
-            true
+            true,
         );
 
         ImageProcessor::createThumbnail(
@@ -343,7 +343,7 @@ class AttachmentResolver
             $canonicalThumb,
             96,
             $globalColors['bg'],
-            $globalColors['fg']
+            $globalColors['fg'],
         );
 
         // 3. Normalized Mosaic-compatible baseline JPEG

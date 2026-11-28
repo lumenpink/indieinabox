@@ -31,7 +31,7 @@ test('renders absolute media path when relpath is not set on page', function () 
         baseDir: $tempApp,
         outputDirHtml: 'public_html',
         outputDirMedia: 'public_media',
-        contentDir: $contentDir
+        contentDir: $contentDir,
     ));
 
     $page = new Page();
@@ -65,7 +65,7 @@ test('prefixes relative path when relpath is set for nested pages', function () 
         baseDir: $tempApp,
         outputDirHtml: 'public_html',
         outputDirMedia: 'public_media',
-        contentDir: $contentDir
+        contentDir: $contentDir,
     ));
 
     $page = new Page();
@@ -93,7 +93,7 @@ test('does not alter external image URLs even when relpath is configured', funct
         baseDir: $tempApp,
         outputDirHtml: 'public_html',
         outputDirMedia: 'public_media',
-        contentDir: $contentDir
+        contentDir: $contentDir,
     ));
 
     $page = new Page();

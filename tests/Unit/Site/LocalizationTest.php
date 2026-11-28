@@ -11,7 +11,7 @@ it(
 
         expect($localization->lang)->toBe(['en']);
         expect($localization->defaultLang)->toBe('en');
-    }
+    },
 );
 
 it(
@@ -21,7 +21,7 @@ it(
 
         expect($localization->lang)->toBe(['en']);
         expect($localization->defaultLang)->toBe('en');
-    }
+    },
 );
 
 it(
@@ -31,7 +31,7 @@ it(
 
         expect($localization->lang)->toBe(['1']);
         expect($localization->defaultLang)->toBe('en');
-    }
+    },
 );
 
 it(
@@ -41,5 +41,5 @@ it(
 
         expect($localization->lang)->toBe(['en', 'fr']);
         expect($localization->defaultLang)->toBe('pt');
-    }
+    },
 );

@@ -32,7 +32,7 @@ final class UpdatePostCommand
         string $url,
         array $replace = [],
         array $add = [],
-        array $delete = []
+        array $delete = [],
     ) {
         $this->site = $site;
         $this->url = $url;

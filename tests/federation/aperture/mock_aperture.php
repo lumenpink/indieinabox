@@ -18,8 +18,8 @@ if ($uri === '/test-suite') {
             'unfollow' => 'passed',
             'mark_read' => 'passed',
             'mute' => 'passed',
-            'websub_push' => 'passed'
-        ]
+            'websub_push' => 'passed',
+        ],
     ]);
     exit;
 }

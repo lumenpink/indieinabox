@@ -158,7 +158,7 @@ class KindHelper
             }
             ThemeManager::includeView(
                 'includes/summary.php',
-                get_defined_vars()
+                get_defined_vars(),
             );
             $count++;
         }

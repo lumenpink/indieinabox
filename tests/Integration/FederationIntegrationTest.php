@@ -8,13 +8,11 @@ use Indieinabox\ActivityPub\KeyManager;
 use Indieinabox\Core\Container;
 use Indieinabox\Core\Database;
 use Indieinabox\Federation\ActivityPubAdapter;
-use Indieinabox\Federation\Contracts\FederationAdapter;
 use Indieinabox\Federation\FederationManager;
 use Indieinabox\Federation\HttpSignature;
 use Indieinabox\Services\FollowService;
 use Indieinabox\Services\InboxService;
 use Indieinabox\Services\OutboxService;
-use Indieinabox\Services\PublishPostService;
 use Indieinabox\Site\Site;
 
 beforeEach(function () {
@@ -144,7 +142,7 @@ test('Integration: Outbox delivery signs with RSA keys and verifies via HttpSign
         $headers,
         'POST',
         '/inbox',
-        (string) $publicKey
+        (string) $publicKey,
     );
     expect($isValid)->toBeTrue();
 });
@@ -165,14 +163,14 @@ test('Integration: Pixelfed gallery and reel objects are syndicated, queued, and
                     'focal_point' => [0.1, -0.2],
                     'width' => 1920,
                     'height' => 1080,
-                ]
+                ],
             ],
             'reel' => [
                 'url' => 'https://fed-node.org/media/clip.mp4',
                 'alt' => 'Short clip',
-                'poster' => 'https://fed-node.org/media/clip_poster.jpg'
-            ]
-        ]
+                'poster' => 'https://fed-node.org/media/clip_poster.jpg',
+            ],
+        ],
     );
 
     expect($object['type'])->toBe('Article');
@@ -201,4 +199,3 @@ test('Integration: Pixelfed gallery and reel objects are syndicated, queued, and
     expect($savedContent)->toContain('blurhash');
     expect($savedContent)->toContain('clip.mp4');
 });
-

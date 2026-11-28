@@ -158,7 +158,7 @@ class NostrRelayClient implements NostrRelayClientInterface
             $errstr,
             $this->timeout,
             STREAM_CLIENT_CONNECT,
-            $context
+            $context,
         );
 
         if (!$socket) {

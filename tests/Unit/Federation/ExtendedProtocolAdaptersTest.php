@@ -57,7 +57,7 @@ it('builds Lemmy community post, dislike, and threaded comment activities', func
         'https://lemmy.world/c/technology',
         'Exciting Open Source Milestones',
         'Discussion about decentralized software.',
-        'https://example.com/article'
+        'https://example.com/article',
     );
 
     expect($postActivity['type'])->toBe('Create');
@@ -75,7 +75,7 @@ it('builds Lemmy community post, dislike, and threaded comment activities', func
     $reply = $adapter->buildReplyActivity(
         'https://lemmy.world/post/100',
         'Insightful point!',
-        'https://lemmy.world/comment/200'
+        'https://lemmy.world/comment/200',
     );
     expect($reply['type'])->toBe('Create');
     expect($reply['object']['inReplyTo'])->toBe('https://lemmy.world/comment/200');
@@ -90,7 +90,7 @@ it('builds Bookwyrm review and reading status activities', function () {
         'Mind-bending sci-fi',
         'A magnificent journey across the cosmos.',
         5,
-        'finished'
+        'finished',
     );
 
     expect($review['type'])->toBe('Create');
@@ -102,7 +102,7 @@ it('builds Bookwyrm review and reading status activities', function () {
     // Reading Status Update
     $status = $adapter->buildReadingStatusActivity(
         'https://bookwyrm.social/book/45678',
-        'reading'
+        'reading',
     );
     expect($status['type'])->toBe('Create');
     expect($status['object']['inReplyToBook'])->toBe('https://bookwyrm.social/book/45678');

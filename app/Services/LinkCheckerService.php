@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Indieinabox\Services;
@@ -119,7 +120,7 @@ class LinkCheckerService
 
         file_put_contents(
             $path,
-            json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+            json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
         );
         echo "Report written to {$path}\n";
     }
@@ -151,7 +152,7 @@ class LinkCheckerService
     {
         $dynamicRoutes = [
             '/auth', '/token', '/micropub', '/microsub', '/admin',
-            '/actor', '/inbox', '/outbox', '/cron', '/.well-known/'
+            '/actor', '/inbox', '/outbox', '/cron', '/.well-known/',
         ];
 
         foreach ($links as $link => $sources) {
@@ -201,13 +202,17 @@ class LinkCheckerService
                     $failedSources = [];
                     foreach ($sources as $sourceFile) {
                         $sourceDir = dirname($sourceFile);
-                        if ($sourceDir === '.' || $sourceDir === DIRECTORY_SEPARATOR) $sourceDir = '';
+                        if ($sourceDir === '.' || $sourceDir === DIRECTORY_SEPARATOR) {
+                            $sourceDir = '';
+                        }
                         $resolvedPath = $sourceDir . '/' . $path;
 
                         $parts = explode('/', $resolvedPath);
                         $absolutes = [];
                         foreach ($parts as $part) {
-                            if ('' === $part || '.' === $part) continue;
+                            if ('' === $part || '.' === $part) {
+                                continue;
+                            }
                             if ('..' === $part) {
                                 array_pop($absolutes);
                             } else {
@@ -330,7 +335,7 @@ class LinkCheckerService
 
                     // Accept 530 (Cloudflare Anti-bot)
                     if (($getCode < 200 || $getCode >= 400) && $getCode !== 530 && $code !== 530) {
-                        $finalStatus = $getCode > 0 ? (string)$getCode : 'Connection Error';
+                        $finalStatus = $getCode > 0 ? (string) $getCode : 'Connection Error';
                         $this->errors[] = [
                             'link'    => $url,
                             'status'  => $finalStatus,

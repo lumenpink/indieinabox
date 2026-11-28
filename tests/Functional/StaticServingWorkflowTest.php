@@ -100,7 +100,7 @@ it('preserves API route priority over static file server fallback', function () 
 
     $_SERVER['REQUEST_URI'] = '/webmention';
 
-    $mockServer = new class($this->site) extends StaticFileServer {
+    $mockServer = new class ($this->site) extends StaticFileServer {
         public bool $served = false;
         public function serve(?string $requestUri = null): void
         {

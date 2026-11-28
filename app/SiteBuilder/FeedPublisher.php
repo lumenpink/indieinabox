@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace Indieinabox\SiteBuilder;
 
-use Indieinabox\Entry\Entry;
 use Indieinabox\Feeds\FeedGeneratorInterface;
 use Indieinabox\Feeds\Generators\AtomFeedGenerator;
 use Indieinabox\Feeds\Generators\RssFeedGenerator;
 use Indieinabox\Feeds\Generators\TwtxtFeedGenerator;
-use Indieinabox\Page\Page;
 use Indieinabox\Page\Pages;
 use Indieinabox\Site\Site;
 

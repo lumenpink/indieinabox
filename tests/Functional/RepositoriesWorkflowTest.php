@@ -6,7 +6,6 @@ use Indieinabox\Core\Container;
 use Indieinabox\Core\Database;
 use Indieinabox\Page\Page;
 use Indieinabox\Repositories\Contracts\InteractionRepositoryInterface;
-use Indieinabox\Repositories\Contracts\SettingsRepositoryInterface;
 use Indieinabox\Services\ConfigurationService;
 use Indieinabox\Services\ModerationService;
 use Indieinabox\Taxonomy\KindHelper;
@@ -41,7 +40,7 @@ afterEach(function () use ($funcTempDir) {
     if (is_dir($funcTempDir)) {
         $files = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($funcTempDir, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($files as $fileinfo) {
             $todo = ($fileinfo->isDir() && !$fileinfo->isLink()) ? 'rmdir' : 'unlink';

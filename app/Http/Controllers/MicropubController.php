@@ -12,7 +12,6 @@ use Indieinabox\Commands\UpdatePostCommand;
 use Indieinabox\Core\Container;
 use Indieinabox\IndieAuth\TokenManager;
 use Indieinabox\Micropub\MediaHandler;
-use Indieinabox\Micropub\PostCreator;
 use Indieinabox\Micropub\QueryHandler;
 use Indieinabox\Site\Site;
 use Indieinabox\Views\Admin\MicropubClientView;
@@ -28,7 +27,7 @@ class MicropubController extends AbstractController
     public function __construct(
         Site $site,
         ?TokenManager $tokenManager = null,
-        ?CommandBusInterface $commandBus = null
+        ?CommandBusInterface $commandBus = null,
     ) {
         parent::__construct($site);
         $this->tokenManager = $tokenManager ?? new TokenManager();
@@ -194,7 +193,7 @@ class MicropubController extends AbstractController
                 $url,
                 $input['replace'] ?? [],
                 $input['add'] ?? [],
-                $input['delete'] ?? []
+                $input['delete'] ?? [],
             ));
 
             if (isset($result['error'])) {
@@ -247,7 +246,7 @@ class MicropubController extends AbstractController
         $result = MediaHandler::handleUpload(
             $this->site,
             $file,
-            fn (string $src, string $dst) => $this->moveUploadedFile($src, $dst)
+            fn(string $src, string $dst) => $this->moveUploadedFile($src, $dst),
         );
 
         if (isset($result['error'])) {

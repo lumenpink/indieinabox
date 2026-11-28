@@ -1,0 +1,13 @@
+{
+    "preset": "per",
+    "exclude": [
+        "data",
+        "vendor",
+        "coverage",
+        "public_reports",
+        "app/functions"
+    ],
+    "notPath": [
+        "indieinabox.php"
+    ]
+}

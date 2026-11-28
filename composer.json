@@ -23,7 +23,8 @@
         "pestphp/pest": "^5",
         "mikey179/vfsstream": "^2.0@dev",
         "vimeo/psalm": "^6",
-        "opis/json-schema": "^2.6"
+        "opis/json-schema": "^2.6",
+        "laravel/pint": "^1.32"
     },
     "autoload": {
         "psr-4": {

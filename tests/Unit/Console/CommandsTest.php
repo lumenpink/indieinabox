@@ -15,16 +15,29 @@ use Indieinabox\Console\Commands\TestWebmentionCommand;
 use Indieinabox\Console\Commands\UpdateCommand;
 use Indieinabox\Console\Commands\VersionCommand;
 use Indieinabox\Core\Database;
+use Indieinabox\Site\Paths;
 use Indieinabox\Site\Site;
 
 beforeEach(function () {
     /** @var \Tests\TestCase $this */
     Database::disconnect();
-    $this->site = new Site();
 
     $this->tempDir = sys_get_temp_dir() . '/iiab_console_tests_' . uniqid();
     mkdir($this->tempDir);
+    mkdir($this->tempDir . '/content', 0755, true);
+    mkdir($this->tempDir . '/resources', 0755, true);
     Database::$dataDir = $this->tempDir;
+
+    $paths = new Paths(
+        $this->tempDir,
+        $this->tempDir . '/public_html',
+        $this->tempDir . '/public_gemini',
+        $this->tempDir . '/public_gopher',
+        $this->tempDir . '/public_media',
+        $this->tempDir . '/content',
+        $this->tempDir . '/resources'
+    );
+    $this->site = new Site(null, $paths);
 
     $dbPath = $this->tempDir . '/.indieinabox.sqlite';
     Database::connect($dbPath);

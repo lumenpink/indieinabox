@@ -5,14 +5,27 @@ declare(strict_types=1);
 use Indieinabox\ActivityPub\InteractionHandler;
 use Indieinabox\Site\Site;
 use Indieinabox\Site\Metadata;
+use Indieinabox\Site\Paths;
 use Indieinabox\Core\Database;
 
 beforeEach(function () {
+    Database::disconnect();
     $this->tempDir = sys_get_temp_dir() . '/iiab_interact_test_' . uniqid();
     mkdir($this->tempDir);
+    mkdir($this->tempDir . '/content', 0755, true);
+    mkdir($this->tempDir . '/resources', 0755, true);
     Database::$dataDir = $this->tempDir;
 
-    $this->site = new Site();
+    $paths = new Paths(
+        $this->tempDir,
+        $this->tempDir . '/public_html',
+        $this->tempDir . '/public_gemini',
+        $this->tempDir . '/public_gopher',
+        $this->tempDir . '/public_media',
+        $this->tempDir . '/content',
+        $this->tempDir . '/resources'
+    );
+    $this->site = new Site(null, $paths);
     $this->site->metadata = new Metadata();
     $this->site->metadata->fqdn = 'https://example.com';
 

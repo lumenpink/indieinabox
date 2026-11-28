@@ -56,7 +56,14 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-uses()->afterEach(function () {
+uses()->beforeEach(function () {
+    if (class_exists(\Indieinabox\Core\Database::class)) {
+        \Indieinabox\Core\Database::disconnect();
+    }
+    if (class_exists(\Indieinabox\Core\Container::class)) {
+        \Indieinabox\Core\Container::getInstance()->flush();
+    }
+})->afterEach(function () {
     if (class_exists(\Indieinabox\Core\Database::class)) {
         \Indieinabox\Core\Database::disconnect();
     }

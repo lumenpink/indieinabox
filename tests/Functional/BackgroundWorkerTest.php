@@ -9,9 +9,11 @@ use Indieinabox\Core\Database;
 use Indieinabox\Support\FileUtils;
 use Indieinabox\Site\Site;
 
-$funcTempDir = __DIR__ . '/tmp_functional_bgworker';
+$funcTempDir = '';
 
-beforeEach(function () use ($funcTempDir) {
+beforeEach(function () use (&$funcTempDir) {
+    $this->tempDir = sys_get_temp_dir() . '/iiab_func_bgworker_' . uniqid();
+    $funcTempDir = $this->tempDir;
     if (!is_dir($funcTempDir)) {
         mkdir($funcTempDir, 0777, true);
     }
@@ -54,6 +56,9 @@ beforeEach(function () use ($funcTempDir) {
 
 afterEach(function () {
     Database::disconnect();
+    if (isset($this->tempDir) && is_dir($this->tempDir)) {
+        exec("rm -rf " . escapeshellarg($this->tempDir));
+    }
 });
 
 it('processes archive queue and saves to db', function () {
@@ -118,7 +123,7 @@ it('skips archiving if already archived within 24h unless force_archive is set',
     expect($calledArchiveOrg)->toContain($url);
 });
 
-it('cannot run concurrently due to flock', function () use ($funcTempDir) {
+it('cannot run concurrently due to flock', function () use (&$funcTempDir) {
     // Open a lock manually
     $lockFile = $funcTempDir . '/cron.lock';
     $fp = fopen($lockFile, 'w+');
@@ -135,7 +140,7 @@ it('cannot run concurrently due to flock', function () use ($funcTempDir) {
     fclose($fp);
 });
 
-it('downloads avatar locally for activitypub create', function () use ($funcTempDir) {
+it('downloads avatar locally for activitypub create', function () use (&$funcTempDir) {
     $db = Database::getDb();
     
     $activity = [
@@ -195,7 +200,7 @@ it('downloads avatar locally for activitypub create', function () use ($funcTemp
     expect($content)->toContain('/data/avatars/remote.example.com/');
 });
 
-it('processes build_site queue correctly', function () use ($funcTempDir) {
+it('processes build_site queue correctly', function () use (&$funcTempDir) {
     $db = Database::getDb();
     
     // Clear the html dir so we can verify if it creates a file
@@ -222,7 +227,7 @@ it('processes build_site queue correctly', function () use ($funcTempDir) {
     expect($output)->toContain('Site rebuild completed.');
 });
 
-it('unwraps Lemmy Announce activities in inbox', function () use ($funcTempDir) {
+it('unwraps Lemmy Announce activities in inbox', function () use (&$funcTempDir) {
     $db = Database::getDb();
     
     // Clear queue from previous tests
@@ -275,7 +280,7 @@ it('unwraps Lemmy Announce activities in inbox', function () use ($funcTempDir) 
     expect($content)->toContain('Lemmy post content');
 });
 
-it('extracts BookWyrm properties from ActivityPub Create', function () use ($funcTempDir) {
+it('extracts BookWyrm properties from ActivityPub Create', function () use (&$funcTempDir) {
     $db = Database::getDb();
     
     $activity = [

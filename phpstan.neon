@@ -5,10 +5,10 @@ parameters:
     - bootstrap
     - build.php
   excludePaths:
-    - app/Yaml.php
+    - app/Support/Yaml.php
     - app/functions/beautify-html.php
     - app/functions/HtmlMinifier.php
   bootstrapFiles:
     - app/functions/beautify-html.php
     - app/functions/HtmlMinifier.php
-    - app/Yaml.php
+    - app/Support/Yaml.php

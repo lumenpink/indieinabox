@@ -135,7 +135,7 @@ class InboxProcessor
     /**
      * Parses and handles a received Webmention.
      *
-     * @param array $payload The Webmention data (source, target).
+     * @param array<string, mixed> $payload The Webmention data (source, target).
      * @return void
      */
     public function handleWebmention(array $payload): void
@@ -157,7 +157,7 @@ class InboxProcessor
         }
 
         $parsed = $verification['content'];
-        $content = $parsed['text'] ?? '';
+        $content = $parsed['text'];
         $authorName = $parsed['author_name'] ?: ($parsed['title'] ?: 'Webmention from ' . (parse_url($source, PHP_URL_HOST) ?? 'external link'));
 
         $isSpam = $this->checkAkismet([
@@ -177,7 +177,7 @@ class InboxProcessor
     /**
      * Processes a received ActivityPub activity.
      *
-     * @param array $payload The parsed ActivityPub JSON-LD data.
+     * @param array<string, mixed> $payload The parsed ActivityPub JSON-LD data.
      * @return void
      */
     public function handleActivityPub(array $payload): void
@@ -262,7 +262,7 @@ class InboxProcessor
     /**
      * Saves a 'Create' Activity to the local inbox/comments.
      *
-     * @param array $activity The ActivityPub Create activity object.
+     * @param array<string, mixed> $activity The ActivityPub Create activity object.
      * @return void
      */
     public function saveActivityPubCreate(array $activity): void
@@ -402,7 +402,7 @@ class InboxProcessor
     /**
      * Queues an 'Accept' response to a 'Follow' activity.
      *
-     * @param array $followActivity
+     * @param array<string, mixed> $followActivity
      * @param string $targetInbox
      * @return void
      */
@@ -486,7 +486,7 @@ class InboxProcessor
     /**
      * Verifies an HTTP signature on an incoming ActivityPub request.
      *
-     * @param array $headers
+     * @param array<string, string|array<string>> $headers
      * @param string $method
      * @param string $path
      * @param string $pubKey
@@ -511,7 +511,7 @@ class InboxProcessor
     /**
      * Checks if a submitted comment or webmention is spam using the Akismet API.
      *
-     * @param array $commentData
+     * @param array<string, mixed> $commentData
      * @return bool
      */
     public function checkAkismet(array $commentData): bool
@@ -554,7 +554,7 @@ class InboxProcessor
      * Fetches a URL and decodes the JSON response.
      *
      * @param string $url
-     * @return array|null
+     * @return array<string, mixed>|null
      */
     public function fetchJsonUrl(string $url): ?array
     {
@@ -567,7 +567,7 @@ class InboxProcessor
         curl_setopt($ch, CURLOPT_HTTPHEADER, ['Accept: application/activity+json, application/json']);
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
         $res = curl_exec($ch);
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
@@ -595,7 +595,7 @@ class InboxProcessor
         curl_setopt($ch, CURLOPT_HTTPHEADER, ['User-Agent: Indieinabox BackgroundWorker']);
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
         $res = curl_exec($ch);
         curl_close($ch);
         return $res;

@@ -249,6 +249,9 @@ class AiSummaryService
         return file_put_contents($filePath, $updatedMarkdown) !== false;
     }
 
+    /**
+     * @param array<int, string> $headers
+     */
     private function httpPost(string $url, array $headers, string $payload): string
     {
         $ch = curl_init($url);

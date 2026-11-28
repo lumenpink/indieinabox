@@ -361,7 +361,7 @@ class PagePublisher
         }
 
         // Publish dedicated image viewer pages at {post_url}/image{n}/ (#84)
-        $renderedBody = (string) ($fileContent ?? $page->content->content ?? '');
+        $renderedBody = (string) ($fileContent ?? $page->content->content);
         if (preg_match_all('/<figure[^>]*class="[^"]*content-media[^"]*"[^>]*>.*?<\/figure>/is', $renderedBody, $figMatches)) {
             $imgIdx = 1;
             foreach ($figMatches[0] as $figureHtml) {

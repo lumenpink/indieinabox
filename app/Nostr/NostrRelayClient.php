@@ -105,8 +105,8 @@ class NostrRelayClient implements NostrRelayClientInterface
         $envelope = $this->buildEventEnvelope($eventData);
 
         foreach ($targetRelays as $r) {
-            $url = is_array($r) ? ($r['url'] ?? '') : (string) $r;
-            $active = is_array($r) ? ($r['active'] ?? true) : true;
+            $url = $r['url'];
+            $active = $r['active'] ?? true;
 
             $url = trim($url);
             if ($url === '' || !$active) {
@@ -256,8 +256,10 @@ class NostrRelayClient implements NostrRelayClientInterface
 
     /**
      * Reads an unmasked or masked server response WebSocket frame.
+     *
+     * @param resource $socket
      */
-    private function readServerFrame($socket): ?string
+    private function readServerFrame(mixed $socket): ?string
     {
         $header = fread($socket, 2);
         if ($header === false || strlen($header) < 2) {

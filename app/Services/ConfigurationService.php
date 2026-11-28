@@ -19,20 +19,16 @@ use RuntimeException;
 class ConfigurationService
 {
     private SettingsRepositoryInterface $settings;
-    private ?PDO $db;
 
     public function __construct(
         SettingsRepositoryInterface|PDO|null $settings = null,
         ?PDO $db = null,
     ) {
         if ($settings instanceof PDO) {
-            $this->db = $settings;
             $this->settings = new SqliteSettingsRepository($settings);
         } elseif ($settings instanceof SettingsRepositoryInterface) {
             $this->settings = $settings;
-            $this->db = $db;
         } else {
-            $this->db = $db;
             $this->settings = class_exists(Container::class)
                 ? Container::getInstance()->make(SettingsRepositoryInterface::class)
                 : new SqliteSettingsRepository($db);

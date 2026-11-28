@@ -140,7 +140,7 @@ class TestWebmentionCommand extends AbstractCommand
         }
 
         if (trim($html) === '') {
-            echo "Error: Could not load HTML to validate h-card from " . ($sourceDesc ?: 'default source') . "\n";
+            echo "Error: Could not load HTML to validate h-card from " . $sourceDesc . "\n";
             return;
         }
 

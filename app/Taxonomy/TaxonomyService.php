@@ -189,7 +189,7 @@ class TaxonomyService implements TaxonomyServiceInterface
             if (!isset($kind)) {
                 $isRoot = false;
                 if ($isObject && $site) {
-                    if (isset($site->paths) && method_exists($site->paths, 'getContentPath')) {
+                    if (isset($site->paths)) {
                         $contentPath = $site->paths->getContentPath();
                     } else {
                         $baseDir = $site->paths->baseDir ?? '';
@@ -200,10 +200,7 @@ class TaxonomyService implements TaxonomyServiceInterface
                     $relPath = trim($relPath, DIRECTORY_SEPARATOR);
 
                     $segments = explode(DIRECTORY_SEPARATOR, $relPath);
-                    $langs = $site->localization->lang ?? [];
-                    if (!is_array($langs)) {
-                        $langs = [$langs];
-                    }
+                    $langs = $site->localization->lang;
                     if (count($segments) === 1) {
                         $isRoot = true;
                     } elseif (count($segments) === 2 && in_array($segments[0], $langs, true)) {

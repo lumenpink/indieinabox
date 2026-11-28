@@ -266,12 +266,15 @@ class AtProtoCardBuilder
         }
 
         $res = $client->uploadBlob($data, (string) $mime, $accessJwt, $pdsUrl);
-        if ($res && isset($res['blob']) && is_array($res['blob'])) {
+        if ($res) {
             return $res['blob'];
         }
         return $res;
     }
 
+    /**
+     * @param array<int, string> $headers
+     */
     private function httpPost(string $url, array $headers, string $payload): string
     {
         $ch = curl_init($url);

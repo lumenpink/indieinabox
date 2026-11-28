@@ -284,7 +284,7 @@ class ASTParser
                         }
                         $inner = substr($text, $i + 3, $closePos - ($i + 3));
                         $parts = array_map('trim', explode('|', $inner));
-                        $target = array_shift($parts) ?? '';
+                        $target = array_shift($parts);
                         $label = $target;
                         $width = null;
                         $height = null;

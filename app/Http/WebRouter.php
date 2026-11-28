@@ -206,7 +206,7 @@ class WebRouter
             if (preg_match('#^/@flowerbed/([a-zA-Z0-9_\-]+)(?:/(actor|inbox|outbox|followers))?$#', $requestUriClean, $matches)) {
                 $slug = $matches[1];
                 $action = $matches[2] ?? 'actor';
-                if ($action === 'actor' || $action === '') {
+                if ($action === 'actor') {
                     $ap->flowerbedActor($slug);
                 } elseif ($action === 'inbox') {
                     $ap->flowerbedInbox($slug);

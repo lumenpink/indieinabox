@@ -90,6 +90,9 @@ class MicrosubFilterService implements MicrosubFilterServiceInterface
         };
     }
 
+    /**
+     * @param array<string, mixed> $entry
+     */
     private function matchesKeyword(string $keyword, array $entry): bool
     {
         $texts = [];
@@ -116,6 +119,9 @@ class MicrosubFilterService implements MicrosubFilterServiceInterface
         return mb_stripos($haystack, mb_strtolower($keyword)) !== false;
     }
 
+    /**
+     * @param array<string, mixed> $entry
+     */
     private function matchesAuthor(string $targetAuthor, array $entry): bool
     {
         $targetLower = mb_strtolower($targetAuthor);
@@ -150,6 +156,9 @@ class MicrosubFilterService implements MicrosubFilterServiceInterface
         return false;
     }
 
+    /**
+     * @param array<string, mixed> $entry
+     */
     private function matchesDomain(string $targetDomain, array $entry): bool
     {
         $targetHost = $this->normalizeHost($targetDomain);
@@ -199,7 +208,7 @@ class MicrosubFilterService implements MicrosubFilterServiceInterface
         }
 
         $host = parse_url($inputTrimmed, PHP_URL_HOST);
-        if (!$host || !is_string($host)) {
+        if (!$host) {
             $host = $input;
         }
 

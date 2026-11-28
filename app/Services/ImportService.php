@@ -152,7 +152,7 @@ class ImportService implements ImportServiceInterface
                     'skip_content' => false,
                     'skip_media' => false,
                 ]);
-                $safetyBackupPath = $backupRes['path'] ?? null;
+                $safetyBackupPath = $backupRes['path'];
             }
 
             $baseDir = rtrim($this->site->paths->baseDir, DIRECTORY_SEPARATOR);

@@ -102,10 +102,8 @@ class Pages extends ArrayObject
      */
     public function filterByKind(string $kind): array
     {
-        return array_filter($this->pages, function ($p) use ($kind) {
-            /** @psalm-suppress UndefinedMethod */
-            $pageKind = $p instanceof Page ? $p->kind : ($p['kind'] ?? null);
-            return $pageKind === $kind;
+        return array_filter($this->pages, function (Page $p) use ($kind): bool {
+            return $p->kind === $kind;
         });
     }
 
@@ -117,10 +115,8 @@ class Pages extends ArrayObject
      */
     public function filterByLanguage(string $lang): array
     {
-        return array_filter($this->pages, function ($p) use ($lang) {
-            /** @psalm-suppress UndefinedMethod */
-            $pageLang = $p instanceof Page ? $p->lang : ($p['lang'] ?? null);
-            return $pageLang === $lang;
+        return array_filter($this->pages, function (Page $p) use ($lang): bool {
+            return $p->lang === $lang;
         });
     }
 
@@ -139,37 +135,27 @@ class Pages extends ArrayObject
             $filtered = array_filter($filtered, $filter);
         }
         if ($lang !== null) {
-            $filtered = array_filter($filtered, function ($p) use ($lang) {
-                /** @psalm-suppress UndefinedMethod */
-                $pageLang = $p instanceof Page ? $p->lang : ($p['lang'] ?? 'en');
-                return $pageLang === $lang;
+            $filtered = array_filter($filtered, function (Page $p) use ($lang): bool {
+                return $p->lang === $lang;
             });
         }
-        usort($filtered, function ($a, $b) {
-            /** @psalm-suppress UndefinedMethod */
-            $dateA = $a instanceof Page ? $a->date : ($a['date'] ?? 0);
-            /** @psalm-suppress UndefinedMethod */
-            $dateB = $b instanceof Page ? $b->date : ($b['date'] ?? 0);
-            $timeA = $dateA instanceof \DateTimeInterface ? $dateA->getTimestamp() : (int) $dateA;
-            $timeB = $dateB instanceof \DateTimeInterface ? $dateB->getTimestamp() : (int) $dateB;
-            return $timeB <=> $timeA;
+        usort($filtered, function (Page $a, Page $b): int {
+            return $b->date->getTimestamp() <=> $a->date->getTimestamp();
         });
 
-        /** @psalm-suppress RedundantFunctionCall */
-        return array_slice(array_values($filtered), 0, $limit);
+        return array_slice($filtered, 0, $limit);
     }
 
     /**
      * Queries pages matching a given specification.
      *
      * @param SpecificationInterface $specification
-     * @return array<string, Page|array<string, mixed>>
+     * @return array<string, Page>
      */
     public function query(SpecificationInterface $specification): array
     {
-        return array_filter($this->pages, function ($p) use ($specification) {
-            $candidate = ($p instanceof Page) ? $p->toArray() : (array) $p;
-            return $specification->isSatisfiedBy($candidate);
+        return array_filter($this->pages, function (Page $p) use ($specification): bool {
+            return $specification->isSatisfiedBy($p->toArray());
         });
     }
 }

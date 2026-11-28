@@ -30,10 +30,7 @@ class PersistentTaxonomyTranslationRepository
             return $this->db;
         }
         try {
-            $pdo = Database::getDb();
-            if ($pdo !== null) {
-                return $pdo;
-            }
+            return Database::getDb();
         } catch (Throwable) {
             // fallback below
         }
@@ -153,7 +150,7 @@ class PersistentTaxonomyTranslationRepository
             );
             $stmt->execute([$sourceLang, $targetLang, $type]);
             $rows = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
-            return is_array($rows) ? $rows : [];
+            return $rows;
         } catch (Throwable) {
             return [];
         }

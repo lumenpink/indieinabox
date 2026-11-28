@@ -83,14 +83,18 @@ class ThemeHelper
 
             // Line 3: Tags
             if (!empty($page->tags)) {
-                $rawTags = is_array($page->tags) ? $page->tags : [$page->tags];
+                /** @var array<int|string, mixed> $rawTags */
+                $rawTags = $page->tags;
                 $tags = [];
                 foreach ($rawTags as $tag) {
                     if (is_array($tag)) {
                         $tag = implode('-', array_filter(array_map('strval', $tag)));
                     }
-                    if (is_scalar($tag) && trim((string) $tag) !== '' && trim((string) $tag) !== 'No Tag') {
-                        $tags[] = trim((string) $tag);
+                    if (is_scalar($tag)) {
+                        $trimmed = trim((string) $tag);
+                        if ($trimmed !== '' && $trimmed !== 'No Tag') {
+                            $tags[] = $trimmed;
+                        }
                     }
                 }
                 if (!empty($tags)) {
@@ -104,7 +108,7 @@ class ThemeHelper
 
             // Custom Garden Fields (if any, append to line 2 or create new block)
             if ($page->kind === 'garden' || $page->kind === 'jardim') {
-                $rawFlowerbed = isset($page->metadata->flowerbed) && is_array($page->metadata->flowerbed) ? $page->metadata->flowerbed : [Translator::translate('general', $page->lang ?? null)];
+                $rawFlowerbed = isset($page->metadata->flowerbed) ? $page->metadata->flowerbed : [Translator::translate('general', $page->lang ?? null)];
                 $confidence = $page->metadata->confidence ?? 'possible';
                 if (!in_array($confidence, ['certain', 'likely', 'possible', 'unlikely', 'impossible'])) {
                     $confidence = 'unknown';
@@ -121,13 +125,16 @@ class ThemeHelper
                 }
 
                 $flowerbedLinks = [];
+                /** @var array<int|string, mixed> $rawFlowerbed */
                 foreach ($rawFlowerbed as $fb) {
                     if (is_array($fb)) {
                         $fb = implode('-', array_filter(array_map('strval', $fb)));
                     }
-                    if (is_scalar($fb) && trim((string) $fb) !== '') {
+                    if (is_scalar($fb)) {
                         $fbStr = trim((string) $fb);
-                        $flowerbedLinks[] = '<a href="' . $page->relpath . $langPrefix . 'flowerbed/' . TextParser::slugize($fbStr) . '/">' . htmlspecialchars(Translator::translate($fbStr, $pageLang)) . '</a>';
+                        if ($fbStr !== '') {
+                            $flowerbedLinks[] = '<a href="' . $page->relpath . $langPrefix . 'flowerbed/' . TextParser::slugize($fbStr) . '/">' . htmlspecialchars(Translator::translate($fbStr, $pageLang)) . '</a>';
+                        }
                     }
                 }
                 $html .= '<div class="meta-garden-fields" style="margin-left: 0.6em;">';

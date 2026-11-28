@@ -149,6 +149,7 @@ class Translator
     /**
      * Update translations file / database
      *
+     * @param array<string, mixed>|null $translations
      * @return void
      */
     public static function updateTranslations(?array $translations = null): void

@@ -62,12 +62,10 @@ class DeletePostCommandHandler
         // Queue site rebuild
         try {
             $db = Database::getDb();
-            if ($db) {
-                $stmt = $db->query("SELECT 1 FROM inbox_queue WHERE type = 'build_site'");
-                if ($stmt && !$stmt->fetch()) {
-                    $insert = $db->prepare('INSERT INTO inbox_queue (type, payload_json, created_at) VALUES (?, ?, ?)');
-                    $insert->execute(['build_site', json_encode([]), time()]);
-                }
+            $stmt = $db->query("SELECT 1 FROM inbox_queue WHERE type = 'build_site'");
+            if ($stmt && !$stmt->fetch()) {
+                $insert = $db->prepare('INSERT INTO inbox_queue (type, payload_json, created_at) VALUES (?, ?, ?)');
+                $insert->execute(['build_site', json_encode([]), time()]);
             }
         } catch (\Throwable) {
         }

@@ -107,6 +107,9 @@ class OpenAiCompatibleProvider implements AiTranslationProviderInterface
         return $text;
     }
 
+    /**
+     * @param array<int, string> $headers
+     */
     private function httpPost(string $url, array $headers, string $payload): string
     {
         $ch = curl_init($url);
@@ -116,9 +119,6 @@ class OpenAiCompatibleProvider implements AiTranslationProviderInterface
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         curl_setopt($ch, CURLOPT_TIMEOUT, 180);
         $result = curl_exec($ch);
-        if (\PHP_VERSION_ID < 80000) {
-            curl_close($ch);
-        }
         return is_string($result) ? $result : '';
     }
 }

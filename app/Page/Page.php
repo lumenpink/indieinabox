@@ -125,7 +125,7 @@ class Page
             case 'localizedkind':
                 return $this->localization->localizedkind;
             case 'title':
-                if (isset($this->metadata->title)) {
+                if ($this->metadata->title !== '') {
                     return $this->metadata->title;
                 }
                 $kind = $this->kind ?? 'note';
@@ -384,10 +384,7 @@ class Page
      */
     public function toEntry(): \Indieinabox\Entry\Entry
     {
-        $publishedAt = null;
-        if ($this->date instanceof DateTime) {
-            $publishedAt = \DateTimeImmutable::createFromMutable($this->date);
-        }
+        $publishedAt = \DateTimeImmutable::createFromMutable($this->date);
 
         $author = [];
         if (!empty($this->metadata->author)) {
@@ -397,16 +394,11 @@ class Page
             $author['handle'] = (string) $this->metadata->nick;
         }
 
-        $lang = 'en';
-        if (is_array($this->localization->lang)) {
-            $lang = $this->localization->lang[0] ?? 'en';
-        } elseif (is_string($this->localization->lang) && $this->localization->lang !== '') {
-            $lang = $this->localization->lang;
-        }
+        $lang = $this->localization->lang !== '' ? $this->localization->lang : 'en';
 
         $translations = [];
-        $otherLangs = (array) ($this->localization->otherlang ?? []);
-        $otherPaths = (array) ($this->localization->otherlangpath ?? []);
+        $otherLangs = $this->localization->otherlang;
+        $otherPaths = $this->localization->otherlangpath;
         foreach ($otherLangs as $idx => $code) {
             if (isset($otherPaths[$idx])) {
                 $translations[(string) $code] = (string) $otherPaths[$idx];
@@ -414,36 +406,36 @@ class Page
         }
 
         $attachments = [];
-        foreach ((array) ($this->content->images ?? []) as $img) {
-            if (is_string($img) && $img !== '') {
+        foreach ($this->content->images as $img) {
+            if ($img !== '') {
                 $attachments[] = ['type' => 'image', 'url' => $img];
             }
         }
 
-        $isDraft = in_array('draft', (array) ($this->metadata->tags ?? []), true);
+        $isDraft = in_array('draft', $this->metadata->tags, true);
 
         return new \Indieinabox\Entry\Entry([
             'id' => $this->slug,
             'slug' => $this->slug,
-            'title' => $this->metadata->title ?? null,
-            'content' => (string) ($this->content->content ?? ''),
+            'title' => $this->metadata->title,
+            'content' => $this->content->content,
             'rawContent' => (string) ($this->content->rawBody ?? ''),
-            'publishedAt' => $publishedAt ?? new \DateTimeImmutable(),
+            'publishedAt' => $publishedAt,
             'sourceNetwork' => 'local',
             'sourceUrl' => 'local',
             'author' => $author,
             'syndicationTargets' => ['rss', 'atom', 'twtxt'],
             'lang' => $lang,
             'translations' => $translations,
-            'kind' => (string) ($this->metadata->kind ?? 'note'),
-            'tags' => (array) ($this->metadata->tags ?? []),
+            'kind' => $this->metadata->kind,
+            'tags' => $this->metadata->tags,
             'inReplyTo' => $this->metadata->in_reply_to ?? null,
             'attachments' => $attachments,
             'isDraft' => $isDraft,
             'metadata' => [
-                'layout' => $this->metadata->layout ?? null,
-                'hide_on_rss' => $this->metadata->hide_on_rss ?? false,
-                'noauthor' => $this->metadata->noauthor ?? false,
+                'layout' => $this->metadata->layout,
+                'hide_on_rss' => $this->metadata->hide_on_rss,
+                'noauthor' => $this->metadata->noauthor,
             ],
         ]);
     }
@@ -453,7 +445,7 @@ class Page
      */
     public function isDraft(): bool
     {
-        return in_array('draft', (array) ($this->metadata->tags ?? []), true);
+        return in_array('draft', $this->metadata->tags, true);
     }
 
     /**
@@ -485,7 +477,7 @@ class Page
      */
     public function getKind(): string
     {
-        return (string) ($this->metadata->kind ?? 'note');
+        return $this->metadata->kind;
     }
 
     /**
@@ -493,7 +485,7 @@ class Page
      */
     public function getLanguage(): string
     {
-        return (string) ($this->localization->lang ?? 'en');
+        return $this->localization->lang;
     }
 
     /**
@@ -501,7 +493,7 @@ class Page
      */
     public function hasTag(string $tag): bool
     {
-        return in_array($tag, (array) ($this->metadata->tags ?? []), true);
+        return in_array($tag, $this->metadata->tags, true);
     }
 
     /**
@@ -519,15 +511,12 @@ class Page
      */
     public function toArray(): array
     {
-        $dateStr = null;
-        if ($this->date instanceof \DateTimeInterface) {
-            $dateStr = $this->date->format('Y-m-d H:i:s');
-        }
+        $dateStr = $this->date->format('Y-m-d H:i:s');
 
         $kind = $this->getKind();
         $lang = $this->getLanguage();
-        $tags = (array) ($this->metadata->tags ?? []);
-        $category = (array) ($this->metadata->category ?? []);
+        $tags = $this->metadata->tags;
+        $category = $this->metadata->category;
 
         return [
             'slug' => $this->slug,
@@ -539,17 +528,17 @@ class Page
             'date' => $dateStr,
             'tags' => $tags,
             'category' => $category,
-            'content' => (string) ($this->content->content ?? ''),
-            'originalcontent' => (string) ($this->content->originalcontent ?? ''),
+            'content' => $this->content->content,
+            'originalcontent' => $this->content->originalcontent,
             'rawBody' => (string) ($this->content->rawBody ?? ''),
             'frontmatter' => [
-                'title' => $this->metadata->title ?? null,
+                'title' => $this->metadata->title,
                 'kind' => $kind,
                 'lang' => $lang,
                 'date' => $dateStr,
                 'tags' => $tags,
                 'category' => $category,
-                'layout' => $this->metadata->layout ?? null,
+                'layout' => $this->metadata->layout,
             ],
         ];
     }

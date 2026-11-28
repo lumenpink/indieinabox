@@ -42,7 +42,7 @@ class NostrService
                 if (!empty($r['active']) && !empty($r['url'])) {
                     $cleanRelays[] = (string) $r['url'];
                 }
-            } elseif (is_string($r) && !empty($r)) {
+            } elseif (!empty($r)) {
                 $cleanRelays[] = $r;
             }
         }
@@ -64,7 +64,7 @@ class NostrService
 
         $relaysMap = [];
         if (!empty($names) && !empty($cleanRelays)) {
-            $relaysMap[$cleanPub] = array_values($cleanRelays);
+            $relaysMap[$cleanPub] = $cleanRelays;
         }
 
         return [

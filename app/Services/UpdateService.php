@@ -46,16 +46,25 @@ class UpdateService
         return self::getManager()->getVersionsDir();
     }
 
+    /**
+     * @return array<int|string, mixed>
+     */
     public static function checkAvailableVersions(): array
     {
         return self::getManager()->checkAvailableVersions();
     }
 
+    /**
+     * @return array<int|string, mixed>
+     */
     public static function getAvailableUpdates(): array
     {
         return self::getManager()->getAvailableUpdates();
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public static function getLatestRelease(bool $includePrerelease = false): ?array
     {
         return self::getManager()->getLatestRelease($includePrerelease);
@@ -76,6 +85,9 @@ class UpdateService
         return self::getManager()->rollback($backupFilename);
     }
 
+    /**
+     * @return array<int, array<string, int|string|null>>
+     */
     public static function getLocalBackups(): array
     {
         return self::getManager()->getLocalBackups();
@@ -86,6 +98,9 @@ class UpdateService
         return self::getManager()->cleanupOldBackups();
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public static function processScheduledUpdate(int $intervalSeconds = 21600): array
     {
         return self::getManager()->processScheduledUpdate($intervalSeconds);

@@ -86,7 +86,7 @@ class Entry
             $this->publishedAt = new DateTimeImmutable();
         }
 
-        if (isset($data['updatedAt']) && $data['updatedAt'] !== null) {
+        if (isset($data['updatedAt'])) {
             $this->updatedAt = $data['updatedAt'] instanceof DateTimeImmutable
                 ? $data['updatedAt']
                 : new DateTimeImmutable(is_numeric($data['updatedAt']) ? '@' . (string) $data['updatedAt'] : (string) $data['updatedAt']);
@@ -446,7 +446,7 @@ class Entry
 
         // Extract hashtags: #tag
         preg_match_all('/(?<!\w)#(\w+)/u', $message, $matches);
-        $tags = $matches[1] ?? [];
+        $tags = $matches[1];
 
         // Check if message contains a mention: @<nick url> or @&lt;nick url&gt;
         $inReplyTo = null;

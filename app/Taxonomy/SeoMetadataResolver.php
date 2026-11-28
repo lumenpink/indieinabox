@@ -48,7 +48,7 @@ class SeoMetadataResolver implements SeoMetadataResolverInterface
         // 1. Description Fallback (always truncated to 150 chars max for safety)
         $description = (string) ($page->metadata->description ?? $page->metadata->summary ?? '');
         if (empty($description)) {
-            $description = strip_tags((string) ($page->content ?? ''));
+            $description = strip_tags($page->content->content);
         }
 
         // Remove newlines and multiple spaces
@@ -64,8 +64,8 @@ class SeoMetadataResolver implements SeoMetadataResolverInterface
         $image = $page->metadata->image ?? '';
         $imageAlt = $page->metadata->image_alt ?? '';
 
-        if (empty($image) && !empty($page->content)) {
-            $contentStr = (string) $page->content;
+        if (empty($image)) {
+            $contentStr = $page->content->content;
             if (preg_match('/<img[^>]+src=[\'"]([^\'"]+)[\'"][^>]*>/i', $contentStr, $matches)) {
                 $image = $matches[1];
                 if (preg_match('/alt=[\'"]([^\'"]*)[\'"]/i', $matches[0], $altMatches)) {
@@ -88,7 +88,7 @@ class SeoMetadataResolver implements SeoMetadataResolverInterface
                 if (str_starts_with($image, '/')) {
                     $image = $baseUrl . $image;
                 } else {
-                    $image = $baseUrl . '/' . ltrim($page->relpath ?? '', '/') . $image;
+                    $image = $baseUrl . '/' . ltrim($page->relpath, '/') . $image;
                 }
             }
         }

@@ -24,6 +24,7 @@ class BskySyndicationService
     private ?Site $site;
     private AtProtoClientInterface $client;
     private ?AtProtoCardBuilder $cardBuilder;
+    /** @var array<string, mixed>|null */
     private ?array $activeSession = null;
 
     public function __construct(
@@ -159,7 +160,7 @@ class BskySyndicationService
         $syndications = (array) ($page->metadata->syndication ?? []);
         if (!$force) {
             foreach ($syndications as $s) {
-                if (is_string($s) && str_contains($s, 'bsky.app/profile/')) {
+                if (str_contains($s, 'bsky.app/profile/')) {
                     return $s;
                 }
             }
@@ -168,13 +169,13 @@ class BskySyndicationService
         $canonicalUrl = $this->buildCanonicalPageUrl($page);
         $title = (string) ($page->title ?? '');
         $kind = (string) ($page->kind ?? 'note');
-        $rawBody = (string) ($page->rawBody ?? $page->content ?? '');
+        $rawBody = (string) ($page->rawBody ?? $page->content->content);
 
         // Gather images
         $images = [];
         $pageImages = (array) ($page->images ?? []);
         foreach ($pageImages as $img) {
-            if (is_string($img) && $img !== '') {
+            if ($img !== '') {
                 $images[] = $this->resolveLocalImagePath($img);
             }
         }
@@ -384,6 +385,9 @@ class BskySyndicationService
 
     /**
      * Uploads an image blob to PDS.
+     *
+     * @param array<string, mixed> $session
+     * @return array<string, mixed>|null
      */
     private function uploadImageBlob(string $filePath, array $session): ?array
     {
@@ -482,7 +486,7 @@ class BskySyndicationService
     private function buildCanonicalPageUrl(Page $page): string
     {
         $fqdn = rtrim((string) (Database::getSetting('fqdn') ?? $this->site->metadata->fqdn ?? 'https://localhost'), '/');
-        $slug = '/' . ltrim((string) ($page->slug ?? 'untitled'), '/');
+        $slug = '/' . ltrim($page->slug !== '' ? $page->slug : 'untitled', '/');
 
         if (!str_ends_with($slug, '.html') && !str_ends_with($slug, '/')) {
             $slug .= '.html';

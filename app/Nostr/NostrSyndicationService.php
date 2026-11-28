@@ -43,14 +43,7 @@ class NostrSyndicationService
         $parts = [];
         $title = trim((string) ($page->title ?? ''));
 
-        $body = '';
-        if (isset($page->content)) {
-            if (is_object($page->content)) {
-                $body = (string) ($page->content->content ?? (string) $page->content);
-            } else {
-                $body = (string) $page->content;
-            }
-        }
+        $body = $page->content->content;
         $cleanBody = trim($body);
 
         if ($title !== '') {
@@ -65,13 +58,13 @@ class NostrSyndicationService
         if ($this->site !== null && !empty($this->site->metadata->fqdn)) {
             $fqdn = rtrim($this->site->metadata->fqdn, '/');
         }
-        $slug = trim((string) ($page->slug ?? ''), '/');
+        $slug = trim($page->slug, '/');
         if ($fqdn !== '' && $slug !== '') {
             $parts[] = "{$fqdn}/{$slug}/";
         }
 
-        $tags = $page->tags ?? [];
-        if (!empty($tags) && is_array($tags)) {
+        $tags = $page->tags;
+        if (!empty($tags)) {
             $hashList = [];
             foreach ($tags as $tag) {
                 $tagStr = trim((string) $tag);
@@ -114,13 +107,11 @@ class NostrSyndicationService
         $content = $this->formatNoteContent($page);
 
         $tags = [];
-        $rawTags = $page->tags ?? [];
-        if (is_array($rawTags)) {
-            foreach ($rawTags as $t) {
-                $cleanTag = ltrim(trim((string) $t), '#');
-                if ($cleanTag !== '') {
-                    $tags[] = ['t', strtolower($cleanTag)];
-                }
+        $rawTags = $page->tags;
+        foreach ($rawTags as $t) {
+            $cleanTag = ltrim(trim((string) $t), '#');
+            if ($cleanTag !== '') {
+                $tags[] = ['t', strtolower($cleanTag)];
             }
         }
 
@@ -128,7 +119,7 @@ class NostrSyndicationService
         if ($this->site !== null && !empty($this->site->metadata->fqdn)) {
             $fqdn = rtrim($this->site->metadata->fqdn, '/');
         }
-        $slug = trim((string) ($page->slug ?? ''), '/');
+        $slug = trim($page->slug, '/');
         if ($fqdn !== '' && $slug !== '') {
             $canonicalUrl = "{$fqdn}/{$slug}/";
             $tags[] = ['r', $canonicalUrl];

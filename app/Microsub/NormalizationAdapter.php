@@ -16,6 +16,8 @@ class NormalizationAdapter
 {
     /**
      * Creates an ExtendedEntry from an ActivityPub JSON object.
+     *
+     * @param array<string, mixed> $json
      */
     public static function fromActivityPub(array $json, string $htmlContent): ExtendedEntry
     {

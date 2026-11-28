@@ -364,8 +364,10 @@ class MicrosubController extends AbstractController
 
     /**
      * Helper to fetch remote URL contents. Overridable in tests to avoid real network access.
+     *
+     * @param resource|null $context
      */
-    protected function fetchUrl(string $url, $context = null): string|false
+    protected function fetchUrl(string $url, mixed $context = null): string|false
     {
         return @file_get_contents($url, false, $context);
     }

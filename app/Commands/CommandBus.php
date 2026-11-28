@@ -60,7 +60,7 @@ class CommandBus implements CommandBusInterface
             return $handler($command);
         }
 
-        if (is_string($handler) && class_exists($handler)) {
+        if (class_exists($handler)) {
             $container = class_exists(Container::class) ? Container::getInstance() : null;
             $instance = $container && $container->has($handler)
                 ? $container->get($handler)

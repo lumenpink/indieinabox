@@ -19,10 +19,18 @@ use Indieinabox\Repositories\Contracts\SettingsRepositoryInterface;
  */
 class DateFormatter
 {
+    /** @var array<string, mixed>|null */
     private static ?array $intlConfig = null;
+    /** @var array<int, string>|null */
     private static ?array $originalDaysOfWeek = null;
+    /** @var array<int, string>|null */
     private static ?array $originalMonths = null;
 
+    /**
+     * @param array<string, mixed>|null $intl
+     * @param array<int, string>|null $daysOfWeek
+     * @param array<int, string>|null $months
+     */
     public static function setConfig(?array $intl = null, ?array $daysOfWeek = null, ?array $months = null): void
     {
         self::$intlConfig = $intl;

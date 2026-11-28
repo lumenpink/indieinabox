@@ -210,7 +210,7 @@ class VersionManager
      */
     public static function extractNormalizedBody(Page $page): string
     {
-        if (isset($page->rawBody) && is_string($page->rawBody) && $page->rawBody !== '') {
+        if (isset($page->rawBody) && $page->rawBody !== '') {
             return str_replace(["\r\n", "\r"], "\n", trim($page->rawBody));
         }
 
@@ -223,7 +223,7 @@ class VersionManager
             return str_replace(["\r\n", "\r"], "\n", trim($fullContent));
         }
 
-        if (isset($page->content) && isset($page->content->raw)) {
+        if (isset($page->content->raw)) {
             return str_replace(["\r\n", "\r"], "\n", trim((string) $page->content->raw));
         }
 

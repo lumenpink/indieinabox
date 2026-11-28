@@ -18,18 +18,26 @@ class ExtendedEntry
     public string $uid = '';
     public string $url = '';
     public string $published = '';
+    /** @var array<string, mixed>|null */
     public ?array $author = null; // ['type' => 'card', 'name' => '...', 'photo' => '...']
+    /** @var array<string, string> */
     public array $content = ['html' => '', 'text' => ''];
+    /** @var array<int, string> */
     public array $category = [];
 
     // Extended Architecture Properties (_indieinabox)
     public string $network = 'unknown'; // 'activitypub', 'twtxt', 'rss', etc.
     public string $originServer = '';
+    /** @var array<int, string> */
     public array $capabilities = []; // e.g. ['reply', 'like', 'repost']
     public ?string $contentWarning = null;
+    /** @var array<string, mixed>|null */
     public ?array $poll = null;
+    /** @var array<string, mixed>|null */
     public ?array $reels = null;
+    /** @var array<int, array<string, mixed>|string>|null */
     public ?array $photos = null; // List of photos: [['url' => '...', 'alt' => '...', 'focal_point' => [x,y], 'blurhash' => '...']]
+    /** @var array<string, mixed>|null */
     public ?array $quote = null; // Misskey quote renote: ['url' => '...', 'content' => '...', 'author' => '...']
     public ?string $reaction = null; // Misskey emoji reaction
 
@@ -40,7 +48,7 @@ class ExtendedEntry
      * Serializes the object into a fully compliant JF2 array,
      * including the graceful degradation fallbacks.
      *
-     * @return array
+     * @return array<string, mixed>
      */
     public function toJF2Array(): array
     {

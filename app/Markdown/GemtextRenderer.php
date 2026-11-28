@@ -15,19 +15,12 @@ class GemtextRenderer implements RendererInterface
     private array $links = [];
 
     /**
-     * @var \Indieinabox\Page\Page|null
-     */
-    private ?\Indieinabox\Page\Page $page = null;
-
-    /**
      * Initializes the GemtextRenderer with the current page context.
      *
      * @param \Indieinabox\Page\Page|null $page The page being rendered, used for resolving relative links.
      */
-    public function __construct(?\Indieinabox\Page\Page $page = null)
-    {
-        $this->page = $page;
-    }
+    /** @phpstan-ignore constructor.unusedParameter */
+    public function __construct(?\Indieinabox\Page\Page $page = null) {}
 
     /**
      * Renders a Node AST to Gemini/Gemtext format.

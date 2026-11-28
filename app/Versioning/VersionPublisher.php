@@ -324,7 +324,7 @@ HTML;
         ];
 
         ThemeManager::loadView(
-            $fullThemeDir . '/views/' . ($historyPage->metadata->layout ?? 'page') . '.php',
+            $fullThemeDir . '/views/' . $historyPage->metadata->layout . '.php',
             $viewVars,
         );
         $fullHtml = ob_get_clean();
@@ -399,7 +399,7 @@ HTML;
                 : ($base . DIRECTORY_SEPARATOR . $themeDir);
 
             ThemeManager::loadView(
-                $fullThemeDir . '/views/' . ($snapshotPage->metadata->layout ?? 'page') . '.php',
+                $fullThemeDir . '/views/' . $snapshotPage->metadata->layout . '.php',
                 $viewVars,
             );
             $fullHtml = ob_get_clean();

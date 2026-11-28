@@ -68,13 +68,13 @@ class UpdatePostCommandHandler
         }
 
         // Apply delete
-        foreach ($command->getDelete() as $keyOrIndex => $value) {
+        /** @var array<int|string, mixed> $deletes */
+        $deletes = $command->getDelete();
+        foreach ($deletes as $keyOrIndex => $value) {
             if (is_int($keyOrIndex) && is_string($value)) {
                 unset($frontmatter[$value]);
             } elseif (is_string($keyOrIndex) && is_array($value)) {
-                /** @psalm-suppress InvalidArrayOffset, NoValue */
                 if (isset($frontmatter[$keyOrIndex]) && is_array($frontmatter[$keyOrIndex])) {
-                    /** @psalm-suppress InvalidArrayOffset */
                     $frontmatter[$keyOrIndex] = array_values(array_diff($frontmatter[$keyOrIndex], $value));
                 }
             }
@@ -86,12 +86,10 @@ class UpdatePostCommandHandler
         // Queue site rebuild
         try {
             $db = Database::getDb();
-            if ($db) {
-                $stmt = $db->query("SELECT 1 FROM inbox_queue WHERE type = 'build_site'");
-                if ($stmt && !$stmt->fetch()) {
-                    $insert = $db->prepare('INSERT INTO inbox_queue (type, payload_json, created_at) VALUES (?, ?, ?)');
-                    $insert->execute(['build_site', json_encode([]), time()]);
-                }
+            $stmt = $db->query("SELECT 1 FROM inbox_queue WHERE type = 'build_site'");
+            if ($stmt && !$stmt->fetch()) {
+                $insert = $db->prepare('INSERT INTO inbox_queue (type, payload_json, created_at) VALUES (?, ?, ?)');
+                $insert->execute(['build_site', json_encode([]), time()]);
             }
         } catch (\Throwable) {
         }

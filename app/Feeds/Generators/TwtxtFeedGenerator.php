@@ -60,9 +60,7 @@ class TwtxtFeedGenerator implements FeedGeneratorInterface
                 $content .= "# follow = {$follow['nick']} {$follow['url']}\n";
             }
         }
-        if ($content !== '') {
-            $content .= "\n";
-        }
+        $content .= "\n";
 
         foreach ($feedEntries as $entry) {
             $timestamp = $entry->getPublishedAt()->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z');
@@ -132,7 +130,7 @@ class TwtxtFeedGenerator implements FeedGeneratorInterface
             if (!empty($attachments)) {
                 $appended = [];
                 foreach ($attachments as $att) {
-                    $mediaUrl = $att['url'] ?? '';
+                    $mediaUrl = $att['url'];
                     if ($mediaUrl !== '' && !str_contains($text, $mediaUrl)) {
                         $alt = $att['alt'] ?? '';
                         $appended[] = '![' . $alt . '](' . $mediaUrl . ')';

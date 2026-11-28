@@ -196,7 +196,7 @@ if (isset($config['twtxt'])) {
 
 if (php_sapi_name() === 'cli') {
     $kernel = new \Indieinabox\Console\ConsoleKernel($site);
-    $exitCode = $kernel->handle($argv);
+    $exitCode = $kernel->handle($argv ?? []);
     exit($exitCode);
 } else {
     $router = new \Indieinabox\Http\WebRouter($site);

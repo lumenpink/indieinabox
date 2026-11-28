@@ -35,7 +35,7 @@ class InstallService implements InstallServiceInterface
     public function install(array $params = []): array
     {
         $baseDir = (string) ($params['base_dir'] ?? ($this->site?->paths->baseDir ?? (!empty(Database::$dataDir) ? Database::$dataDir : getcwd())));
-        if ($baseDir === '' || $baseDir === false) {
+        if ($baseDir === '') {
             $baseDir = '.';
         }
 

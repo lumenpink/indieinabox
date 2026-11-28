@@ -71,8 +71,8 @@ class DialogueSystem
         $text = (string) preg_replace_callback(
             '/\[comic(?:\s+title="([^"]*)")?\](.*?)\[\/comic\]/si',
             function (array $matches): string {
-                $title = trim($matches[1] ?? '');
-                $content = trim($matches[2] ?? '');
+                $title = trim($matches[1]);
+                $content = trim($matches[2]);
                 return "\n\n" . self::renderComic($content, $title) . "\n\n";
             },
             $text,
@@ -82,8 +82,8 @@ class DialogueSystem
         $text = (string) preg_replace_callback(
             '/\[cowsay(?:\s+char="?([^"\]]*)"?)?\](.*?)\[\/cowsay\]/si',
             function (array $matches): string {
-                $char = trim($matches[1] ?? 'cow');
-                $content = trim($matches[2] ?? '');
+                $char = trim($matches[1]) !== '' ? trim($matches[1]) : 'cow';
+                $content = trim($matches[2]);
                 return "\n\n" . self::renderCowsay($content, $char) . "\n\n";
             },
             $text,
@@ -93,9 +93,9 @@ class DialogueSystem
         $text = (string) preg_replace_callback(
             '/\[dialog(?:\s+char="?([^"\]\s]*)"?)?(?:\s+emote="?([^"\]\s]*)"?)?\](.*?)\[\/dialog\]/si',
             function (array $matches): string {
-                $char = trim($matches[1] ?? 'sh0rk');
-                $emote = trim($matches[2] ?? 'neutral');
-                $content = trim($matches[3] ?? '');
+                $char = trim($matches[1]) !== '' ? trim($matches[1]) : 'sh0rk';
+                $emote = trim($matches[2]) !== '' ? trim($matches[2]) : 'neutral';
+                $content = trim($matches[3]);
                 return "\n\n" . self::renderDialog($char, $emote, $content) . "\n\n";
             },
             $text,
@@ -105,9 +105,9 @@ class DialogueSystem
         $text = (string) preg_replace_callback(
             '/\[say:([a-zA-Z0-9_\-]+)(?::([a-zA-Z0-9_\-]+))?\](.*?)\[\/say\]/si',
             function (array $matches): string {
-                $char = trim($matches[1] ?? 'sh0rk');
-                $emote = trim($matches[2] ?? 'neutral');
-                $content = trim($matches[3] ?? '');
+                $char = trim($matches[1]) !== '' ? trim($matches[1]) : 'sh0rk';
+                $emote = trim($matches[2]) !== '' ? trim($matches[2]) : 'neutral';
+                $content = trim($matches[3]);
                 return "\n\n" . self::renderDialog($char, $emote, $content) . "\n\n";
             },
             $text,
@@ -225,7 +225,7 @@ class DialogueSystem
             // Pattern: Speaker (emotion): Speech OR Speaker: Speech
             if (preg_match('/^([^:\(]+)(?:\(([^)]+)\))?\s*:\s*(.+)$/u', $line, $m)) {
                 $speaker = trim($m[1]);
-                $emotion = isset($m[2]) ? trim($m[2]) : 'neutro';
+                $emotion = $m[2] !== '' ? trim($m[2]) : 'neutro';
                 $speech = trim($m[3]);
                 $isThought = str_starts_with($emotion, 'pens') || str_starts_with($speech, 'oO');
 

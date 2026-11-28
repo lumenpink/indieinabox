@@ -117,13 +117,13 @@ class DictionaryTranslationEngine implements TranslationEngineInterface
         }
 
         $catalog = $this->dictionaries[$targetLang] ?? [];
-        if (isset($catalog[$trimmed]) && is_string($catalog[$trimmed])) {
+        if (isset($catalog[$trimmed])) {
             return str_replace($trimmed, $catalog[$trimmed], $text);
         }
 
         // Case-insensitive lookup
         foreach ($catalog as $key => $val) {
-            if (is_string($val) && strcasecmp((string) $key, $trimmed) === 0) {
+            if (strcasecmp((string) $key, $trimmed) === 0) {
                 return str_replace($trimmed, $val, $text);
             }
         }
@@ -176,7 +176,7 @@ class DictionaryTranslationEngine implements TranslationEngineInterface
             });
 
             foreach ($catalog as $sourcePhrase => $transPhrase) {
-                if ($sourcePhrase !== '' && is_string($transPhrase)) {
+                if ($sourcePhrase !== '') {
                     $pattern = '/(?<![a-zA-Z0-9_])' . preg_quote((string) $sourcePhrase, '/') . '(?![a-zA-Z0-9_])/ui';
                     $masked = preg_replace($pattern, $transPhrase, (string) $masked);
                 }

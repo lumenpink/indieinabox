@@ -362,7 +362,7 @@ class FetchFeedsService
                     'uid' => $entry->uid,
                     'url' => $entry->url,
                     'published' => $entry->published,
-                    'name' => $entry->name,
+                    'name' => '',
                     'author' => $entry->author,
                     'content' => $entry->content,
                 ], $channel);
@@ -451,7 +451,7 @@ class FetchFeedsService
         }
 
         curl_setopt($ch, CURLOPT_FILE, $fp);
-        curl_setopt($ch, CURLOPT_HEADER, 0);
+        curl_setopt($ch, CURLOPT_HEADER, false);
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
         curl_setopt($ch, CURLOPT_MAXREDIRS, 3);
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);

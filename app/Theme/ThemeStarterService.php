@@ -73,7 +73,7 @@ class ThemeStarterService
                 if (is_array($decoded)) {
                     $info = array_merge($info, $decoded);
                 }
-            } elseif (class_exists('EmbeddedStarterThemes') && method_exists('EmbeddedStarterThemes', 'getThemeFiles')) {
+            } elseif (class_exists('EmbeddedStarterThemes')) {
                 $files = \EmbeddedStarterThemes::getThemeFiles($slug);
                 if (isset($files['theme.json'])) {
                     $decoded = json_decode((string) $files['theme.json'], true);
@@ -103,9 +103,7 @@ class ThemeStarterService
     ): array {
         $slug = strtolower(trim($slug));
         $sourceDir = self::getStartersSourceDir($baseDir) . DIRECTORY_SEPARATOR . $slug;
-        $embeddedFiles = (class_exists('EmbeddedStarterThemes') && method_exists('EmbeddedStarterThemes', 'getThemeFiles'))
-            ? \EmbeddedStarterThemes::getThemeFiles($slug)
-            : null;
+        $embeddedFiles = class_exists('EmbeddedStarterThemes') ? \EmbeddedStarterThemes::getThemeFiles($slug) : null;
 
         if (!is_dir($sourceDir) && $embeddedFiles === null) {
             return [
@@ -187,9 +185,7 @@ class ThemeStarterService
     ): ?string {
         $slug = strtolower(trim($slug));
         $sourceDir = self::getStartersSourceDir($baseDir) . DIRECTORY_SEPARATOR . $slug;
-        $embeddedFiles = (class_exists('EmbeddedStarterThemes') && method_exists('EmbeddedStarterThemes', 'getThemeFiles'))
-            ? \EmbeddedStarterThemes::getThemeFiles($slug)
-            : null;
+        $embeddedFiles = class_exists('EmbeddedStarterThemes') ? \EmbeddedStarterThemes::getThemeFiles($slug) : null;
 
         if (!is_dir($sourceDir) && $embeddedFiles === null) {
             return null;

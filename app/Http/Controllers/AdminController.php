@@ -1133,7 +1133,15 @@ class AdminController extends AbstractController
 
     public function downloadTheme(): void
     {
-        $this->ensureAuthenticated();
+        if (session_status() === PHP_SESSION_NONE) {
+            session_set_cookie_params(43200);
+            session_start();
+        }
+        if (empty($_SESSION['admin_authenticated'])) {
+            $fqdn = rtrim($this->site->metadata->fqdn ?? '', '/');
+            $this->redirect($fqdn . '/admin/config');
+            return;
+        }
         $slug = trim((string) ($_GET['slug'] ?? ''));
         if ($slug === '') {
             $this->redirect('/admin/config');

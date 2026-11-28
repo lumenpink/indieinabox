@@ -443,7 +443,7 @@ class IndexPublisher
     {
         $grouped = [];
         foreach ($pages as $p) {
-            if ($p->nick === 'intro' || ($p->filepath && basename($p->filepath) === 'intro.md') || in_array('draft', $p->metadata->tags ?? [])) {
+            if ($p->nick === 'intro' || ($p->filepath && basename($p->filepath) === 'intro.md') || in_array('draft', $p->metadata->tags)) {
                 continue;
             }
 
@@ -465,8 +465,8 @@ class IndexPublisher
             // Auto-extract hashtags from post body if indexing tags
             if ($taxonomyKey === 'tags') {
                 $rawBody = (string) ($p->rawBody ?? ($p->content->rawBody ?? ''));
-                if ($rawBody === '' && isset($p->content->content)) {
-                    $rawBody = (string) $p->content->content;
+                if ($rawBody === '') {
+                    $rawBody = $p->content->content;
                 }
                 $extracted = TextParser::extractHashtags($rawBody);
                 if (!empty($extracted)) {
@@ -508,9 +508,6 @@ class IndexPublisher
                 }
 
                 $termChunks = array_chunk($termPages, $termPerPage);
-                if (empty($termChunks)) {
-                    $termChunks = [[]];
-                }
                 $totalTermPages = count($termChunks);
 
                 foreach ($termChunks as $tChunkIndex => $tPageSlice) {
@@ -520,7 +517,7 @@ class IndexPublisher
                         $currentTermSlug = rtrim($termSlug, '/') . '/page/' . $tPageNum . '/';
                     }
 
-                    $currentTermTitle = $termTitleBase;
+                    $currentTermTitle = $term;
                     if ($tPageNum > 1) {
                         $currentTermTitle .= ' (' . Translator::translate('Page') . ' ' . $tPageNum . ')';
                     }
@@ -624,7 +621,7 @@ class IndexPublisher
         $entriesByLang = [];
 
         foreach ($pages as $p) {
-            if ($p->nick === 'intro' || ($p->filepath && basename($p->filepath) === 'intro.md') || in_array('draft', $p->metadata->tags ?? [])) {
+            if ($p->nick === 'intro' || ($p->filepath && basename($p->filepath) === 'intro.md') || in_array('draft', $p->metadata->tags)) {
                 continue;
             }
             if (in_array($p->kind, ['generic', 'home', 'page'], true) && ($p->slug === '/' || $p->slug === 'index/' || $p->slug === '')) {
@@ -632,19 +629,16 @@ class IndexPublisher
             }
 
             $lang = (string) ($p->lang ?? ($this->site->localization->defaultLang ?? 'en'));
-            $title = (string) ($p->metadata->title ?? 'Untitled');
+            $title = $p->metadata->title;
             $url = '/' . ltrim((string) $p->slug, '/');
 
             // Extract tags
-            $tags = $p->metadata->tags ?? [];
-            if (!is_array($tags)) {
-                $tags = [$tags];
-            }
-            $tags = array_values(array_filter($tags, fn($t) => is_string($t) && trim($t) !== '' && $t !== 'No Tag'));
+            $tags = $p->metadata->tags;
+            $tags = array_values(array_filter($tags, fn($t) => trim($t) !== '' && $t !== 'No Tag'));
 
             $rawBody = (string) ($p->rawBody ?? ($p->content->rawBody ?? ''));
-            if ($rawBody === '' && isset($p->content->content)) {
-                $rawBody = (string) $p->content->content;
+            if ($rawBody === '') {
+                $rawBody = $p->content->content;
             }
             $extracted = TextParser::extractHashtags($rawBody);
             if (!empty($extracted)) {
@@ -660,7 +654,7 @@ class IndexPublisher
                 $summary .= '...';
             }
 
-            $dateIso = $p->date instanceof \DateTimeInterface ? $p->date->format('c') : date('c');
+            $dateIso = $p->date->format('c');
 
             $entry = [
                 'title' => $title,
@@ -758,7 +752,7 @@ class IndexPublisher
         }
 
         foreach ($pages as $p) {
-            if ($p->nick === 'intro' || ($p->filepath && basename($p->filepath) === 'intro.md') || in_array('draft', $p->metadata->tags ?? [])) {
+            if ($p->nick === 'intro' || ($p->filepath && basename($p->filepath) === 'intro.md') || in_array('draft', $p->metadata->tags)) {
                 continue;
             }
             if (in_array($p->kind, ['generic', 'home', 'page'], true) && ($p->slug === '/' || $p->slug === 'index/' || $p->slug === '')) {
@@ -776,9 +770,9 @@ class IndexPublisher
             // Group pages by uppercase first letter
             $sections = [];
             foreach ($langPages as $p) {
-                $rawTitle = trim((string) ($p->metadata->title ?? ''));
+                $rawTitle = trim($p->metadata->title);
                 if ($rawTitle === '' || $rawTitle === 'Untitled') {
-                    $cleanBody = strip_tags((string) ($p->content->content ?? $p->rawBody ?? ''));
+                    $cleanBody = strip_tags($p->content->content);
                     $cleanBody = trim(preg_replace('/\s+/', ' ', $cleanBody));
                     $rawTitle = mb_substr($cleanBody, 0, 40) ?: 'Sem título';
                 }

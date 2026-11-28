@@ -29,12 +29,12 @@ class MicrosubService
 {
     private PDO $db;
     private FetchFeedsService $feedFetcher;
-    private ?Site $site;
     private MicrosubRepositoryInterface $repository;
     private ActivityPubRepositoryInterface $activityPubRepo;
     private ?MediaProxyServiceInterface $mediaProxy;
     private ?MicrosubFilterServiceInterface $filterService;
 
+    /** @phpstan-ignore constructor.unusedParameter */
     public function __construct(
         ?PDO $db = null,
         ?FetchFeedsService $feedFetcher = null,
@@ -46,7 +46,6 @@ class MicrosubService
     ) {
         $this->db = $db ?? Database::getDb();
         $this->feedFetcher = $feedFetcher ?? new FetchFeedsService($this->db);
-        $this->site = $site;
 
         $container = class_exists(Container::class) ? Container::getInstance() : null;
         $this->repository = $repository ?? ($container && $container->has(MicrosubRepositoryInterface::class)
@@ -301,9 +300,9 @@ class MicrosubService
             $items[] = [
                 'type' => 'feed',
                 'url' => $row['url'],
-                'feed_type' => $row['type'] ?? 'rss',
-                'name' => $row['name'] ?? $row['url'],
-                'photo' => $row['photo'] ?? '',
+                'feed_type' => $row['type'] !== '' ? $row['type'] : 'rss',
+                'name' => $row['name'] !== '' ? $row['name'] : $row['url'],
+                'photo' => $row['photo'],
             ];
         }
 

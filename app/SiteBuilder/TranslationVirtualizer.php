@@ -265,37 +265,35 @@ class TranslationVirtualizer
                     $cloned->nick = $targetNick;
 
                     // Set automated AI translation attribution tags in frontmatter metadata
-                    if (is_object($cloned->metadata)) {
-                        $cloned->metadata->translated_by = 'ai';
-                        $cloned->metadata->translated_by_ia = true;
-                        $cloned->metadata->translation_source = $page->slug;
-                        $cloned->metadata->translation_source_lang = $sourceLang;
-                        $rawSourceBody = (string) ($page->content->rawBody ?? $page->content->content ?? '');
-                        $cloned->metadata->translation_source_hash = \Indieinabox\Services\AiSummaryService::computeBodyHash($rawSourceBody);
+                    $cloned->metadata->translated_by = 'ai';
+                    $cloned->metadata->translated_by_ia = true;
+                    $cloned->metadata->translation_source = $page->slug;
+                    $cloned->metadata->translation_source_lang = $sourceLang;
+                    $rawSourceBody = (string) ($page->content->rawBody ?? $page->content->content);
+                    $cloned->metadata->translation_source_hash = \Indieinabox\Services\AiSummaryService::computeBodyHash($rawSourceBody);
 
-                        $providerLabel = $this->getAiProviderLabel();
-                        $modelName = $this->aiModelName;
-                        if ($this->translationEngine instanceof AiTranslationEngine) {
-                            $provider = $this->translationEngine->getProvider();
-                            $providerLabel = $provider->getLabel();
-                            if (method_exists($provider, 'getModelName')) {
-                                $modelName = $provider->getModelName();
-                            }
+                    $providerLabel = $this->getAiProviderLabel();
+                    $modelName = $this->aiModelName;
+                    if ($this->translationEngine instanceof AiTranslationEngine) {
+                        $provider = $this->translationEngine->getProvider();
+                        $providerLabel = $provider->getLabel();
+                        if (method_exists($provider, 'getModelName')) {
+                            $modelName = $provider->getModelName();
                         }
+                    }
 
-                        $cloned->metadata->translation_ai_provider = $providerLabel;
-                        $cloned->metadata->translation_ai_model = $modelName ?: 'gemini-3.5-flash';
-                        $cloned->metadata->translation_date = date('Y-m-d');
+                    $cloned->metadata->translation_ai_provider = $providerLabel;
+                    $cloned->metadata->translation_ai_model = $modelName ?: 'gemini-3.5-flash';
+                    $cloned->metadata->translation_date = date('Y-m-d');
 
-                        // Translate summary if available
-                        if (!empty($page->metadata->summary) && is_string($page->metadata->summary)) {
-                            $cloned->metadata->summary = $this->translationEngine->translateText(
-                                $page->metadata->summary,
-                                $targetLang,
-                                $sourceLang,
-                            );
-                            $cloned->metadata->summary_origin = 'ai';
-                        }
+                    // Translate summary if available
+                    if (!empty($page->metadata->summary)) {
+                        $cloned->metadata->summary = $this->translationEngine->translateText(
+                            $page->metadata->summary,
+                            $targetLang,
+                            $sourceLang,
+                        );
+                        $cloned->metadata->summary_origin = 'ai';
                     }
 
                     // Apply pre-translated taxonomies (flowerbeds, tags, categories)
@@ -428,6 +426,12 @@ class TranslationVirtualizer
 
     /**
      * Pass 1: Translates and persists all structural metadata (Titles, Slugs, Flowerbeds, Tags, Categories).
+     *
+     * @param array<int, Page> $pagesToProcess
+     * @param array<string> $langs
+     * @param array<string, mixed> $existing
+     * @param array<string, array<string, string>> $urlTranslationsArr
+     * @param array<string, array<string, string>> $reverseTranslations
      */
     private function pass1PretranslateTaxonomiesAndSlugs(
         array $pagesToProcess,
@@ -492,9 +496,8 @@ class TranslationVirtualizer
 
                 // 2. Pre-translate Flowerbeds (Canteiros)
                 if (!empty($page->metadata->flowerbed)) {
-                    $flowerbeds = is_array($page->metadata->flowerbed) ? $page->metadata->flowerbed : [$page->metadata->flowerbed];
-                    foreach ($flowerbeds as $fb) {
-                        if (is_string($fb) && trim($fb) !== '') {
+                    foreach ($page->metadata->flowerbed as $fb) {
+                        if (trim($fb) !== '') {
                             $cachedFb = $this->taxonomyRepo->get($sourceLang, $targetLang, 'flowerbed', $fb);
                             if ($cachedFb === null) {
                                 $transFb = $this->translationEngine->translateText($fb, $targetLang, $sourceLang);
@@ -506,9 +509,8 @@ class TranslationVirtualizer
 
                 // 3. Pre-translate Tags
                 if (!empty($page->metadata->tags)) {
-                    $tags = is_array($page->metadata->tags) ? $page->metadata->tags : [$page->metadata->tags];
-                    foreach ($tags as $tag) {
-                        if (is_string($tag) && trim($tag) !== '' && $tag !== 'draft') {
+                    foreach ($page->metadata->tags as $tag) {
+                        if (trim($tag) !== '' && $tag !== 'draft') {
                             $cachedTag = $this->taxonomyRepo->get($sourceLang, $targetLang, 'tag', $tag);
                             if ($cachedTag === null) {
                                 $transTag = $this->translationEngine->translateText($tag, $targetLang, $sourceLang);
@@ -516,16 +518,6 @@ class TranslationVirtualizer
                                 $this->taxonomyRepo->set($sourceLang, $targetLang, 'tag', $tag, $cleanTag);
                             }
                         }
-                    }
-                }
-
-                // 4. Pre-translate Category
-                if (!empty($page->category) && is_string($page->category)) {
-                    $cat = trim($page->category);
-                    $cachedCat = $this->taxonomyRepo->get($sourceLang, $targetLang, 'category', $cat);
-                    if ($cachedCat === null) {
-                        $transCat = $this->translationEngine->translateText($cat, $targetLang, $sourceLang);
-                        $this->taxonomyRepo->set($sourceLang, $targetLang, 'category', $cat, $transCat);
                     }
                 }
             }
@@ -539,41 +531,26 @@ class TranslationVirtualizer
     {
         // Flowerbeds
         if (!empty($cloned->metadata->flowerbed)) {
-            $flowerbeds = is_array($cloned->metadata->flowerbed) ? $cloned->metadata->flowerbed : [$cloned->metadata->flowerbed];
             $translatedFbs = [];
-            foreach ($flowerbeds as $fb) {
-                if (is_string($fb)) {
-                    $mapped = $this->taxonomyRepo->get($sourceLang, $targetLang, 'flowerbed', $fb);
-                    $translatedFbs[] = $mapped ?: $fb;
-                }
+            foreach ($cloned->metadata->flowerbed as $fb) {
+                $mapped = $this->taxonomyRepo->get($sourceLang, $targetLang, 'flowerbed', $fb);
+                $translatedFbs[] = $mapped ?: $fb;
             }
             $cloned->metadata->flowerbed = $translatedFbs;
         }
 
         // Tags
         if (!empty($cloned->metadata->tags)) {
-            $tags = is_array($cloned->metadata->tags) ? $cloned->metadata->tags : [$cloned->metadata->tags];
             $translatedTags = [];
-            foreach ($tags as $tag) {
+            foreach ($cloned->metadata->tags as $tag) {
                 if ($tag === 'draft') {
                     $translatedTags[] = 'draft';
-                } elseif (is_string($tag)) {
+                } else {
                     $mapped = $this->taxonomyRepo->get($sourceLang, $targetLang, 'tag', $tag);
                     $translatedTags[] = $mapped ?: $tag;
                 }
             }
             $cloned->metadata->tags = $translatedTags;
-        }
-
-        // Category
-        if (!empty($cloned->category) && is_string($cloned->category)) {
-            $mappedCat = $this->taxonomyRepo->get($sourceLang, $targetLang, 'category', $cloned->category);
-            if ($mappedCat !== null) {
-                $cloned->category = $mappedCat;
-                if (isset($cloned->metadata->category)) {
-                    $cloned->metadata->category = $mappedCat;
-                }
-            }
         }
     }
 
@@ -606,7 +583,7 @@ class TranslationVirtualizer
             $page->title = $this->translationEngine->translateText($page->title, $targetLang, $sourceLang);
         }
 
-        $rawBody = (string) ($page->content->rawBody ?? $page->content->content ?? '');
+        $rawBody = (string) ($page->content->rawBody ?? $page->content->content);
 
         if ($this->translationEngine instanceof AiTranslationEngine) {
             $defaultLang = (string) ($this->site->localization->defaultLang ?? 'en');
@@ -673,10 +650,8 @@ class TranslationVirtualizer
     {
         try {
             $db = Database::getDb();
-            if ($db) {
-                $stmt = $db->prepare('INSERT OR REPLACE INTO url_translations (lang, slug_key, slug_value) VALUES (?, ?, ?)');
-                $stmt->execute([$lang, $slugKey, $slugValue]);
-            }
+            $stmt = $db->prepare('INSERT OR REPLACE INTO url_translations (lang, slug_key, slug_value) VALUES (?, ?, ?)');
+            $stmt->execute([$lang, $slugKey, $slugValue]);
         } catch (Throwable) {
             // Graceful fallback
         }

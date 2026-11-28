@@ -19,7 +19,7 @@ class Whostyles
      * Retrieves the custom base-64 alphabet map used for encoding and decoding
      * whostyle color payloads in URLs.
      *
-     * @return array The alphabet map array.
+     * @return array<string, int> The alphabet map array.
      */
     private static function getAlphabetMap(): array
     {
@@ -120,7 +120,7 @@ class Whostyles
      * Decodes a full Whostyles encoded string into a palette of RGB colors.
      *
      * @param string $hash The full Whostyles encoded string.
-     * @return array|null Array of RGB color arrays (e.g., background, text, link, etc.), or null on failure.
+     * @return array{config: array<string, int>, colors: array<string, string>}|null Array of RGB color arrays (e.g., background, text, link, etc.), or null on failure.
      */
     public static function decode(string $hash): ?array
     {
@@ -163,8 +163,8 @@ class Whostyles
 
     /**
      * Method encode
-     * @param array $config
-     * @param array $colors
+     * @param array<string, int> $config
+     * @param array<string, string> $colors
      *
      * @return string
      */
@@ -211,7 +211,7 @@ class Whostyles
         if (preg_match_all('/((?:<|&lt;)meta(?:(?!(?:>|&gt;)).){0,250}?name=(?:["\']|&quot;|&#39;|&#039;)?whostyle(?:["\']|&quot;|&#39;|&#039;)?(?:(?!(?:>|&gt;)).){0,250}?content=(?:["\']|&quot;|&#39;|&#039;)?{ws2:[A-Za-z0-9\-_]{39}}(?:["\']|&quot;|&#39;|&#039;)?(?:(?!(?:>|&gt;)).){0,250}?(?:>|&gt;))|({ws2:[A-Za-z0-9\-_]{39}})/is', $html, $matches, PREG_SET_ORDER)) {
             foreach ($matches as $match) {
                 if (!empty($match[1])) {
-                    if (!$metaHash && preg_match('/{ws2:[A-Za-z0-9\-_]{39}}/', $match[1], $m)) {
+                    if (preg_match('/{ws2:[A-Za-z0-9\-_]{39}}/', $match[1], $m)) {
                         $metaHash = $m[0];
                         break;
                     }

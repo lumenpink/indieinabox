@@ -15,7 +15,6 @@ use PDO;
  */
 class WebmentionDiscovery
 {
-    private Site $site;
     private PDO $db;
     /**
      * @var callable|null
@@ -27,9 +26,9 @@ class WebmentionDiscovery
      * @param PDO $db
      * @param callable|null $fetcher Optional HTTP fetcher hook fn(string $url): string|false
      */
+    /** @phpstan-ignore constructor.unusedParameter */
     public function __construct(Site $site, PDO $db, ?callable $fetcher = null)
     {
-        $this->site = $site;
         $this->db = $db;
         $this->fetcher = $fetcher;
     }
@@ -67,20 +66,8 @@ class WebmentionDiscovery
             $supports = 0;
             $html = $this->fetchUrl($url);
 
-            if ($html) {
-                // Check headers first (if we had access to $http_response_header)
-                $headers = $http_response_header ?? [];
-                foreach ($headers as $header) {
-                    if (stripos($header, 'rel="webmention"') !== false || stripos($header, 'rel=webmention') !== false) {
-                        $supports = 1;
-                        break;
-                    }
-                }
-
-                // If not found in headers, check HTML
-                if ($supports === 0 && preg_match('/<link\s+[^>]*rel=[\'"]?(?:[^>]*\s+)?webmention(?:\s+[^>]*)?[\'"]?[^>]*>/i', (string) $html)) {
-                    $supports = 1;
-                }
+            if ($html && preg_match('/<link\s+[^>]*rel=[\'"]?(?:[^>]*\s+)?webmention(?:\s+[^>]*)?[\'"]?[^>]*>/i', (string) $html)) {
+                $supports = 1;
             }
 
             $stmtUpdate->execute([$supports, time(), $domain]);
@@ -109,7 +96,7 @@ class WebmentionDiscovery
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         curl_setopt($ch, CURLOPT_USERAGENT, 'Indieinabox WebmentionDiscovery/1.0');
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
         $res = curl_exec($ch);
         curl_close($ch);
         return $res;

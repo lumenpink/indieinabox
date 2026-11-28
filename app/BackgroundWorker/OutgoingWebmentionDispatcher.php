@@ -16,12 +16,11 @@ use PDO;
  */
 class OutgoingWebmentionDispatcher
 {
-    private Site $site;
     private PDO $db;
 
+    /** @phpstan-ignore constructor.unusedParameter */
     public function __construct(Site $site, PDO $db)
     {
-        $this->site = $site;
         $this->db = $db;
     }
 
@@ -63,7 +62,7 @@ class OutgoingWebmentionDispatcher
             echo "Found endpoint: $endpoint\n";
 
             $result = WebmentionSender::sendWebmention($endpoint, $source, $target);
-            $code = $result['http_code'] ?? 0;
+            $code = $result['http_code'];
 
             if (!empty($result['success'])) {
                 echo "Webmention sent successfully.\n";

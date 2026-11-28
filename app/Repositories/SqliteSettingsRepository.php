@@ -227,7 +227,7 @@ class SqliteSettingsRepository implements SettingsRepositoryInterface
             $stmt = $db->prepare('INSERT INTO kinds (kind_key, config_json) VALUES (:key, :json) ON CONFLICT(kind_key) DO UPDATE SET config_json = excluded.config_json');
 
             foreach ($kinds as $key => $config) {
-                $json = is_string($config) ? $config : json_encode($config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+                $json = json_encode($config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
                 $stmt->execute([':key' => (string) $key, ':json' => $json]);
             }
             return true;
@@ -246,19 +246,17 @@ class SqliteSettingsRepository implements SettingsRepositoryInterface
             $stmtIns = $db->prepare('INSERT INTO translations (phrase_key, lang, phrase_value) VALUES (:key, :lang, :val)');
 
             foreach ($translations as $firstKey => $subArray) {
-                if (is_array($subArray)) {
-                    foreach ($subArray as $secondKey => $val) {
-                        if (strlen((string) $firstKey) === 2) {
-                            $lang = (string) $firstKey;
-                            $phraseKey = (string) $secondKey;
-                        } else {
-                            $phraseKey = (string) $firstKey;
-                            $lang = (string) $secondKey;
-                        }
-
-                        $stmtDel->execute([':lang' => $lang, ':key' => $phraseKey]);
-                        $stmtIns->execute([':key' => $phraseKey, ':lang' => $lang, ':val' => (string) $val]);
+                foreach ($subArray as $secondKey => $val) {
+                    if (strlen((string) $firstKey) === 2) {
+                        $lang = (string) $firstKey;
+                        $phraseKey = (string) $secondKey;
+                    } else {
+                        $phraseKey = (string) $firstKey;
+                        $lang = (string) $secondKey;
                     }
+
+                    $stmtDel->execute([':lang' => $lang, ':key' => $phraseKey]);
+                    $stmtIns->execute([':key' => $phraseKey, ':lang' => $lang, ':val' => (string) $val]);
                 }
             }
             return true;
@@ -277,19 +275,17 @@ class SqliteSettingsRepository implements SettingsRepositoryInterface
             $stmtIns = $db->prepare('INSERT INTO url_translations (slug_key, lang, slug_value) VALUES (:key, :lang, :val)');
 
             foreach ($urlTranslations as $firstKey => $subArray) {
-                if (is_array($subArray)) {
-                    foreach ($subArray as $secondKey => $val) {
-                        if (strlen((string) $firstKey) === 2) {
-                            $lang = (string) $firstKey;
-                            $slugKey = (string) $secondKey;
-                        } else {
-                            $slugKey = (string) $firstKey;
-                            $lang = (string) $secondKey;
-                        }
-
-                        $stmtDel->execute([':lang' => $lang, ':key' => $slugKey]);
-                        $stmtIns->execute([':key' => $slugKey, ':lang' => $lang, ':val' => (string) $val]);
+                foreach ($subArray as $secondKey => $val) {
+                    if (strlen((string) $firstKey) === 2) {
+                        $lang = (string) $firstKey;
+                        $slugKey = (string) $secondKey;
+                    } else {
+                        $slugKey = (string) $firstKey;
+                        $lang = (string) $secondKey;
                     }
+
+                    $stmtDel->execute([':lang' => $lang, ':key' => $slugKey]);
+                    $stmtIns->execute([':key' => $slugKey, ':lang' => $lang, ':val' => (string) $val]);
                 }
             }
             return true;

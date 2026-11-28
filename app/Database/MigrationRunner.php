@@ -121,9 +121,6 @@ class MigrationRunner
 
             /** @var MigrationInterface $instance */
             $instance = new $class();
-            if (!$instance instanceof MigrationInterface) {
-                throw new RuntimeException("Migration class '{$class}' must implement MigrationInterface.");
-            }
 
             $this->db->beginTransaction();
             try {
@@ -180,9 +177,6 @@ class MigrationRunner
 
             /** @var MigrationInterface $instance */
             $instance = new $class();
-            if (!$instance instanceof MigrationInterface) {
-                throw new RuntimeException("Migration class '{$class}' must implement MigrationInterface.");
-            }
 
             $this->db->beginTransaction();
             try {

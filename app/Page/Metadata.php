@@ -117,6 +117,23 @@ class Metadata
      */
     public $syndication;
 
+    public ?string $translated_by = null;
+    public ?string $translation_source = null;
+    public ?string $translation_source_lang = null;
+    public ?string $translation_source_hash = null;
+    public ?string $translation_ai_provider = null;
+    public ?string $translation_ai_model = null;
+    public ?string $translation_date = null;
+    public ?string $summary = null;
+    public ?string $summary_hash = null;
+    public ?string $summary_origin = null;
+    public ?string $version = null;
+    public ?int $version_count = null;
+    /** @var array<string, mixed>|null */
+    public ?array $version_history = null;
+    public ?bool $is_old_version = null;
+    public ?string $old_version_date = null;
+
     /**
      * PageMetadata constructor.
      *
@@ -143,8 +160,8 @@ class Metadata
         $menu = null,
         ?int $menu_order = null,
         bool $hide_title = false,
-        $hide_on_rss = false,
-        $translated_by_ia = null,
+        bool|string $hide_on_rss = false,
+        bool|string|null $translated_by_ia = null,
         ?string $description = null,
         ?string $image = null,
         ?string $image_alt = null,

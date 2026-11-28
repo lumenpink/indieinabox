@@ -9,7 +9,9 @@ use Indieinabox\Site\Site;
 class LinkCheckerService
 {
     private Site $site;
+    /** @var array<int, array{link: string, status: int|string, sources: array<int, string>}> */
     private array $errors = [];
+    /** @var array<int, array{link: string, type: string, status: int|string, sources: array<int, string>}> */
     private array $results = [];
 
     public function __construct(Site $site)
@@ -125,6 +127,9 @@ class LinkCheckerService
         echo "Report written to {$path}\n";
     }
 
+    /**
+     * @return array<int, string>
+     */
     private function getHtmlFiles(string $dir): array
     {
         $files = [];
@@ -137,6 +142,9 @@ class LinkCheckerService
         return $files;
     }
 
+    /**
+     * @return array<int, string>
+     */
     private function extractLinks(string $html): array
     {
         $links = [];
@@ -148,6 +156,9 @@ class LinkCheckerService
         return array_unique($links);
     }
 
+    /**
+     * @param array<string, array<int, string>> $links
+     */
     private function checkInternalLinks(array $links, string $base, string $htmlDir): void
     {
         $dynamicRoutes = [
@@ -286,6 +297,9 @@ class LinkCheckerService
         }
     }
 
+    /**
+     * @param array<string, array<int, string>> $links
+     */
     private function checkExternalLinks(array $links): void
     {
         if (!function_exists('curl_multi_init')) {

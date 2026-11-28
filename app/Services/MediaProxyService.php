@@ -313,7 +313,7 @@ class MediaProxyService implements MediaProxyServiceInterface
 
         if ($this->customFetcher !== null) {
             $customResult = ($this->customFetcher)($url, $tempPath);
-            if ($customResult === null || !is_file($tempPath)) {
+            if (!is_file($tempPath)) {
                 @unlink($tempPath);
                 return null;
             }

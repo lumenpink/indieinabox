@@ -35,7 +35,7 @@ class ShortlinkService
      *
      * @param Page $page
      * @param string $fqdn
-     * @param array $config
+     * @param array<string, mixed> $config
      * @param bool $isDev
      *
      * @return false|string
@@ -76,7 +76,7 @@ class ShortlinkService
      * Requests a remote shortlink from services like 0x0.st, 2lp.in, or Rustypaste.
      *
      * @param string $url Target URL to shorten
-     * @param array $config Shortlink service configuration
+     * @param array<string, mixed> $config Shortlink service configuration
      * @return string|null Shortlink URL on success, null on failure
      */
     public function requestRemoteShortlink(string $url, array $config): ?string
@@ -112,16 +112,13 @@ class ShortlinkService
         curl_setopt($ch, CURLOPT_TIMEOUT, 5);
         curl_setopt($ch, CURLOPT_USERAGENT, 'Indieinabox ShortlinkBot/1.0 (+https://indieinabox.org)');
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
         if (!empty($headers)) {
             curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         }
 
         $response = curl_exec($ch);
         $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        if (\PHP_VERSION_ID < 80000) {
-            curl_close($ch);
-        }
 
         if ($httpCode >= 200 && $httpCode < 300 && is_string($response)) {
             $trimmed = trim($response);

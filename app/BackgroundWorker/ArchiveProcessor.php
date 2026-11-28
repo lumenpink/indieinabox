@@ -121,7 +121,7 @@ class ArchiveProcessor
             $archiveResult = $this->sendToArchiveOrg($url);
 
             if (!$archiveResult['success']) {
-                $statusCode = $archiveResult['status_code'] ?? 0;
+                $statusCode = $archiveResult['status_code'];
                 // If 429 rate limit or 5xx temporary failure or network failure, re-queue for retry
                 if ($statusCode === 429 || $statusCode >= 500 || $statusCode === 0) {
                     echo "Archive.org dispatch failed (HTTP $statusCode) for $url. Re-queueing for retry.\n";
@@ -174,13 +174,10 @@ class ArchiveProcessor
         curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
         curl_setopt($ch, CURLOPT_TIMEOUT, 5);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
         curl_setopt($ch, CURLOPT_USERAGENT, 'Indieinabox ArchiveBot/1.0 (+https://indieinabox.org)');
         curl_exec($ch);
         $finalUrl = curl_getinfo($ch, CURLINFO_EFFECTIVE_URL);
-        if (\PHP_VERSION_ID < 80000) {
-            curl_close($ch);
-        }
 
         return $finalUrl ?: $url;
     }
@@ -244,12 +241,9 @@ class ArchiveProcessor
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         curl_setopt($ch, CURLOPT_TIMEOUT, 15);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
         $res = curl_exec($ch);
         $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        if (\PHP_VERSION_ID < 80000) {
-            curl_close($ch);
-        }
 
         $jobId = null;
         $archiveUrl = null;
@@ -300,12 +294,9 @@ class ArchiveProcessor
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_TIMEOUT, 30);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
         $res = curl_exec($ch);
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        if (\PHP_VERSION_ID < 80000) {
-            curl_close($ch);
-        }
 
         if ($httpCode >= 200 && $httpCode < 300 && $res) {
             $data = json_decode($res, true);
@@ -340,11 +331,8 @@ class ArchiveProcessor
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
         $res = curl_exec($ch);
-        if (\PHP_VERSION_ID < 80000) {
-            curl_close($ch);
-        }
         return $res;
     }
 }

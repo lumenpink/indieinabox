@@ -8,14 +8,12 @@ use Indieinabox\Site\Site;
 
 class InstagramImportService
 {
-    private Site $site;
     private string $contentDir;
     private string $metaInboxDir;
     private string $stateFile;
 
     public function __construct(Site $site)
     {
-        $this->site = $site;
         $configContentDir = (string) ($site->config['contentdir'] ?? '../content');
         if (str_starts_with($configContentDir, '/')) {
             $this->contentDir = rtrim($configContentDir, '/');
@@ -158,13 +156,9 @@ class InstagramImportService
                         $copiedFiles[] = $filename;
                     }
 
-                    if (empty($copiedFiles)) {
-                        continue;
-                    }
-
                     // Tags e Frontmatter
                     preg_match_all('/#([\p{L}\p{N}_]+)/u', $caption, $tMatches);
-                    $tags = array_values(array_unique($tMatches[1] ?? []));
+                    $tags = array_values(array_unique($tMatches[1]));
 
                     $isoDate = date('c', $ts);
                     $frontmatter = "---\n";
@@ -175,11 +169,9 @@ class InstagramImportService
                             $frontmatter .= "  - \"{$t}\"\n";
                         }
                     }
-                    if (!empty($copiedFiles)) {
-                        $frontmatter .= "photo:\n";
-                        foreach ($copiedFiles as $ph) {
-                            $frontmatter .= "  - \"{$ph}\"\n";
-                        }
+                    $frontmatter .= "photo:\n";
+                    foreach ($copiedFiles as $ph) {
+                        $frontmatter .= "  - \"{$ph}\"\n";
                     }
                     $frontmatter .= "instagram_id: \"{$id}\"\n";
                     $frontmatter .= "---\n\n";
@@ -214,7 +206,7 @@ class InstagramImportService
             return '';
         }
         $converted = @mb_convert_encoding($text, 'ISO-8859-1', 'UTF-8');
-        if ($converted !== false && mb_check_encoding($converted, 'UTF-8')) {
+        if (mb_check_encoding($converted, 'UTF-8')) {
             return $converted;
         }
         return $text;

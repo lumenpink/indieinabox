@@ -49,7 +49,7 @@ class AtProtoClient implements AtProtoClientInterface
 
         if ($res['code'] !== 200) {
             $err = json_decode($res['body'], true);
-            $msg = $err['message'] ?? $res['error'] ?? "HTTP {$res['code']}";
+            $msg = $err['message'] ?? ($res['error'] !== '' ? $res['error'] : "HTTP {$res['code']}");
             throw new RuntimeException("ATProto session creation failed: {$msg}");
         }
 
@@ -150,7 +150,7 @@ class AtProtoClient implements AtProtoClientInterface
 
         if ($res['code'] !== 200) {
             $err = json_decode($res['body'], true);
-            $msg = $err['message'] ?? $res['error'] ?? "HTTP {$res['code']}";
+            $msg = $err['message'] ?? ($res['error'] !== '' ? $res['error'] : "HTTP {$res['code']}");
             throw new RuntimeException("ATProto createRecord failed: {$msg}");
         }
 

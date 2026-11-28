@@ -9,7 +9,6 @@ use Indieinabox\Core\Container;
 use Indieinabox\Core\Database;
 use Indieinabox\Discovery\Contracts\DiscoveryServiceInterface;
 use Indieinabox\Repositories\Contracts\ContentRepositoryInterface;
-use Indieinabox\Repositories\FileSystemContentRepository;
 use Indieinabox\Services\Contracts\MediaProxyServiceInterface;
 use Indieinabox\Services\Contracts\MicrosubFilterServiceInterface;
 use Indieinabox\Site\Site;
@@ -25,11 +24,11 @@ class DiscoveryService implements DiscoveryServiceInterface
 {
     private PDO $db;
     private ?Site $site;
-    private ?ContentRepositoryInterface $contentRepo;
     private ?MediaProxyServiceInterface $mediaProxy;
     private ?MicrosubFilterServiceInterface $filterService;
     private int $cacheTtl;
 
+    /** @phpstan-ignore constructor.unusedParameter */
     public function __construct(
         ?PDO $db = null,
         ?Site $site = null,
@@ -41,10 +40,6 @@ class DiscoveryService implements DiscoveryServiceInterface
         $this->db = $db ?? Database::getDb();
         $this->site = $site;
         $container = class_exists(Container::class) ? Container::getInstance() : null;
-
-        $this->contentRepo = $contentRepo ?? ($container && $container->has(ContentRepositoryInterface::class)
-            ? $container->get(ContentRepositoryInterface::class)
-            : new FileSystemContentRepository(null, $site));
 
         $this->mediaProxy = $mediaProxy ?? ($container && $container->has(MediaProxyServiceInterface::class)
             ? $container->get(MediaProxyServiceInterface::class)
@@ -364,6 +359,9 @@ class DiscoveryService implements DiscoveryServiceInterface
         $this->db->exec('DELETE FROM discovery_cache');
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     private function getFromCache(string $key): ?array
     {
         try {
@@ -382,6 +380,9 @@ class DiscoveryService implements DiscoveryServiceInterface
         return null;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function saveToCache(string $key, array $data): void
     {
         try {

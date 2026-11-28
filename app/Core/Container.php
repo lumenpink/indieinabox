@@ -218,6 +218,7 @@ class Container implements ContainerInterface
         if (isset($this->bindings[$id])) {
             try {
                 $concrete = $this->bindings[$id];
+                /** @var class-string<object>|Closure $concrete */
                 $resolved = $concrete instanceof Closure ? $concrete($this) : $this->make($concrete);
 
                 if (!empty($this->singletons[$id])) {

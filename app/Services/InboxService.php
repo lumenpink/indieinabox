@@ -16,11 +16,11 @@ use PDO;
 class InboxService
 {
     private Site $site;
-    private FederationManager $federationManager;
     private FollowService $followService;
     private OutboxService $outboxService;
     private PDO $db;
 
+    /** @phpstan-ignore constructor.unusedParameter */
     public function __construct(
         Site $site,
         FederationManager $federationManager,
@@ -29,7 +29,6 @@ class InboxService
         ?PDO $db = null,
     ) {
         $this->site = $site;
-        $this->federationManager = $federationManager;
         $this->followService = $followService;
         $this->outboxService = $outboxService;
         $this->db = $db ?? Database::getDb();

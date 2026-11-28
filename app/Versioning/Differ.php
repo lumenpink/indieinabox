@@ -246,7 +246,7 @@ class Differ
             } elseif ($j > 0 && ($i === 0 || $lcs[$i][$j - 1] >= $lcs[$i - 1][$j])) {
                 $ops[] = ['type' => 'add', 'line' => $b[$j - 1]];
                 $j--;
-            } elseif ($i > 0 && ($j === 0 || $lcs[$i][$j - 1] < $lcs[$i - 1][$j])) {
+            } else {
                 $ops[] = ['type' => 'del', 'line' => $a[$i - 1]];
                 $i--;
             }

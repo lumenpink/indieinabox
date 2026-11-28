@@ -176,7 +176,7 @@ class AtomFeedGenerator implements FeedGeneratorInterface
 
         $html = "\n<div class=\"poll-fallback\"><p><strong>Poll:</strong></p>\n<ul>\n";
         foreach ($poll['options'] as $opt) {
-            $optTitle = htmlspecialchars($opt['title'] ?? 'Option');
+            $optTitle = htmlspecialchars($opt['title']);
             $votes = (int) ($opt['votes'] ?? 0);
             $html .= sprintf('<li>%s (%d votes)</li>%s', $optTitle, $votes, "\n");
         }

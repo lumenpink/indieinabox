@@ -413,7 +413,7 @@ class AttachmentResolver
             'fg' => [44, 46, 47],    // #2C2E2F
         ];
 
-        if (class_exists('\\DefaultTheme') && method_exists('\\DefaultTheme', 'getColors')) {
+        if (class_exists('\\DefaultTheme')) {
             /** @psalm-suppress UndefinedClass */
             $themeColors = \DefaultTheme::getColors();
             if (isset($themeColors['bg'], $themeColors['fg']) && is_array($themeColors['bg']) && is_array($themeColors['fg'])) {

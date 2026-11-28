@@ -111,7 +111,7 @@ class MicropubController extends AbstractController
             return;
         }
 
-        $this->sendSuccessResponse($result['status'], $result['headers'] ?? [], $result['body'] ?? null);
+        $this->sendSuccessResponse($result['status'], $result['headers'], $result['body'] ?? null);
     }
 
     /**

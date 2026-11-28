@@ -66,7 +66,7 @@ class SearchService implements SearchServiceInterface
         }
 
         // If user already specified explicit balanced quotes, keep phrases
-        if (preg_match_all('/"([^"]+)"/', $cleaned, $matches) && count($matches[1]) > 0) {
+        if (preg_match_all('/"([^"]+)"/', $cleaned, $matches)) {
             $terms = [];
             foreach ($matches[1] as $phrase) {
                 $phraseCleaned = preg_replace('/[^\p{L}\p{N}\s_-]/u', ' ', $phrase);
@@ -181,7 +181,7 @@ class SearchService implements SearchServiceInterface
      */
     public function indexPage(Page $page): bool
     {
-        if ($page->nick === 'intro' || ($page->filepath && basename($page->filepath) === 'intro.md') || in_array('draft', $page->metadata->tags ?? [])) {
+        if ($page->nick === 'intro' || ($page->filepath && basename($page->filepath) === 'intro.md') || in_array('draft', $page->metadata->tags)) {
             return false;
         }
 
@@ -191,21 +191,18 @@ class SearchService implements SearchServiceInterface
         }
 
         $lang = (string) ($page->lang ?? ($this->site->localization->defaultLang ?? 'en'));
-        $title = (string) ($page->metadata->title ?? $page->title ?? 'Untitled');
+        $title = $page->metadata->title !== '' ? $page->metadata->title : ($page->title ?? 'Untitled');
         $kind = (string) ($page->kind ?? 'post');
         $docType = ($kind === 'garden' || str_contains($slug, 'garden/')) ? 'garden' : $kind;
         $docId = "post:{$slug}";
 
         // Collect tags
-        $tags = $page->metadata->tags ?? [];
-        if (!is_array($tags)) {
-            $tags = [$tags];
-        }
-        $tags = array_values(array_filter($tags, fn($t) => is_string($t) && trim($t) !== '' && $t !== 'No Tag'));
+        $tags = $page->metadata->tags;
+        $tags = array_values(array_filter($tags, fn($t) => trim($t) !== '' && $t !== 'No Tag'));
 
         $rawBody = (string) ($page->rawBody ?? ($page->content->rawBody ?? ''));
-        if ($rawBody === '' && isset($page->content->content)) {
-            $rawBody = (string) $page->content->content;
+        if ($rawBody === '') {
+            $rawBody = $page->content->content;
         }
 
         $extracted = TextParser::extractHashtags($rawBody);
@@ -220,9 +217,7 @@ class SearchService implements SearchServiceInterface
             $url .= '/';
         }
 
-        $dateIso = $page->date instanceof \DateTimeInterface
-            ? $page->date->format('c')
-            : (is_numeric($page->date) ? date('c', (int) $page->date) : date('c'));
+        $dateIso = $page->date->format('c');
 
         $author = (string) ($page->metadata->author ?? ($this->site->author ?? 'Author'));
 

@@ -181,7 +181,7 @@ class MarkdownParser implements ParserInterface
         $detectedLang = $defaultLang;
         $cleanRelPath = $relPath;
 
-        if (isset($segments[0]) && in_array($segments[0], $langs, true)) {
+        if (in_array($segments[0], $langs, true)) {
             $detectedLang = $segments[0];
             array_shift($segments);
             $cleanRelPath = implode('/', $segments);
@@ -232,23 +232,23 @@ class MarkdownParser implements ParserInterface
         $slugBaseParts = array_map([TextParser::class, 'slugize'], $slugBaseParts);
         $slugBase = implode('/', $slugBaseParts);
 
-        // Build final slug with language prefix if non-default
-        $finalSlug = $slugBase;
-        if ($detectedLang !== $defaultLang) {
-            $finalSlug = $detectedLang . ($finalSlug !== '' ? '/' . $slugBase : '');
-        }
-
         $isIndex = ($cleanFilename === "index" || (isset($page["slug"]) && str_starts_with((string) $page["slug"], "index")));
         $prettylinks = $this->site->options->prettylinks ?? true;
-        if ($prettylinks) {
-            return $finalSlug !== '' ? rtrim($finalSlug, "/") . "/" : "/";
+        /** @var string $slugBase */
+
+        // Build final slug with language prefix if non-default
+        if ($detectedLang !== $defaultLang) {
+            $finalSlug = $slugBase !== '' ? $detectedLang . '/' . $slugBase : $detectedLang;
+            return ($prettylinks || $isIndex)
+                ? rtrim($finalSlug, "/") . "/"
+                : rtrim($finalSlug, "/") . ".html";
         }
 
-        if ($isIndex) {
-            return $finalSlug !== '' ? rtrim($finalSlug, "/") . "/" : "/";
+        if ($prettylinks || $isIndex) {
+            return $slugBase !== '' ? rtrim($slugBase, "/") . "/" : "/";
         }
 
-        return $finalSlug !== '' ? rtrim($finalSlug, "/") . ".html" : "index.html";
+        return $slugBase !== '' ? rtrim($slugBase, "/") . ".html" : "index.html";
     }
 
     /**

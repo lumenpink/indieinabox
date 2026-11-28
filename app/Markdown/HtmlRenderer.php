@@ -81,34 +81,6 @@ class HtmlRenderer implements RendererInterface
     }
 
     /**
-     * Map active layout / kind to appropriate background and foreground colors.
-     *
-     * @return ((float|int|null|string)[]|null)[]
-     *
-     * @psalm-return array{bg: list{0?: float|int|null|string, 1?: float|int|null|string, 2?: float|int|null|string,...}|null, fg: list{0?: float|int|null|string, 1?: float|int|null|string, 2?: float|int|null|string,...}|null}
-     */
-    private function getColors(): array
-    {
-        $kind = strtolower($this->page ? $this->page->kind : 'generic');
-        $kindConfig = KindHelper::getKindConfig($kind);
-
-        if (!empty($kindConfig['palette'])) {
-            $bgHex = $kindConfig['palette']['bg'] ?? '#F4F1EA';
-            $fgHex = $kindConfig['palette']['fg'] ?? '#2C2E2F';
-            return [
-                'bg' => sscanf($bgHex, "#%02x%02x%02x"),
-                'fg' => sscanf($fgHex, "#%02x%02x%02x"),
-            ];
-        }
-
-        // Global default
-        return [
-            'bg' => [244, 241, 234], // #F4F1EA
-            'fg' => [44, 46, 47],    // #2C2E2F
-        ];
-    }
-
-    /**
      * Recursively walks the AST and returns the generated HTML.
      *
      * @param Node $node
@@ -258,7 +230,7 @@ class HtmlRenderer implements RendererInterface
                 $slugTarget = end($slugTargetParts);
                 $slugTargetFull = implode('/', $slugTargetParts);
 
-                if (isset($pages) && ($pages instanceof \Indieinabox\Page\Pages || is_iterable($pages))) {
+                if (isset($pages)) {
                     $matches = [];
                     // 1. Try to find in the same language first
                     foreach ($pages as $p) {
@@ -268,7 +240,7 @@ class HtmlRenderer implements RendererInterface
                         }
 
                         $pTitle = TextParser::slugize($p->title ?? '');
-                        $pSlug = TextParser::slugize(basename($p->slug ?? ''));
+                        $pSlug = TextParser::slugize(basename($p->slug));
                         $pNick = TextParser::slugize($p->nick ?? '');
 
                         if ($slugTarget === $pTitle || $slugTarget === $pSlug || $slugTarget === $pNick) {
@@ -314,7 +286,7 @@ class HtmlRenderer implements RendererInterface
                                 }
 
                                 $pTitle = TextParser::slugize($p->title ?? '');
-                                $pSlug = TextParser::slugize(basename($p->slug ?? ''));
+                                $pSlug = TextParser::slugize(basename($p->slug));
                                 $pNick = TextParser::slugize($p->nick ?? '');
 
                                 if (
@@ -333,7 +305,7 @@ class HtmlRenderer implements RendererInterface
                         $sourceMatches = [];
                         foreach ($pages as $p) {
                             $pTitle = TextParser::slugize($p->title ?? '');
-                            $pSlug = TextParser::slugize(basename($p->slug ?? ''));
+                            $pSlug = TextParser::slugize(basename($p->slug));
                             $pNick = TextParser::slugize($p->nick ?? '');
 
                             if ($slugTarget === $pTitle || $slugTarget === $pSlug || $slugTarget === $pNick) {
@@ -382,7 +354,7 @@ class HtmlRenderer implements RendererInterface
                         // 1. Exact path match precedence (if target contains path)
                         if (str_contains($target, '/')) {
                             foreach ($matches as $m) {
-                                $mSlugClean = preg_replace('/\.html$/', '', $m->slug ?? '');
+                                $mSlugClean = preg_replace('/\.html$/', '', $m->slug);
                                 $mSlugParts = array_map([TextParser::class, 'slugize'], explode('/', $mSlugClean));
                                 $mSlugFull = implode('/', $mSlugParts);
                                 if ($mSlugFull === $slugTargetFull || str_ends_with($mSlugFull, '/' . $slugTargetFull)) {
@@ -395,7 +367,7 @@ class HtmlRenderer implements RendererInterface
                         // 2. 'jardim' / 'gardens' folder precedence
                         if (!$foundPage) {
                             foreach ($matches as $m) {
-                                $mSlugClean = preg_replace('/\.html$/', '', $m->slug ?? '');
+                                $mSlugClean = preg_replace('/\.html$/', '', $m->slug);
                                 if (str_starts_with($mSlugClean, 'jardim/') || dirname($mSlugClean) === 'jardim' || str_contains($mSlugClean, '/gardens/')) {
                                     $foundPage = $m;
                                     break;
@@ -427,9 +399,9 @@ class HtmlRenderer implements RendererInterface
             $target = $node->target;
             if (preg_match('#^https?://#i', $target)) {
                 $site = $this->getSite();
-                $fqdn = $site?->metadata?->fqdn ?? '';
+                $fqdn = $site?->metadata->fqdn ?? '';
                 if ($fqdn === '' || strpos($target, $fqdn) !== 0) {
-                    $ts = $this->page && is_array($this->page->frontmatter) && isset($this->page->frontmatter['published'])
+                    $ts = $this->page && isset($this->page->frontmatter['published'])
                           ? (strtotime((string) $this->page->frontmatter['published']) ?: time())
                           : time();
 

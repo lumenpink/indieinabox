@@ -92,7 +92,7 @@ class LocaleManager
             $enLocale = ($lang !== 'en') ? self::getLocale('en') : null;
             foreach ($locale['kinds'] as $kindKey => $kindInfo) {
                 if (isset($config['kinds'][$kindKey]) && is_array($config['kinds'][$kindKey])) {
-                    if (isset($kindInfo['title'])) {
+                    if ($kindInfo['title'] !== '') {
                         if (!isset($config['kinds'][$kindKey]['title']) || !is_array($config['kinds'][$kindKey]['title'])) {
                             $config['kinds'][$kindKey]['title'] = [];
                         }
@@ -106,7 +106,7 @@ class LocaleManager
                             $config['kinds'][$kindKey]['title'][$lang] = $kindInfo['title'];
                         }
                     }
-                    if (isset($kindInfo['content_dir'])) {
+                    if ($kindInfo['content_dir'] !== '') {
                         if (!isset($config['kinds'][$kindKey]['content_dir']) || !is_array($config['kinds'][$kindKey]['content_dir'])) {
                             $config['kinds'][$kindKey]['content_dir'] = [];
                         }
@@ -134,9 +134,12 @@ class LocaleManager
      */
     public static function getSupportedLocales(): array
     {
+        /** @var array<int, string> $locales */
         $locales = [];
         if (class_exists('\\EmbeddedLocales')) {
-            $locales = array_merge($locales, \EmbeddedLocales::getSupportedCodes());
+            /** @var array<int, string> $embedded */
+            $embedded = \EmbeddedLocales::getSupportedCodes();
+            $locales = array_merge($locales, $embedded);
         }
 
         $baseDir = dirname(__DIR__, 2);

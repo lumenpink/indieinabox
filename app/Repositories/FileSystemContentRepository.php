@@ -117,7 +117,7 @@ class FileSystemContentRepository implements ContentRepositoryInterface
             $yaml = new Yaml();
             $parsed = $yaml->loadString($matches[1]);
             return [
-                'frontmatter' => is_array($parsed) ? $parsed : [],
+                'frontmatter' => $parsed,
                 'body' => $matches[2],
             ];
         }

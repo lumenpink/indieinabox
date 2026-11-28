@@ -18,7 +18,7 @@ class AiTranslationEngine implements TranslationEngineInterface
 {
     private AiTranslationProviderInterface $provider;
     private TranslationCacheService $cache;
-    private ?TranslationEngineInterface $fallbackEngine;
+    private TranslationEngineInterface $fallbackEngine;
 
     public function __construct(
         AiTranslationProviderInterface $provider,
@@ -49,7 +49,7 @@ class AiTranslationEngine implements TranslationEngineInterface
         }
 
         if (!$this->provider->isAvailable()) {
-            return $this->fallbackEngine ? $this->fallbackEngine->translateText($text, $targetLang, $sourceLang) : $text;
+            return $this->fallbackEngine->translateText($text, $targetLang, $sourceLang);
         }
 
         $cacheKey = $this->cache->makeKey($text, $targetLang, $sourceLang, $this->provider->getName(), 'text');
@@ -64,7 +64,7 @@ class AiTranslationEngine implements TranslationEngineInterface
             return $translated;
         }
 
-        return $this->fallbackEngine ? $this->fallbackEngine->translateText($text, $targetLang, $sourceLang) : $text;
+        return $this->fallbackEngine->translateText($text, $targetLang, $sourceLang);
     }
 
     #[\Override]
@@ -75,7 +75,7 @@ class AiTranslationEngine implements TranslationEngineInterface
         }
 
         if (!$this->provider->isAvailable()) {
-            return $this->fallbackEngine ? $this->fallbackEngine->translateContent($content, $targetLang, $sourceLang) : $content;
+            return $this->fallbackEngine->translateContent($content, $targetLang, $sourceLang);
         }
 
         $cacheKey = $this->cache->makeKey($content, $targetLang, $sourceLang, $this->provider->getName(), 'content');
@@ -91,6 +91,6 @@ class AiTranslationEngine implements TranslationEngineInterface
             return $translated;
         }
 
-        return $this->fallbackEngine ? $this->fallbackEngine->translateContent($content, $targetLang, $sourceLang) : $content;
+        return $this->fallbackEngine->translateContent($content, $targetLang, $sourceLang);
     }
 }

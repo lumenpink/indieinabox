@@ -279,6 +279,9 @@ class WebPushService implements WebPushServiceInterface
         return false;
     }
 
+    /**
+     * @param array<string, string> $headers
+     */
     private function dispatchHttp(string $endpoint, array $headers, string $body): int
     {
         $formatted = [];

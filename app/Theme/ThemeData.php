@@ -71,7 +71,7 @@ class ThemeData
     {
         $seo = KindHelper::getSeoMetadata($page);
         $baseUrl = rtrim($site->metadata->fqdn ?? '', '/');
-        $pageUrl = $baseUrl . '/' . ltrim($page->relpath ?? '', '/');
+        $pageUrl = $baseUrl . '/' . ltrim($page->relpath, '/');
 
         $html = '<meta name="description" content="' . htmlspecialchars($seo['description']) . '">' . "\n";
         $html .= '<link rel="canonical" href="' . htmlspecialchars($pageUrl) . '">' . "\n";
@@ -94,7 +94,7 @@ class ThemeData
     {
         $seo = KindHelper::getSeoMetadata($page);
         $baseUrl = rtrim($site->metadata->fqdn ?? '', '/');
-        $pageUrl = $baseUrl . '/' . ltrim($page->relpath ?? '', '/');
+        $pageUrl = $baseUrl . '/' . ltrim($page->relpath, '/');
 
         $imageInfo = pathinfo($seo['image']);
         $ogImage = $imageInfo['dirname'] . '/' . $imageInfo['filename'] . '_1200x630.png';
@@ -150,7 +150,7 @@ class ThemeData
     {
         $baseUrl = rtrim($site->metadata->fqdn ?? '', '/');
         $seo = KindHelper::getSeoMetadata($page);
-        $pageUrl = $baseUrl . '/' . ltrim($page->relpath ?? '', '/');
+        $pageUrl = $baseUrl . '/' . ltrim($page->relpath, '/');
 
         $imageInfo = pathinfo($seo['image']);
         $baseImageName = $imageInfo['dirname'] . '/' . $imageInfo['filename'];
@@ -204,9 +204,6 @@ class ThemeData
     public static function getLanguageSelector(Page $page, Site $site, ?array $langLinks = null): string
     {
         $langs = $site->localization->lang;
-        if (!is_array($langs)) {
-            $langs = [$langs];
-        }
 
         if (count($langs) <= 1) {
             return '';
@@ -545,22 +542,19 @@ class ThemeData
         $frequencies = [];
 
         foreach ($pages as $p) {
-            if ($currentLang !== null && $p->lang !== null && $p->lang !== $currentLang) {
+            if ($currentLang !== null && $p->lang !== $currentLang) {
                 continue;
             }
-            if ($p->nick === 'intro' || ($p->filepath && basename($p->filepath) === 'intro.md') || in_array('draft', $p->metadata->tags ?? [])) {
+            if ($p->nick === 'intro' || ($p->filepath && basename($p->filepath) === 'intro.md') || in_array('draft', $p->metadata->tags)) {
                 continue;
             }
 
-            $tags = $p->metadata->tags ?? [];
-            if (!is_array($tags)) {
-                $tags = [$tags];
-            }
-            $tags = array_values(array_filter($tags, fn($t) => is_string($t) && trim($t) !== '' && $t !== 'No Tag'));
+            $tags = $p->metadata->tags;
+            $tags = array_values(array_filter($tags, fn($t) => trim($t) !== '' && $t !== 'No Tag'));
 
             $rawBody = (string) ($p->rawBody ?? ($p->content->rawBody ?? ''));
-            if ($rawBody === '' && isset($p->content->content)) {
-                $rawBody = (string) $p->content->content;
+            if ($rawBody === '') {
+                $rawBody = $p->content->content;
             }
             $extracted = TextParser::extractHashtags($rawBody);
             if (!empty($extracted)) {
